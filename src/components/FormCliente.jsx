@@ -32,28 +32,28 @@ export default function FormCliente({ titulo, cliente, formRef, marcarSucio, alC
     await alGuardar(actual, { datos, medidas: camposCambiados(inicial.medidas, actual.medidas) });
   });
 
-  const campo = 'w-full bg-stone-950 p-3 rounded-xl border border-stone-800 outline-none focus:border-stone-500 text-sm';
+  const campo = 'campo';
   return (
     <form
       ref={formRef}
       onChange={marcarSucio}
       onSubmit={(e) => { e.preventDefault(); enviar(e.currentTarget); }}
       onKeyDown={handleKeyDownEnter}
-      className="bg-stone-900/40 p-6 md:p-8 rounded-3xl border border-stone-800 max-w-lg mx-auto"
+      className="max-w-lg mx-auto"
     >
-      <h2 className="text-2xl font-bold mb-6">{titulo}</h2>
+      <h2 className="text-3xl mb-6">{titulo}</h2>
       <div className="space-y-3 mb-6">
         <input name="nombre" aria-label="Nombre completo" defaultValue={inicial.nombre} placeholder="Nombre completo" className={campo} required />
         <input name="telefono" aria-label="Teléfono" inputMode="tel" defaultValue={inicial.telefono} placeholder="Teléfono con código de área (solo números)" className={campo} required />
       </div>
 
       <fieldset className="mb-6">
-        <legend className="text-xs font-bold text-stone-400 uppercase tracking-wider block mb-2">Medidas (en cm)</legend>
+        <legend className="titulo text-xl block mb-2">Medidas (cm)</legend>
         <div className="flex flex-col gap-2">
           {MEDIDAS_LISTA.map((m) => (
-            <label key={m} className="flex items-center justify-between gap-3 bg-stone-950/60 p-2.5 rounded-xl border border-stone-800">
-              <span className="text-xs text-stone-300 font-medium">{m}</span>
-              <input name={m} inputMode="decimal" defaultValue={inicial.medidas[m]} placeholder="—" className="w-28 bg-stone-900 p-2 rounded-lg border border-stone-800 outline-none focus:border-stone-500 text-xs text-white text-right" />
+            <label key={m} className="flex items-center justify-between gap-3 pespunte pt-2">
+              <span className="text-sm text-stone-200">{m}</span>
+              <input name={m} inputMode="decimal" defaultValue={inicial.medidas[m]} placeholder="—" className="w-24 shrink-0 bg-stone-900 px-3 rounded-lg border border-stone-700 text-stone-50 text-right tabular-nums" />
             </label>
           ))}
         </div>
@@ -65,8 +65,8 @@ export default function FormCliente({ titulo, cliente, formRef, marcarSucio, alC
       </fieldset>
 
       <div className="flex gap-3">
-        <button type="button" onClick={alCancelar} className="flex-1 bg-stone-800 text-white py-3 rounded-xl font-bold text-sm hover:bg-stone-700">Cancelar</button>
-        <button type="submit" disabled={ocupado} className="flex-1 bg-white text-stone-950 py-3 rounded-xl font-bold text-sm hover:bg-stone-200 disabled:opacity-50">
+        <button type="button" onClick={alCancelar} className="flex-1 border border-stone-700 text-stone-200 py-3 rounded-xl font-bold text-sm hover:bg-stone-800">Cancelar</button>
+        <button type="submit" disabled={ocupado} className="flex-1 bg-cinta text-stone-950 py-3 rounded-xl font-bold text-sm disabled:opacity-50">
           {ocupado ? 'Guardando...' : 'Guardar'}
         </button>
       </div>

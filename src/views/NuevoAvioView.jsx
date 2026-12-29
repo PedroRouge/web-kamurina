@@ -16,11 +16,11 @@ export default function NuevoAvioView({ acciones, ir, conEspera, mostrarToast })
   });
 
   return (
-    <form onSubmit={(e) => { e.preventDefault(); enviar(e.currentTarget); }} onKeyDown={handleKeyDownEnter} className="bg-stone-900/40 p-6 md:p-8 rounded-3xl border border-stone-800 max-w-lg mx-auto">
-      <h2 className="text-2xl font-bold mb-6">Nuevo Avío</h2>
-      <input name="nombre" placeholder="Nombre" className="w-full bg-stone-950 p-3 rounded-xl mb-4 border border-stone-800 outline-none" required />
+    <form onSubmit={(e) => { e.preventDefault(); enviar(e.currentTarget); }} onKeyDown={handleKeyDownEnter} className="max-w-lg mx-auto">
+      <h2 className="text-3xl mb-6">Nuevo avío</h2>
+      <input name="nombre" aria-label="Nombre" placeholder="Nombre" className="campo mb-4" required />
        
-      <select name="tipo" className="w-full bg-stone-950 p-3 rounded-xl mb-4 border border-stone-800 outline-none text-white">
+      <select name="tipo" aria-label="Tipo" className="campo mb-4">
         <option value="">Seleccionar tipo (Opcional)</option>
         <option value="Fijo">Fijo</option>
         <option value="Desmontable">Desmontable</option>
@@ -35,13 +35,14 @@ export default function NuevoAvioView({ acciones, ir, conEspera, mostrarToast })
         <option value="Abrojo">Abrojo</option>
       </select>
 
-      <input name="centimetros" placeholder="Centímetros (cm, opcional)" type="number" min="0" className="w-full bg-stone-950 p-3 rounded-xl mb-4 border border-stone-800 outline-none" />
-      <input name="cantidad" placeholder="Cantidad (opcional)" type="number" min="0" className="w-full bg-stone-950 p-3 rounded-xl mb-4 border border-stone-800 outline-none" />
-      <CampoDinero name="precio" aria-label="Precio" placeholder="Precio ($)" className="w-full bg-stone-950 p-3 rounded-xl mb-4 border border-stone-800 outline-none" />
+      <input name="centimetros" aria-label="Centímetros" placeholder="Centímetros (cm, opcional)" type="number" min="0" className="campo mb-4" />
+      <input name="cantidad" aria-label="Cantidad" placeholder="Cantidad (opcional)" type="number" min="0" className="campo mb-4" />
+      <CampoDinero name="precio" aria-label="Precio" placeholder="Precio ($)" className="campo mb-4" />
        
       <div className="mb-4">
         <label className="block text-xs text-stone-400 mb-1">Foto del Avío (Opcional)</label>
         <input
+          aria-label="Foto"
           name="fotoArchivo"
           type="file"
           accept="image/*"
@@ -50,7 +51,7 @@ export default function NuevoAvioView({ acciones, ir, conEspera, mostrarToast })
             if (file) setPreview(URL.createObjectURL(file));
             else setPreview(null);
           }}
-          className="w-full bg-stone-950 p-2.5 rounded-xl border border-stone-800 text-xs text-stone-300 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-stone-800 file:text-white hover:file:bg-stone-700 cursor-pointer"
+          className="campo"
         />
         {preview && (
           <div className="mt-3 flex items-center gap-3">
@@ -60,8 +61,8 @@ export default function NuevoAvioView({ acciones, ir, conEspera, mostrarToast })
         )}
       </div>
 
-      <button type="submit" disabled={ocupado} className="w-full mt-6 bg-white text-stone-950 py-3 rounded-xl font-bold">
-        {ocupado ? 'Guardando...' : 'Guardar Avío'}
+      <button type="submit" disabled={ocupado} className="w-full mt-6 bg-cinta text-stone-950 py-3 rounded-xl font-bold disabled:opacity-50">
+        {ocupado ? 'Guardando...' : 'Guardar avío'}
       </button>
     </form>
   );

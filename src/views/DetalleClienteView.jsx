@@ -8,7 +8,6 @@ import { RECHAZADO } from '../constants/estados';
 import { pedidoEsDeCliente, sugerirPedidosSinVincular } from '../domain/clientes';
 import { fechaCorta } from '../domain/fechas';
 import { medidasExtra } from '../domain/medidas';
-import { formatearMoneda } from '../domain/numeros';
 import { masRecientes, numeroVisible } from '../domain/pedidos';
 
 const BOTON = 'px-4 rounded-xl text-sm border border-stone-700 hover:bg-stone-800 font-semibold';

@@ -7,7 +7,7 @@ export default function App() {
   const { estado } = useSesion();
 
   if (estado === 'cargando') {
-    return <div className="min-h-screen bg-stone-950 flex justify-center items-center text-stone-400">Cargando aplicación...</div>;
+    return <p role="status" className="papel min-h-screen flex justify-center items-center text-stone-400 animate-pulse">Abriendo el taller…</p>;
   }
   if (estado === 'anonimo') return <LoginView />;
   if (estado !== 'admin') return <SinAcceso estado={estado} />;

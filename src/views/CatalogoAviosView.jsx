@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Plus, Trash2 } from 'lucide-react';
 import CampoDinero from '../components/CampoDinero';
 import { formatearMoneda, valorDineroInicial } from '../domain/numeros';
 import { camposCambiados } from '../domain/pedidos';
@@ -46,7 +47,7 @@ function AvioCard({ a, onBorrar, acciones }) {
   };
 
   return (
-    <div className="bg-stone-900/40 backdrop-blur-md border border-stone-800 rounded-3xl overflow-hidden flex flex-col">
+    <div className="min-w-0 bg-stone-900 border border-stone-800 rounded-2xl overflow-hidden flex flex-col">
       {a.foto && !editando && (
         <img src={a.foto} alt={a.nombre} className="w-full h-36 object-cover" />
       )}
@@ -58,25 +59,25 @@ function AvioCard({ a, onBorrar, acciones }) {
             <h3 className="font-bold text-white leading-tight">{a.nombre}</h3>
             <button
               onClick={onBorrar}
-              className="tap-target flex-shrink-0 text-stone-600 hover:text-red-400 transition-colors text-xs p-1"
-              title="Eliminar"
-            >✕</button>
+              className="shrink-0 -mt-2 -mr-2 flex items-center justify-center text-stone-400 hover:text-tiza"
+              aria-label={`Eliminar ${a.nombre}`}
+            ><Trash2 aria-hidden="true" size={16} /></button>
           </div>
 
           {a.tipo && <p className="text-xs text-stone-400 mb-1">Tipo: {a.tipo}{a.centimetros ? ` · ${a.centimetros} cm` : ''}</p>}
 
           <div className="mt-auto flex items-center justify-between pt-3 border-t border-stone-800/60">
             <div className="space-y-0.5">
-              <p className="text-xs text-stone-500">Cant: <span className="text-stone-300 font-medium">{a.cantidad || '—'}</span></p>
-              <p className="text-xs text-stone-500">
-                Precio: <span className={`font-semibold ${a.precio > 0 ? 'text-emerald-400' : 'text-stone-500'}`}>
+              <p className="text-xs text-stone-400">Cant: <span className="text-stone-300 font-medium">{a.cantidad || '—'}</span></p>
+              <p className="text-xs text-stone-400">
+                Precio: <span className={`font-semibold ${a.precio > 0 ? 'text-salvia' : 'text-stone-400'}`}>
                   {a.precio > 0 ? formatearMoneda(a.precio) : '—'}
                 </span>
               </p>
             </div>
             <button
               onClick={abrirEdicion}
-              className="text-xs font-medium px-3 py-1.5 rounded-xl border border-stone-700 text-stone-300 hover:border-stone-500 hover:text-white transition-colors"
+              className="shrink-0 text-sm font-semibold px-3 rounded-xl border border-stone-700 text-stone-200 hover:border-stone-500"
             >
               Editar
             </button>
@@ -89,18 +90,20 @@ function AvioCard({ a, onBorrar, acciones }) {
 
           <input
             name="nombre"
+            aria-label="Nombre"
             value={form.nombre}
             onChange={handleChange}
             placeholder="Nombre"
             required
-            className="w-full bg-stone-950 border border-stone-800 rounded-xl px-3 py-2 text-sm text-white placeholder-stone-600 outline-none focus:border-stone-500"
+            className="campo"
           />
 
           <select
             name="tipo"
+            aria-label="Tipo"
             value={form.tipo}
             onChange={handleChange}
-            className="w-full bg-stone-950 border border-stone-800 rounded-xl px-3 py-2 text-sm text-white outline-none focus:border-stone-500"
+            className="campo"
           >
             <option value="">Tipo (opcional)</option>
             {TIPOS_AVIO.map(t => <option key={t} value={t}>{t}</option>)}
@@ -108,54 +111,57 @@ function AvioCard({ a, onBorrar, acciones }) {
 
           <div className="grid grid-cols-2 gap-2">
             <div>
-              <label className="text-[10px] text-stone-500 block mb-1">Centímetros</label>
+              <label className="text-xs text-stone-400 block mb-1">Centímetros</label>
               <input
                 name="centimetros"
+                aria-label="Centímetros"
                 type="number"
                 min="0"
                 value={form.centimetros}
                 onChange={handleChange}
                 placeholder="—"
-                className="w-full bg-stone-950 border border-stone-800 rounded-xl px-3 py-2 text-sm text-white placeholder-stone-600 outline-none focus:border-stone-500"
+                className="campo"
               />
             </div>
             <div>
-              <label className="text-[10px] text-stone-500 block mb-1">Cantidad</label>
+              <label className="text-xs text-stone-400 block mb-1">Cantidad</label>
               <input
                 name="cantidad"
+                aria-label="Cantidad"
                 type="number"
                 min="0"
                 value={form.cantidad}
                 onChange={handleChange}
                 placeholder="—"
-                className="w-full bg-stone-950 border border-stone-800 rounded-xl px-3 py-2 text-sm text-white placeholder-stone-600 outline-none focus:border-stone-500"
+                className="campo"
               />
             </div>
           </div>
 
           <div>
-            <label className="text-[10px] text-stone-500 block mb-1">Precio ($)</label>
+            <label className="text-xs text-stone-400 block mb-1">Precio ($)</label>
             <CampoDinero
               name="precio"
               aria-label="Precio"
               value={form.precio}
               onChange={handleChange}
               placeholder="0"
-              className="w-full bg-stone-950 border border-stone-800 rounded-xl px-3 py-2 text-sm text-white placeholder-stone-600 outline-none focus:border-stone-500"
+              className="campo"
             />
           </div>
 
           <div>
-            <label className="text-[10px] text-stone-500 block mb-1">Foto (opcional)</label>
+            <label className="text-xs text-stone-400 block mb-1">Foto (opcional)</label>
             <input
               type="file"
+              aria-label="Foto"
               accept="image/*"
               onChange={(e) => {
                 const f = e.target.files[0];
                 setArchivoFoto(f || null);
                 setPreview(f ? URL.createObjectURL(f) : null);
               }}
-              className="w-full bg-stone-950 border border-stone-800 rounded-xl p-2 text-xs text-stone-400 file:mr-3 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-stone-800 file:text-white hover:file:bg-stone-700 cursor-pointer"
+              className="campo"
             />
             {(preview || a.foto) && (
               <img
@@ -170,7 +176,7 @@ function AvioCard({ a, onBorrar, acciones }) {
             <button
               type="submit"
               disabled={guardando}
-              className="flex-1 bg-white text-stone-950 font-bold py-2 rounded-xl text-sm hover:bg-stone-200 transition-colors disabled:opacity-50"
+              className="flex-1 bg-cinta text-stone-950 font-bold py-2 rounded-xl text-sm hover:bg-stone-200 transition-colors disabled:opacity-50"
             >
               {guardando ? 'Guardando...' : 'Guardar'}
             </button>
@@ -188,23 +194,29 @@ function AvioCard({ a, onBorrar, acciones }) {
   );
 }
 
-export default function CatalogoAviosView({ avios, filtros, setFiltro, acciones, onBorrar }) {
+export default function CatalogoAviosView({ avios, filtros, setFiltro, acciones, onBorrar, ir }) {
   const busqueda = filtros.busquedaAvios || '';
   const lista = avios.filter((a) => coincideBusqueda(busqueda, a.nombre, a.tipo, a.precio));
 
   return (
     <div>
+      <div className="flex items-center justify-between gap-3 mb-4">
+        <h2 className="text-3xl">Avíos</h2>
+        <button onClick={() => ir('nuevo-avio')} className="flex items-center gap-1.5 bg-stone-100 text-stone-950 px-4 rounded-xl font-bold text-sm">
+          <Plus aria-hidden="true" size={18} /> Nuevo avío
+        </button>
+      </div>
       <input
         type="search"
         placeholder="Buscar avío por nombre, tipo o precio..."
         aria-label="Buscar avío"
-        className="w-full bg-stone-900/50 border border-stone-800 p-4 rounded-2xl mb-6 outline-none text-sm text-white backdrop-blur-md"
+        className="campo mb-4"
         value={busqueda}
         onChange={(e) => setFiltro('busquedaAvios', e.target.value)}
       />
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
         {lista.length === 0 ? (
-          <p className="col-span-full text-stone-500 text-center py-10 italic">{busqueda ? 'No se encontraron avíos con esa búsqueda.' : 'Todavía no hay avíos.'}</p>
+          <p className="col-span-full text-stone-400 text-center py-10 italic">{busqueda ? 'No se encontraron avíos con esa búsqueda.' : 'Todavía no hay avíos.'}</p>
         ) : (
           lista.map((a) => <AvioCard key={a.id} a={a} onBorrar={() => onBorrar(a)} acciones={acciones} />)
         )}

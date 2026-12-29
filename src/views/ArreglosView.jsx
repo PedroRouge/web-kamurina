@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
+import { Banknote, Trash2, TriangleAlert, X } from 'lucide-react';
 import CampoDinero from '../components/CampoDinero';
 import { formatearMoneda, parseNumero, valorDineroInicial } from '../domain/numeros';
 import { estaPagado, saldo, totalPagado } from '../domain/pagos';
@@ -15,6 +16,7 @@ const validar = (form) => {
 };
 
 function FormArreglo({ inicial, onGuardar, onCancelar, titulo, labelBoton }) {
+  const id = useId();
   const [abierto] = useState(inicial);
   const [form, setForm] = useState(inicial);
   const [errorLocal, setErrorLocal] = useState('');
@@ -35,48 +37,50 @@ function FormArreglo({ inicial, onGuardar, onCancelar, titulo, labelBoton }) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="bg-stone-900/80 border border-stone-800 rounded-2xl p-5 space-y-4 backdrop-blur-sm"
+      className="bg-stone-900 border border-stone-700 rounded-2xl p-4 sm:p-5 space-y-4"
     >
-      <h3 className="font-semibold text-stone-200">{titulo}</h3>
+      <h3 className="titulo text-xl">{titulo}</h3>
 
       {errorLocal && (
-        <div className="bg-red-950/60 border border-red-800/60 text-red-300 text-sm px-4 py-3 rounded-xl">
-          ⚠️ {errorLocal}
+        <div role="alert" className="flex gap-2 bg-red-950/60 border border-red-900 text-tiza text-sm px-4 py-3 rounded-xl">
+          <TriangleAlert aria-hidden="true" size={18} className="shrink-0" /> {errorLocal}
         </div>
       )}
 
       <div className="space-y-1">
-        <label className="text-xs text-stone-400">Nombre del cliente *</label>
+        <label htmlFor={`${id}-cliente`} className="text-xs text-stone-400">Nombre del cliente *</label>
         <input
+          id={`${id}-cliente`}
           name="cliente"
           value={form.cliente}
           onChange={handleChange}
           placeholder="Ej: María González"
-          className="w-full bg-stone-800 border border-stone-700 rounded-xl px-3 py-2 text-sm text-white placeholder-stone-500 focus:outline-none focus:border-stone-500"
+          className="campo"
         />
       </div>
 
       <div className="space-y-1">
-        <label className="text-xs text-stone-400">Descripción del arreglo *</label>
+        <label htmlFor={`${id}-desc`} className="text-xs text-stone-400">Descripción del arreglo *</label>
         <textarea
+          id={`${id}-desc`}
           name="descripcion"
           value={form.descripcion}
           onChange={handleChange}
           rows={3}
           placeholder="Ej: Subir ruedo 3cm, cambiar cierre..."
-          className="w-full bg-stone-800 border border-stone-700 rounded-xl px-3 py-2 text-sm text-white placeholder-stone-500 focus:outline-none focus:border-stone-500 resize-none"
+          className="campo"
         />
       </div>
 
       <div className="space-y-1">
-        <label className="text-xs text-stone-400">Precio *</label>
+        <span className="text-xs text-stone-400">Precio *</span>
         <CampoDinero
           name="precio"
           aria-label="Precio"
           value={form.precio}
           onChange={handleChange}
           placeholder="0"
-          className="w-full bg-stone-800 border border-stone-700 rounded-xl px-3 py-2 text-sm text-white placeholder-stone-500 focus:outline-none focus:border-stone-500"
+          className="campo"
         />
       </div>
 
@@ -84,7 +88,7 @@ function FormArreglo({ inicial, onGuardar, onCancelar, titulo, labelBoton }) {
         <button
           type="submit"
           disabled={guardando}
-          className="flex-1 bg-white text-stone-950 font-semibold py-2.5 rounded-xl text-sm hover:bg-stone-200 transition-colors disabled:opacity-50"
+          className="flex-1 bg-cinta text-stone-950 font-bold rounded-xl text-sm disabled:opacity-50"
         >
           {guardando ? 'Guardando...' : labelBoton}
         </button>
@@ -123,14 +127,14 @@ export default function ArreglosView({ arreglos, formAbierto, setFormAbierto, ac
   const lista = tab === 'activos' ? activos : entregados;
 
   return (
-    <div className="space-y-6">
+    <div className="max-w-3xl mx-auto space-y-5">
       <div className="flex items-center justify-between gap-3">
-        <h2 className="text-xl md:text-2xl font-bold tracking-tight">Arreglos</h2>
+        <h2 className="text-3xl">Arreglos</h2>
         <button
           onClick={() => setFormAbierto(v => !v)}
-          className="bg-white text-stone-950 font-semibold px-4 py-2 rounded-xl text-sm hover:bg-stone-200 transition-colors"
+          className="bg-stone-100 text-stone-950 font-bold px-4 rounded-xl text-sm"
         >
-          {formAbierto ? 'Cancelar' : '+ Nuevo arreglo'}
+          {formAbierto ? 'Cancelar' : 'Nuevo arreglo'}
         </button>
       </div>
 
@@ -150,6 +154,7 @@ export default function ArreglosView({ arreglos, formAbierto, setFormAbierto, ac
           <button
             key={key}
             onClick={() => setTab(key)}
+            aria-pressed={tab === key}
             className={`px-4 py-2 rounded-xl text-sm font-medium transition-colors capitalize ${
               tab === key
                 ? 'bg-white text-stone-950'
@@ -167,13 +172,13 @@ export default function ArreglosView({ arreglos, formAbierto, setFormAbierto, ac
       </div>
 
       {lista.length === 0 ? (
-        <div className="text-center py-16 text-stone-500 text-sm italic">
+        <div className="text-center py-16 text-stone-400">
           {tab === 'activos' ? 'No hay arreglos activos.' : 'No hay arreglos entregados.'}
         </div>
       ) : (
         <div className="space-y-3">
           {lista.map(a => (
-            <div key={a.id} className="bg-stone-900/70 border border-stone-800 rounded-2xl overflow-hidden">
+            <div key={a.id} className="bg-stone-900 border border-stone-800 rounded-2xl overflow-hidden">
               {editandoId === a.id ? (
                 <div className="p-4">
                   <FormArreglo
@@ -189,7 +194,7 @@ export default function ArreglosView({ arreglos, formAbierto, setFormAbierto, ac
                   <div className="space-y-0.5 min-w-0">
                     <p className="font-semibold text-white">{a.cliente}</p>
                     <p className="text-sm text-stone-400 line-clamp-2">{a.descripcion}</p>
-                    <p className={`font-semibold text-sm ${a.precio > 0 ? 'text-emerald-400' : 'text-stone-500'}`}>
+                    <p className={`font-semibold text-sm ${a.precio > 0 ? 'text-salvia' : 'text-stone-400'}`}>
                       {formatearMoneda(a.precio)}
                     </p>
                     {a.precio > 0 && (
@@ -198,32 +203,32 @@ export default function ArreglosView({ arreglos, formAbierto, setFormAbierto, ac
                       </p>
                     )}
                     {(a.pagos || []).map((pago) => (
-                      <p key={pago.id} className="text-[11px] text-stone-500 flex items-center gap-2">
+                      <p key={pago.id} className="text-xs text-stone-400 flex items-center gap-2 tabular-nums">
                         {formatearMoneda(pago.monto)} · {pago.metodo} · {pago.fecha}
                         <button
                           onClick={() => pedirConfirmacion({ text: `¿Eliminar este pago de ${formatearMoneda(pago.monto)}?`, action: () => eliminarPago('arreglos', a, pago) })}
-                          className="tap-target text-stone-500 hover:text-red-400"
+                          className="flex items-center justify-center text-stone-400 hover:text-tiza"
                           aria-label={`Eliminar pago de ${formatearMoneda(pago.monto)}`}
-                        >✕</button>
+                        ><X aria-hidden="true" size={16} /></button>
                       </p>
                     ))}
                   </div>
 
                     <div className="flex flex-wrap items-center gap-2 flex-shrink-0">
                       {parseNumero(a.precio) > 0 && !estaPagado(a) && (
-                        <button onClick={() => abrirPago('arreglos', a.id)} className="tap-target text-xs font-bold px-3 py-1.5 rounded-xl bg-white text-stone-950">
-                          Registrar pago
+                        <button onClick={() => abrirPago('arreglos', a.id)} className="flex items-center gap-2 text-sm font-bold px-3 rounded-xl bg-cinta text-stone-950">
+                          <Banknote aria-hidden="true" size={16} /> Registrar pago
                         </button>
                       )}
                       <button
                         onClick={() => { setEditandoId(a.id); setFormAbierto(false); }}
-                        className="tap-target text-xs font-medium px-3 py-1.5 rounded-xl border border-stone-700 text-stone-300 hover:border-stone-500 hover:text-white transition-colors"
+                        className="text-sm font-semibold px-3 rounded-xl border border-stone-700 text-stone-300 hover:border-stone-500 hover:text-white transition-colors"
                       >
                         Editar
                       </button>
                       <button
                         onClick={() => acciones.cambiarEstado(a)}
-                        className={`tap-target text-xs font-medium px-3 py-1.5 rounded-xl border transition-colors ${
+                        className={`text-sm font-semibold px-3 rounded-xl border transition-colors ${
                           a.estado === 'activo'
                             ? 'bg-amber-950/50 text-amber-300 border-amber-900/50 hover:bg-amber-900/50'
                             : 'bg-emerald-950/50 text-emerald-400 border-emerald-900/50 hover:bg-emerald-900/50'
@@ -233,10 +238,10 @@ export default function ArreglosView({ arreglos, formAbierto, setFormAbierto, ac
                       </button>
                       <button
                         onClick={() => pedirConfirmacion({ text: `¿Eliminar el arreglo de ${a.cliente}? No se puede deshacer.`, action: () => acciones.borrar(a.id) })}
-                        className="tap-target text-xs text-stone-500 hover:text-red-400 transition-colors px-2 py-1.5"
-                        title="Eliminar arreglo"
+                        className="flex items-center justify-center text-stone-400 hover:text-tiza"
+                        aria-label={`Eliminar arreglo de ${a.cliente}`}
                       >
-                        ✕
+                        <Trash2 aria-hidden="true" size={16} />
                       </button>
                     </div>
                 </div>

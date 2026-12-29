@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Plus, Trash2 } from 'lucide-react';
 import CampoDinero from '../components/CampoDinero';
 import { formatearMoneda, valorDineroInicial } from '../domain/numeros';
 import { camposCambiados } from '../domain/pedidos';
@@ -44,7 +45,7 @@ function TelaCard({ t, onBorrar, acciones }) {
   };
 
   return (
-    <div className="bg-stone-900/40 backdrop-blur-md border border-stone-800 rounded-3xl overflow-hidden flex flex-col">
+    <div className="min-w-0 bg-stone-900 border border-stone-800 rounded-2xl overflow-hidden flex flex-col">
       {/* Foto */}
       {t.foto && !editando && (
         <img src={t.foto} alt={t.nombre} className="w-full h-36 object-cover" />
@@ -57,26 +58,26 @@ function TelaCard({ t, onBorrar, acciones }) {
             <h3 className="font-bold text-white leading-tight">{t.nombre}</h3>
             <button
               onClick={onBorrar}
-              className="tap-target flex-shrink-0 text-stone-600 hover:text-red-400 transition-colors text-xs p-1"
-              title="Eliminar"
-            >✕</button>
+              className="shrink-0 -mt-2 -mr-2 flex items-center justify-center text-stone-400 hover:text-tiza"
+              aria-label={`Eliminar ${t.nombre}`}
+            ><Trash2 aria-hidden="true" size={16} /></button>
           </div>
 
           {t.descripcion && <p className="text-xs text-stone-400 mb-1 line-clamp-2">{t.descripcion}</p>}
-          {t.uso && <p className="text-xs text-stone-500 mb-3">Uso: {t.uso}</p>}
+          {t.uso && <p className="text-xs text-stone-400 mb-3">Uso: {t.uso}</p>}
 
           <div className="mt-auto flex items-center justify-between pt-3 border-t border-stone-800/60">
             <div className="space-y-0.5">
-              <p className="text-xs text-stone-500">Stock: <span className="text-stone-300 font-medium">{t.stock || '—'}</span></p>
-              <p className="text-xs text-stone-500">
-                Precio: <span className={`font-semibold ${t.precio > 0 ? 'text-emerald-400' : 'text-stone-500'}`}>
+              <p className="text-xs text-stone-400">Stock: <span className="text-stone-300 font-medium">{t.stock || '—'}</span></p>
+              <p className="text-xs text-stone-400">
+                Precio: <span className={`font-semibold ${t.precio > 0 ? 'text-salvia' : 'text-stone-400'}`}>
                   {t.precio > 0 ? `${formatearMoneda(t.precio)}/m` : '—'}
                 </span>
               </p>
             </div>
             <button
               onClick={abrirEdicion}
-              className="text-xs font-medium px-3 py-1.5 rounded-xl border border-stone-700 text-stone-300 hover:border-stone-500 hover:text-white transition-colors"
+              className="shrink-0 text-sm font-semibold px-3 rounded-xl border border-stone-700 text-stone-200 hover:border-stone-500"
             >
               Editar
             </button>
@@ -95,49 +96,52 @@ function TelaCard({ t, onBorrar, acciones }) {
             <input
               key={name}
               name={name}
+              aria-label={placeholder}
               value={form[name]}
               onChange={handleChange}
               placeholder={placeholder}
               required={required}
-              className="w-full bg-stone-950 border border-stone-800 rounded-xl px-3 py-2 text-sm text-white placeholder-stone-600 outline-none focus:border-stone-500"
+              className="campo"
             />
           ))}
 
           <div className="grid grid-cols-2 gap-2">
             <div>
-              <label className="text-[10px] text-stone-500 block mb-1">Stock</label>
+              <label className="text-xs text-stone-400 block mb-1">Stock</label>
               <input
                 name="stock"
+                aria-label="Stock"
                 value={form.stock}
                 onChange={handleChange}
                 placeholder="Ej: 5m"
-                className="w-full bg-stone-950 border border-stone-800 rounded-xl px-3 py-2 text-sm text-white placeholder-stone-600 outline-none focus:border-stone-500"
+                className="campo"
               />
             </div>
             <div>
-              <label className="text-[10px] text-stone-500 block mb-1">Precio / metro ($)</label>
+              <label className="text-xs text-stone-400 block mb-1">Precio / metro ($)</label>
               <CampoDinero
                 name="precio"
                 aria-label="Precio"
                 value={form.precio}
                 onChange={handleChange}
                 placeholder="0"
-                className="w-full bg-stone-950 border border-stone-800 rounded-xl px-3 py-2 text-sm text-white placeholder-stone-600 outline-none focus:border-stone-500"
+                className="campo"
               />
             </div>
           </div>
 
           <div>
-            <label className="text-[10px] text-stone-500 block mb-1">Foto (opcional)</label>
+            <label className="text-xs text-stone-400 block mb-1">Foto (opcional)</label>
             <input
               type="file"
+              aria-label="Foto"
               accept="image/*"
               onChange={(e) => {
                 const f = e.target.files[0];
                 setArchivoFoto(f || null);
                 setPreview(f ? URL.createObjectURL(f) : null);
               }}
-              className="w-full bg-stone-950 border border-stone-800 rounded-xl p-2 text-xs text-stone-400 file:mr-3 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-stone-800 file:text-white hover:file:bg-stone-700 cursor-pointer"
+              className="campo"
             />
             {(preview || t.foto) && (
               <img
@@ -152,7 +156,7 @@ function TelaCard({ t, onBorrar, acciones }) {
             <button
               type="submit"
               disabled={guardando}
-              className="flex-1 bg-white text-stone-950 font-bold py-2 rounded-xl text-sm hover:bg-stone-200 transition-colors disabled:opacity-50"
+              className="flex-1 bg-cinta text-stone-950 font-bold py-2 rounded-xl text-sm hover:bg-stone-200 transition-colors disabled:opacity-50"
             >
               {guardando ? 'Guardando...' : 'Guardar'}
             </button>
@@ -170,23 +174,29 @@ function TelaCard({ t, onBorrar, acciones }) {
   );
 }
 
-export default function CatalogoTelasView({ telas, filtros, setFiltro, acciones, onBorrar }) {
+export default function CatalogoTelasView({ telas, filtros, setFiltro, acciones, onBorrar, ir }) {
   const busqueda = filtros.busquedaTelas || '';
   const lista = telas.filter((t) => coincideBusqueda(busqueda, t.nombre, t.descripcion, t.uso, t.precio));
 
   return (
     <div>
+      <div className="flex items-center justify-between gap-3 mb-4">
+        <h2 className="text-3xl">Telas</h2>
+        <button onClick={() => ir('nueva-tela')} className="flex items-center gap-1.5 bg-stone-100 text-stone-950 px-4 rounded-xl font-bold text-sm">
+          <Plus aria-hidden="true" size={18} /> Nueva tela
+        </button>
+      </div>
       <input
         type="search"
         placeholder="Buscar tela por nombre, descripción, uso o precio..."
         aria-label="Buscar tela"
-        className="w-full bg-stone-900/50 border border-stone-800 p-4 rounded-2xl mb-6 outline-none text-sm text-white backdrop-blur-md"
+        className="campo mb-4"
         value={busqueda}
         onChange={(e) => setFiltro('busquedaTelas', e.target.value)}
       />
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
         {lista.length === 0 ? (
-          <p className="col-span-full text-stone-500 text-center py-10 italic">{busqueda ? 'No se encontraron telas con esa búsqueda.' : 'Todavía no hay telas.'}</p>
+          <p className="col-span-full text-stone-400 text-center py-10 italic">{busqueda ? 'No se encontraron telas con esa búsqueda.' : 'Todavía no hay telas.'}</p>
         ) : (
           lista.map((t) => <TelaCard key={t.id} t={t} onBorrar={() => onBorrar(t)} acciones={acciones} />)
         )}
