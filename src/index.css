@@ -1,31 +1,111 @@
 @import "tailwindcss";
+@import "@fontsource/young-serif/latin-400.css";
+@import "@fontsource-variable/instrument-sans/index.css";
 
-/* Elimina el delay de 300ms en iOS/Android en todos los elementos interactivos.
-   Esto solo afecta el comportamiento de scroll/zoom, no el click en sí. */
-button, a, [role="button"], select, input, textarea, .interactive {
-  touch-action: manipulation;
+/*
+ * "Mesa de corte": paño oscuro y cálido, hueso de papel de molde, amarillo de cinta
+ * métrica como único acento y tiza roja solo para atrasos y borrados.
+ */
+@theme {
+  --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Young Serif", ui-serif, Georgia, serif;
+
+  --color-stone-50: #faf6ef;
+  --color-stone-100: #f3eee6;
+  --color-stone-200: #e6dfd4;
+  --color-stone-300: #cfc6b9;
+  --color-stone-400: #b0a598;
+  --color-stone-500: #9d9286; /* texto secundario: 6:1 sobre el fondo */
+  --color-stone-600: #8a8075;
+  --color-stone-700: #4a423b;
+  --color-stone-800: #332d28;
+  --color-stone-900: #221e1a;
+  --color-stone-950: #151210;
+
+  --color-cinta: #e9c352;
+  --color-tiza: #f29383;
+  --color-salvia: #a3c9a4;
+
+  --ease-salida: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-/* Suprime el highlight azul/gris del navegador en taps móviles */
-button, a, [role="button"], .interactive {
+:root { color-scheme: dark; }
+
+body {
+  background: var(--color-stone-950);
+  color: var(--color-stone-100);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Puntos de papel de molde. */
+.papel {
+  background-image:
+    radial-gradient(ellipse 90% 55% at 50% -10%, rgb(233 195 82 / 0.07), transparent 70%),
+    radial-gradient(rgb(243 238 230 / 0.055) 1px, transparent 1px);
+  background-size: 100% 100%, 22px 22px;
+  background-attachment: fixed, scroll;
+}
+
+h1, h2, .titulo { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.005em; text-wrap: balance; }
+
+/* Sin capa: ganan a las utilidades. 16px evita el zoom de iPhone; 44px de área táctil. */
+input, select, textarea { font-size: 16px; }
+input:not([type="checkbox"], [type="radio"]), select, button, [role="button"], a.boton { min-height: 44px; }
+button, [role="button"] { min-width: 44px; cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+
+button, a, [role="button"], select, input, textarea {
+  touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Clase utilitaria para botones que necesitan área mínima de toque en mobile */
-.tap-target {
-  min-height: 44px;
-  min-width: 44px;
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
+button, a.boton {
+  transition-property: transform, background-color, border-color, color, opacity;
+  transition-duration: 160ms;
+  transition-timing-function: var(--ease-salida);
+}
+button:not(:disabled):active, a.boton:active { transform: scale(0.97); }
+
+:focus-visible { outline: 2px solid var(--color-cinta); outline-offset: 2px; }
+
+/* Cinta métrica: el avance de lo cobrado sobre el precio. */
+.cinta {
+  position: relative;
+  height: 12px;
+  border-radius: 3px;
+  overflow: hidden;
+  background: var(--color-stone-800);
+}
+.cinta > span {
+  position: absolute;
+  inset: 0;
+  transform-origin: left;
+  background: var(--color-cinta);
+  transition: transform 500ms var(--ease-salida);
+}
+.cinta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(90deg, rgb(21 18 16 / 0.55) 0 1px, transparent 1px 10%) bottom / 100% 100% no-repeat,
+    repeating-linear-gradient(90deg, rgb(21 18 16 / 0.45) 0 1px, transparent 1px 2%) bottom / 100% 45% no-repeat;
 }
 
-@keyframes toastIn {
-  from { opacity: 0; transform: translateX(-50%) translateY(-12px); }
-  to   { opacity: 1; transform: translateX(-50%) translateY(0); }
-}
-@keyframes toastOut {
-  from { opacity: 1; transform: translateX(-50%) translateY(0); }
-  to   { opacity: 0; transform: translateX(-50%) translateY(-8px); }
+/* Pespunte: separa sin caja. */
+.pespunte { border-top: 1px dashed var(--color-stone-700); }
+
+@keyframes entrar { from { opacity: 0; transform: translateY(10px); } }
+.entrar { animation: entrar 260ms var(--ease-salida); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 /* Ocultar barra de scroll en elementos con scrollbar-hide */
@@ -48,11 +128,11 @@ button, a, [role="button"], .interactive {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #292524;
+  background: var(--color-stone-800);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #44403c;
+  background: var(--color-stone-700);
 }
 
 @media print {
