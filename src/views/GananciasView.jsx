@@ -24,9 +24,9 @@ function Item({ item, ir }) {
       onClick={() => (arreglo ? ir('arreglos') : ir('detalle-pedido', { pedidoId: item.id }))}
       className="w-full text-left bg-stone-950 border border-stone-800 p-3 rounded-xl hover:border-stone-600 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2"
     >
-      <span className="min-w-0">
+      <span className="min-w-0 w-full sm:w-auto break-words">
         <span className="flex items-center gap-2 mb-1 flex-wrap">
-          <span className="text-sm font-bold text-stone-100">{item.cliente} — {item.prenda}</span>
+          <span className="min-w-0 max-w-full text-sm font-bold text-stone-100 [overflow-wrap:anywhere]">{item.cliente} — {item.prenda}</span>
           {arreglo && <span className="text-[11px] px-2 py-0.5 rounded font-bold bg-stone-800 text-stone-300">Arreglo</span>}
           <span className={`text-[11px] px-2 py-0.5 rounded font-bold ${rechazado ? 'bg-red-950 text-tiza' : item.pagado ? 'bg-emerald-950 text-salvia' : 'bg-stone-800 text-stone-300'}`}>{estado}</span>
         </span>
