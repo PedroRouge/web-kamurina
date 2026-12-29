@@ -134,7 +134,7 @@ function TelaCard({ t, onBorrar, acciones }) {
                 setArchivoFoto(f || null);
                 setPreview(f ? URL.createObjectURL(f) : null);
               }}
-              className="campo"
+              className="campo file:block file:mb-1.5"
             />
             {(preview || t.foto) && (
               <img
