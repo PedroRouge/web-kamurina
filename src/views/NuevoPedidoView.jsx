@@ -96,7 +96,7 @@ export default function NuevoPedidoView({ clientes, telas, clienteId = '', volve
 
       <div className="flex gap-3">
         <button type="button" onClick={volver} className="w-full border border-linea-fuerte text-tinta rounded-xl font-bold hover:bg-rosa-claro">Cancelar</button>
-        <button type="submit" disabled={ocupado} className="w-full bg-oxido text-white py-3 rounded-full font-bold disabled:opacity-50">
+        <button type="submit" disabled={ocupado} className="w-full bg-rosa text-sobre-rosa py-3 rounded-full font-bold disabled:opacity-50">
           {ocupado ? 'Guardando...' : 'Crear pedido'}
         </button>
       </div>

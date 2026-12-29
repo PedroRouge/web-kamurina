@@ -37,7 +37,7 @@ function FormArreglo({ inicial, onGuardar, onCancelar, titulo, labelBoton }) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="bg-white border border-linea-fuerte rounded-2xl p-4 sm:p-5 space-y-4"
+      className="bg-superficie border border-linea-fuerte rounded-2xl p-4 sm:p-5 space-y-4"
     >
       <h3 className="titulo text-xl">{titulo}</h3>
 
@@ -88,7 +88,7 @@ function FormArreglo({ inicial, onGuardar, onCancelar, titulo, labelBoton }) {
         <button
           type="submit"
           disabled={guardando}
-          className="flex-1 bg-oxido text-white font-bold rounded-full text-sm disabled:opacity-50"
+          className="flex-1 bg-rosa text-sobre-rosa font-bold rounded-full text-sm disabled:opacity-50"
         >
           {guardando ? 'Guardando...' : labelBoton}
         </button>
@@ -131,7 +131,7 @@ export default function ArreglosView({ arreglos, formAbierto, setFormAbierto, ac
       <div className="flex items-center justify-between gap-3">
         <h2 className="text-3xl">Arreglos</h2>
         {!formAbierto && (
-          <button onClick={() => setFormAbierto(true)} className="bg-oxido text-white font-bold px-4 rounded-full text-sm">
+          <button onClick={() => setFormAbierto(true)} className="bg-rosa text-sobre-rosa font-bold px-4 rounded-full text-sm">
             Nuevo arreglo
           </button>
         )}
@@ -156,13 +156,13 @@ export default function ArreglosView({ arreglos, formAbierto, setFormAbierto, ac
             aria-pressed={tab === key}
             className={`px-4 py-2 rounded-xl text-sm font-medium transition-colors capitalize ${
               tab === key
-                ? 'bg-tinta text-white'
-                : 'bg-white text-tinta-suave border border-linea-fuerte hover:text-tinta'
+                ? 'bg-tinta text-papel'
+                : 'bg-superficie text-tinta-suave border border-linea-fuerte hover:text-tinta'
             }`}
           >
             {key.charAt(0).toUpperCase() + key.slice(1)}
             {lista.length > 0 && (
-              <span className={`ml-2 text-xs px-1.5 py-0.5 rounded-full font-bold ${tab === key ? 'bg-white/25 text-white' : 'bg-rosa text-tinta'}`}>
+              <span className={`ml-2 text-xs px-1.5 py-0.5 rounded-full font-bold ${tab === key ? 'bg-papel/15 text-papel' : 'bg-rosa text-sobre-rosa'}`}>
                 {lista.length}
               </span>
             )}
@@ -177,7 +177,7 @@ export default function ArreglosView({ arreglos, formAbierto, setFormAbierto, ac
       ) : (
         <div className="space-y-3">
           {lista.map(a => (
-            <div key={a.id} className="bg-white border border-linea shadow-suave rounded-2xl overflow-hidden">
+            <div key={a.id} className="bg-superficie border border-linea shadow-suave rounded-2xl overflow-hidden">
               {editandoId === a.id ? (
                 <div className="p-4">
                   <FormArreglo
@@ -215,7 +215,7 @@ export default function ArreglosView({ arreglos, formAbierto, setFormAbierto, ac
 
                     <div className="flex flex-wrap items-center gap-2 flex-shrink-0">
                       {parseNumero(a.precio) > 0 && !estaPagado(a) && (
-                        <button onClick={() => abrirPago('arreglos', a.id)} className="flex items-center gap-2 text-sm font-bold px-3 rounded-full bg-oxido text-white">
+                        <button onClick={() => abrirPago('arreglos', a.id)} className="flex items-center gap-2 text-sm font-bold px-3 rounded-full bg-rosa text-sobre-rosa">
                           <Banknote aria-hidden="true" size={16} /> Registrar pago
                         </button>
                       )}
@@ -229,7 +229,7 @@ export default function ArreglosView({ arreglos, formAbierto, setFormAbierto, ac
                         onClick={() => acciones.cambiarEstado(a)}
                         className={`text-sm font-semibold px-3 rounded-xl border transition-colors ${
                           a.estado === 'activo'
-                            ? 'bg-rosa-claro text-oxido border-oxido/30 hover:bg-rosa'
+                            ? 'bg-rosa-claro text-oxido border-oxido/30 hover:bg-rosa-medio'
                             : 'bg-exito-claro text-exito border-exito/40 hover:bg-exito/15'
                         }`}
                       >

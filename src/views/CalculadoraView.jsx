@@ -115,7 +115,7 @@ export default function CalculadoraView({ calc, setCalc, telas, pedidos, accione
                 <option value="">Elegí un pedido...</option>
                 {pedidos.map(p => <option key={p.id} value={p.id}>{p.cliente} — {p.prenda} ({numeroVisible(p)})</option>)}
               </select>
-              <button type="submit" className="w-full bg-oxido text-white py-3 rounded-full font-bold">
+              <button type="submit" className="w-full bg-rosa text-sobre-rosa py-3 rounded-full font-bold">
                 Asignar precio al pedido
               </button>
             </>
@@ -124,7 +124,7 @@ export default function CalculadoraView({ calc, setCalc, telas, pedidos, accione
       </div>
 
       {/* ── DESGLOSE (debajo en mobile, derecha en desktop) ── */}
-      <div className="bg-white border border-linea shadow-suave p-5 rounded-2xl flex flex-col gap-4">
+      <div className="bg-superficie border border-linea shadow-suave p-5 rounded-2xl flex flex-col gap-4">
         <div>
           <h3 className="titulo text-xl mb-4">Desglose de costos</h3>
           <div className="space-y-3 text-sm">

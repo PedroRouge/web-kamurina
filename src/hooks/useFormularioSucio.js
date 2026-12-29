@@ -19,7 +19,7 @@ export function useFormularioSucio(pedirConfirmacion) {
       text: 'Tenés información sin guardar. ¿Qué querés hacer?',
       buttons: [
         { text: 'Salir sin guardar', action: () => { sucio.current = false; salir(); }, style: 'bg-peligro-claro text-peligro border border-peligro/50 hover:bg-peligro/15' },
-        { text: 'Guardar ahora', action: () => formRef.current?.requestSubmit(), style: 'bg-tinta text-white hover:bg-tinta/85' }
+        { text: 'Guardar ahora', action: () => formRef.current?.requestSubmit(), style: 'bg-tinta text-papel hover:bg-tinta/85' }
       ]
     });
     return true;

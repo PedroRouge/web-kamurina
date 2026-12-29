@@ -32,8 +32,8 @@ export default function FotosPedido({ pedido, acciones, pedirConfirmacion, setFo
         </div>
       )}
       <form onSubmit={(e) => { e.preventDefault(); subir(e.currentTarget); }} className="flex flex-col sm:flex-row gap-2">
-        <input name="nuevaFotoArchivo" type="file" accept="image/*" aria-label="Nueva foto" className="w-full min-w-0 bg-white p-2.5 rounded-xl border border-linea text-xs text-tinta file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-rosa-claro file:text-tinta cursor-pointer" />
-        <button type="submit" disabled={subiendo} className="bg-oxido text-white px-4 rounded-full text-sm font-bold whitespace-nowrap hover:bg-oxido/90 disabled:opacity-50">
+        <input name="nuevaFotoArchivo" type="file" accept="image/*" aria-label="Nueva foto" className="w-full min-w-0 bg-superficie p-2.5 rounded-xl border border-linea text-xs text-tinta file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-rosa-claro file:text-tinta cursor-pointer" />
+        <button type="submit" disabled={subiendo} className="bg-rosa text-sobre-rosa px-4 rounded-full text-sm font-bold whitespace-nowrap hover:bg-rosa/90 disabled:opacity-50">
           {subiendo ? 'Subiendo...' : 'Agregar foto'}
         </button>
       </form>

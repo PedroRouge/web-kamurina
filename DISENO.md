@@ -1,23 +1,25 @@
 # Dirección de arte: "La etiqueta del atelier"
 
-Concepto: la app se ve como la marca de ella. Etiqueta cosida (wordmark fino y espaciado), papel de molde claro,
-el rosa de su "agenda abierta", el óxido de la blusa y los carreteles, hilo como separador. Las fotos de las prendas mandan.
+Concepto: la app se ve como la marca de ella, de noche. Etiqueta cosida (wordmark fino y espaciado, en crema) sobre
+un ciruela-café cálido, el rosa de su "agenda abierta" como acento, la terracota de blusa y carreteles de apoyo,
+hilo como separador. Las fotos de las prendas mandan.
 
-Referencias: logo (KAMURINA geométrica fina, negro sobre blanco) y su Instagram. No se usan fotos de Instagram como assets.
-Crema + serif + terracota podría ser un default; acá lo fija la marca, y el protagonista es rosa + wordmark negro.
+Referencias: logo (KAMURINA geométrica fina) y su Instagram. No se usan fotos de Instagram como assets.
+Único tema oscuro, sin selector (`color-scheme: dark`). Ficha impresa, reporte y PDF quedan claros (papel):
+`@media print` restituye los tokens claros.
 
-| Token | Hex | Uso | Contraste |
+| Token | Hex | Uso | Contraste (sobre fondo / tarjeta) |
 |---|---|---|---|
-| papel | #FBF7F4 | fondo | |
-| white | #FFFFFF | tarjetas, campos | |
-| tinta | #231C1A | texto | 16:1 sobre papel |
-| tinta-suave | #6B5B55 | texto secundario | 6:1 |
-| rosa | #F0B8C0 | rellenos y bandas; nunca texto | tinta encima 10:1 |
-| rosa-claro | #FBE6E8 | selección, hover | |
-| oxido | #95482A | acción principal, enlaces | blanco encima 6.6:1 |
-| linea / linea-fuerte | #EBDFD9 / #9C8780 | separadores / borde de campos (3:1) | |
-| peligro | #B3261E | atraso y borrado, siempre con texto | 6.5:1 |
-| exito | #2F6B45 | cobrado | 6.3:1 |
+| papel | #1A1315 | fondo | |
+| superficie / campo | #261C1F / #1F1719 | tarjetas, diálogos / campos | |
+| tinta | #F4E8DD | texto | 15.2 / 13.8 |
+| tinta-suave | #BFA9A1 | texto secundario | 8.3 / 7.5 |
+| rosa / sobre-rosa | #E9B2BC / #2A171B | acción principal, activo, foco / texto encima | 10.2 / 9.3; encima 9.4 |
+| rosa-claro / rosa-medio | #382529 / #4A3036 | selección, botón secundario / hover | |
+| oxido | #E2946F | enlaces, bordes de apoyo | 7.6 / 6.9 |
+| linea / linea-fuerte | #3D2E32 / #8B7175 | separadores / borde de campos | 4.1 / 3.7 |
+| peligro | #FF9D94 | atraso y borrado, siempre con texto | 9.2 / 8.4 |
+| exito | #93CDA2 | cobrado | 10.2 / 9.3 |
 
 Tipografía (fontsource, local): Bodoni Moda para títulos (títulos de vista en mayúsculas como sus placas; nombres en tarjetas en caja normal),
 Instrument Sans para interfaz y cifras, Sacramento solo en el login (la script de sus placas).

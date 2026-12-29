@@ -9,7 +9,7 @@ export default function SolicitudesView({ solicitudes, alRechazar, acciones }) {
           <p className="col-span-full text-tinta-suave text-center py-10 italic">No hay nuevas solicitudes de pedidos pendientes de aprobación.</p>
         ) : (
           solicitudes.map(p => (
-            <div key={p.id} className="min-w-0 bg-white border border-linea-fuerte p-5 rounded-2xl relative flex flex-col justify-between">
+            <div key={p.id} className="min-w-0 bg-superficie border border-linea-fuerte p-5 rounded-2xl relative flex flex-col justify-between">
               <div>
                 <div className="flex justify-between items-start mb-4">
                   <span className="text-xs text-tinta-suave">{numeroVisible(p)}</span>
@@ -40,7 +40,7 @@ export default function SolicitudesView({ solicitudes, alRechazar, acciones }) {
                 </button>
                 <button 
                   onClick={() => acciones.aceptar(p)}
-                  className="flex-1 bg-oxido text-white py-2.5 rounded-full text-sm font-bold hover:bg-oxido/90 transition-colors"
+                  className="flex-1 bg-rosa text-sobre-rosa py-2.5 rounded-full text-sm font-bold hover:bg-rosa/90 transition-colors"
                 >
                   Aceptar
                 </button>

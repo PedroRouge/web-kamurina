@@ -18,7 +18,7 @@ export default function ClientesView({ clientes, pedidos, filtros, setFiltro, ir
     <div className="max-w-2xl mx-auto">
       <div className="flex items-center justify-between gap-3 mb-4">
         <h2 className="text-3xl">{archivadas ? 'Clientas archivadas' : 'Clientas'}</h2>
-        <button onClick={() => ir('nuevo-cliente')} className="hidden sm:flex items-center gap-1.5 bg-oxido text-white px-4 rounded-full font-bold text-sm">
+        <button onClick={() => ir('nuevo-cliente')} className="hidden sm:flex items-center gap-1.5 bg-rosa text-sobre-rosa px-4 rounded-full font-bold text-sm">
           <UserPlus aria-hidden="true" size={18} /> Nueva clienta
         </button>
       </div>
@@ -29,7 +29,7 @@ export default function ClientesView({ clientes, pedidos, filtros, setFiltro, ir
           placeholder="Nombre o teléfono"
           aria-label="Buscar clienta"
           value={busqueda}
-          className="w-full bg-white border border-linea-fuerte py-2.5 pl-10 pr-3 rounded-xl"
+          className="w-full bg-superficie border border-linea-fuerte py-2.5 pl-10 pr-3 rounded-xl"
           onChange={(e) => setFiltro('busquedaClientes', e.target.value)}
         />
       </div>
@@ -48,7 +48,7 @@ export default function ClientesView({ clientes, pedidos, filtros, setFiltro, ir
             const activos = activosDe(c);
             return (
               <li key={c.id}>
-                <button onClick={() => ir('detalle-cliente', { clienteId: c.id })} className="w-full flex items-center gap-3 py-3 text-left hover:bg-white">
+                <button onClick={() => ir('detalle-cliente', { clienteId: c.id })} className="w-full flex items-center gap-3 py-3 text-left hover:bg-superficie">
                   <span className="flex-1 min-w-0">
                     <span className="titulo block text-xl break-words">{c.nombre}</span>
                     <span className="block text-sm text-tinta-suave tabular-nums">{c.telefono}</span>

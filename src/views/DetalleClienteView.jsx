@@ -29,7 +29,7 @@ function ListaMedidas({ medidas, nombres, impresion }) {
 function PedidoDeClienta({ pedido: p, acciones, ir, pedirConfirmacion, setFotoAmpliada, conEspera }) {
   const rechazado = p.estado === RECHAZADO;
   return (
-    <div className={`bg-white border p-4 rounded-2xl flex flex-col gap-3 ${rechazado ? 'border-peligro/50' : 'border-linea'}`}>
+    <div className={`bg-superficie border p-4 rounded-2xl flex flex-col gap-3 ${rechazado ? 'border-peligro/50' : 'border-linea'}`}>
       <div className="flex items-start justify-between gap-2">
         <button onClick={() => ir('detalle-pedido', { pedidoId: p.id })} className="text-left text-base font-bold hover:underline min-w-0 break-words">
           {p.prenda} (<span className={rechazado ? 'text-peligro' : ''}>{p.estado}</span>) · {numeroVisible(p)}
@@ -48,7 +48,7 @@ function PedidoDeClienta({ pedido: p, acciones, ir, pedirConfirmacion, setFotoAm
         )}
         {p.entrega && <span className="text-xs text-tinta-suave">Entrega {fechaCorta(p.entrega)}</span>}
       </div>
-      {p.descripcionDetalle && <p className="text-xs text-tinta bg-white p-2.5 rounded-xl border border-linea"><strong>Detalles:</strong> {p.descripcionDetalle}</p>}
+      {p.descripcionDetalle && <p className="text-xs text-tinta bg-superficie p-2.5 rounded-xl border border-linea"><strong>Detalles:</strong> {p.descripcionDetalle}</p>}
       {rechazado && p.motivoRechazo && (
         <p className="text-xs text-peligro bg-peligro-claro border border-peligro/50 p-2.5 rounded-xl"><strong className="text-peligro block mb-0.5">Motivo de rechazo:</strong> {p.motivoRechazo}</p>
       )}
@@ -78,7 +78,7 @@ export default function DetalleClienteView({ cliente, clientes, pedidos, ir, vol
         </div>
 
         <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 mb-2">
-          <button onClick={() => ir('nuevo-pedido', { clienteId: cliente.id })} className="col-span-2 bg-oxido text-white px-4 rounded-full text-sm font-bold">Nuevo pedido</button>
+          <button onClick={() => ir('nuevo-pedido', { clienteId: cliente.id })} className="col-span-2 bg-rosa text-sobre-rosa px-4 rounded-full text-sm font-bold">Nuevo pedido</button>
           <button onClick={() => ir('editar-cliente', { clienteId: cliente.id })} className={BOTON}>Editar datos y medidas</button>
           <button onClick={() => window.print()} className={BOTON}>Imprimir ficha</button>
           {cliente.archivado ? (
@@ -101,19 +101,19 @@ export default function DetalleClienteView({ cliente, clientes, pedidos, ir, vol
         </WhatsAppBoton>
 
         <h3 className="titulo text-xl mb-3">Medidas (cm)</h3>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5 text-sm mb-8 bg-white p-4 rounded-2xl border border-linea tabular-nums">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5 text-sm mb-8 bg-superficie p-4 rounded-2xl border border-linea tabular-nums">
           {columnas.map((col, i) => <ListaMedidas key={i} medidas={cliente.medidas} nombres={col} />)}
         </div>
 
         {sugeridos.length > 0 && (
-          <div className="mb-8 bg-white border border-dashed border-oxido/50 rounded-2xl p-4">
+          <div className="mb-8 bg-superficie border border-dashed border-oxido/50 rounded-2xl p-4">
             <h3 className="text-base font-bold text-oxido mb-1">Posibles pedidos de esta clienta</h3>
             <p className="text-xs text-tinta-suave mb-3">Coinciden el nombre o el teléfono y no están vinculados a nadie.</p>
             <ul className="space-y-2">
               {sugeridos.map((p) => (
                 <li key={p.id} className="flex items-center justify-between gap-3 text-sm">
                   <span className="min-w-0">{p.prenda} · {p.cliente} · {numeroVisible(p)}</span>
-                  <button onClick={() => acciones.vincular(p, cliente)} className="shrink-0 bg-oxido text-white font-bold px-3 rounded-full">Vincular</button>
+                  <button onClick={() => acciones.vincular(p, cliente)} className="shrink-0 bg-rosa text-sobre-rosa font-bold px-3 rounded-full">Vincular</button>
                 </li>
               ))}
             </ul>

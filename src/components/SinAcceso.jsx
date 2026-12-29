@@ -15,7 +15,7 @@ export default function SinAcceso({ estado }) {
             : 'Puede ser la conexión a internet o que esta cuenta no tenga permiso. Probá de nuevo o ingresá con la cuenta del taller. Tus datos no se tocaron.'}
         </p>
         {estado === 'error' && (
-          <button onClick={reintentarRol} className="w-full bg-oxido text-white rounded-full font-bold mb-3">Reintentar</button>
+          <button onClick={reintentarRol} className="w-full bg-rosa text-sobre-rosa rounded-full font-bold mb-3">Reintentar</button>
         )}
         <button onClick={() => cerrarSesion({ forzar: true })} className="w-full border border-linea-fuerte text-tinta rounded-xl font-bold">Cerrar sesión</button>
       </div>

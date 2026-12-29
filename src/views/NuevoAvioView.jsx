@@ -71,7 +71,7 @@ export default function NuevoAvioView({ acciones, ir, conEspera, mostrarToast })
         )}
       </div>
 
-      <button type="submit" disabled={ocupado} className="w-full mt-6 bg-oxido text-white py-3 rounded-full font-bold disabled:opacity-50">
+      <button type="submit" disabled={ocupado} className="w-full mt-6 bg-rosa text-sobre-rosa py-3 rounded-full font-bold disabled:opacity-50">
         {ocupado ? 'Guardando...' : 'Guardar avío'}
       </button>
     </form>

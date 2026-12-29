@@ -47,7 +47,7 @@ function AvioCard({ a, onBorrar, acciones }) {
   };
 
   return (
-    <div className="min-w-0 bg-white border border-linea shadow-suave rounded-2xl overflow-hidden flex flex-col">
+    <div className="min-w-0 bg-superficie border border-linea shadow-suave rounded-2xl overflow-hidden flex flex-col">
       {a.foto && !editando && (
         <img src={a.foto} alt={a.nombre} className="foto w-full aspect-[4/3] object-cover" />
       )}
@@ -166,7 +166,7 @@ function AvioCard({ a, onBorrar, acciones }) {
             <button
               type="submit"
               disabled={guardando}
-              className="flex-1 bg-oxido text-white font-bold py-2 rounded-full text-sm hover:bg-oxido/90 transition-colors disabled:opacity-50"
+              className="flex-1 bg-rosa text-sobre-rosa font-bold py-2 rounded-full text-sm hover:bg-rosa/90 transition-colors disabled:opacity-50"
             >
               {guardando ? 'Guardando...' : 'Guardar'}
             </button>
@@ -192,7 +192,7 @@ export default function CatalogoAviosView({ avios, filtros, setFiltro, acciones,
     <div>
       <div className="flex items-center justify-between gap-3 mb-4">
         <h2 className="text-3xl">Avíos</h2>
-        <button onClick={() => ir('nuevo-avio')} className="flex items-center gap-1.5 bg-oxido text-white px-4 rounded-full font-bold text-sm">
+        <button onClick={() => ir('nuevo-avio')} className="flex items-center gap-1.5 bg-rosa text-sobre-rosa px-4 rounded-full font-bold text-sm">
           <Plus aria-hidden="true" size={18} /> Nuevo avío
         </button>
       </div>

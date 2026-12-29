@@ -4,33 +4,37 @@
 @import "@fontsource/sacramento/latin-400.css";
 
 /*
- * "La etiqueta del atelier" (DISENO.md): papel claro, rosa de sus placas, óxido de blusa y carreteles.
- * El rosa solo rellena; el texto va en tinta u óxido.
+ * "La etiqueta del atelier" (DISENO.md): de noche: ciruela-café, crema, rosa de sus placas y terracota.
+ * Único tema oscuro. La impresión vuelve al papel claro.
  */
 @theme {
   --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Bodoni Moda Variable", "Bodoni 72", Didot, ui-serif, serif;
   --font-script: "Sacramento", cursive;
 
-  --color-papel: #fbf7f4;
-  --color-tinta: #231c1a;
-  --color-tinta-suave: #6b5b55;
-  --color-rosa: #f0b8c0;
-  --color-rosa-claro: #fbe6e8;
-  --color-oxido: #95482a;
-  --color-linea: #ebdfd9;
-  --color-linea-fuerte: #9c8780;
-  --color-peligro: #b3261e;
-  --color-peligro-claro: #fcecea;
-  --color-exito: #2f6b45;
-  --color-exito-claro: #e8f2ea;
+  --color-papel: #1a1315;
+  --color-superficie: #261c1f;
+  --color-campo: #1f1719;
+  --color-tinta: #f4e8dd;
+  --color-tinta-suave: #bfa9a1;
+  --color-rosa: #e9b2bc;
+  --color-rosa-claro: #382529;
+  --color-rosa-medio: #4a3036;
+  --color-sobre-rosa: #2a171b;
+  --color-oxido: #e2946f;
+  --color-linea: #3d2e32;
+  --color-linea-fuerte: #8b7175;
+  --color-peligro: #ff9d94;
+  --color-peligro-claro: #46201f;
+  --color-exito: #93cda2;
+  --color-exito-claro: #1e3426;
 
-  --shadow-suave: 0 1px 2px rgb(94 52 40 / 0.06), 0 8px 24px -16px rgb(94 52 40 / 0.28);
-  --shadow-alta: 0 2px 8px rgb(94 52 40 / 0.1), 0 24px 48px -16px rgb(94 52 40 / 0.3);
+  --shadow-suave: 0 1px 2px rgb(0 0 0 / 0.35), 0 8px 24px -16px rgb(0 0 0 / 0.7);
+  --shadow-alta: 0 2px 8px rgb(0 0 0 / 0.4), 0 24px 48px -16px rgb(0 0 0 / 0.75);
   --ease-salida: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-:root { color-scheme: light; }
+:root { color-scheme: dark; }
 
 body {
   background: var(--color-papel);
@@ -70,7 +74,7 @@ button, a.boton {
 }
 button:not(:disabled):active, a.boton:active { transform: scale(0.97); }
 
-:focus-visible { outline: 2px solid var(--color-oxido); outline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--color-rosa); outline-offset: 2px; }
 
 /* Cinta métrica: el avance de lo cobrado sobre el precio. */
 .cinta {
@@ -84,7 +88,7 @@ button:not(:disabled):active, a.boton:active { transform: scale(0.97); }
   position: absolute;
   inset: 0;
   transform-origin: left;
-  background: var(--color-oxido);
+  background: var(--color-rosa);
   transition: transform 500ms var(--ease-salida);
 }
 .cinta::after {
@@ -92,12 +96,12 @@ button:not(:disabled):active, a.boton:active { transform: scale(0.97); }
   position: absolute;
   inset: 0;
   background:
-    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.75) 0 1px, transparent 1px 10%) bottom / 100% 100% no-repeat,
-    repeating-linear-gradient(90deg, rgb(35 28 26 / 0.18) 0 1px, transparent 1px 2%) bottom / 100% 45% no-repeat;
+    repeating-linear-gradient(90deg, rgb(26 19 21 / 0.75) 0 1px, transparent 1px 10%) bottom / 100% 100% no-repeat,
+    repeating-linear-gradient(90deg, rgb(244 232 221 / 0.2) 0 1px, transparent 1px 2%) bottom / 100% 45% no-repeat;
 }
 
 /* Filo suave para que una prenda blanca no se funda con la tarjeta. */
-.foto { outline: 1px solid rgb(35 28 26 / 0.08); outline-offset: -1px; }
+.foto { outline: 1px solid rgb(244 232 221 / 0.12); outline-offset: -1px; }
 
 /* Pespunte: separa sin caja. */
 .pespunte { border-top: 1px dashed var(--color-linea-fuerte); }
@@ -142,10 +146,34 @@ button:not(:disabled):active, a.boton:active { transform: scale(0.97); }
 }
 
 @media print {
+  /* Papel: la ficha y el reporte usan los tokens claros. */
+  :root {
+    color-scheme: light;
+    --color-papel: #fbf7f4;
+    --color-superficie: #fff;
+    --color-campo: #fff;
+    --color-tinta: #231c1a;
+    --color-tinta-suave: #6b5b55;
+    --color-rosa: #f0b8c0;
+    --color-rosa-claro: #fbe6e8;
+    --color-sobre-rosa: #231c1a;
+    --color-oxido: #95482a;
+    --color-linea: #ebdfd9;
+    --color-linea-fuerte: #9c8780;
+    --color-peligro: #b3261e;
+    --color-peligro-claro: #fcecea;
+    --color-exito: #2f6b45;
+    --color-exito-claro: #e8f2ea;
+    --shadow-suave: none;
+    --shadow-alta: none;
+  }
   @page {
     /* Esto quita TODO el margen del navegador. Lo pega al borde absoluto. */
     margin: 0 !important; 
   }
+
+  /* Sin transiciones: que no se imprima un color a medio cambiar. */
+  * { transition: none !important; }
 
   ::-webkit-scrollbar {
     display: none;
@@ -193,7 +221,7 @@ button:not(:disabled):active, a.boton:active { transform: scale(0.97); }
     padding: 0.625rem 0.75rem;
     border: 1px solid var(--color-linea-fuerte);
     border-radius: 0.75rem;
-    background: #fff;
+    background: var(--color-campo);
     color: var(--color-tinta);
   }
   .campo::placeholder { color: var(--color-tinta-suave); }

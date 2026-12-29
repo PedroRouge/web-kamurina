@@ -80,7 +80,7 @@ function FormPedido({ pedido, telas, alGuardar, alRechazar }) {
         </label>
       </div>
       {error && <p role="alert" className="text-peligro text-sm mb-3">{error}</p>}
-      <button type="submit" disabled={ocupado} className="w-full bg-oxido text-white py-3 rounded-full font-bold mb-6 hover:bg-oxido/90 disabled:opacity-50">
+      <button type="submit" disabled={ocupado} className="w-full bg-rosa text-sobre-rosa py-3 rounded-full font-bold mb-6 hover:bg-rosa/90 disabled:opacity-50">
         {ocupado ? 'Guardando...' : 'Guardar cambios'}
       </button>
     </form>
@@ -129,7 +129,7 @@ function Pagos({ pedido, abrirPago, pedirConfirmacion, eliminarPago }) {
       )}
 
       {!rechazado && precio > 0 && !pagado && (
-        <button type="button" onClick={() => abrirPago('pedidos', pedido.id)} className="w-full bg-oxido text-white py-3 rounded-full font-bold text-sm">
+        <button type="button" onClick={() => abrirPago('pedidos', pedido.id)} className="w-full bg-rosa text-sobre-rosa py-3 rounded-full font-bold text-sm">
           Registrar pago o seña
         </button>
       )}
@@ -150,7 +150,7 @@ export default function DetallePedidoView({ pedido, telas, clientes, ir, volver,
   };
 
   return (
-    <div className={`bg-white border p-4 sm:p-6 md:p-10 rounded-3xl max-w-3xl mx-auto ${esRechazado ? 'border-peligro/50' : 'border-linea'}`}>
+    <div className={`bg-superficie border p-4 sm:p-6 md:p-10 rounded-3xl max-w-3xl mx-auto ${esRechazado ? 'border-peligro/50' : 'border-linea'}`}>
       <div className="flex items-start justify-between gap-3 mb-6">
         <div className="min-w-0">
           <h2 className="text-3xl break-words">{pedido.cliente}</h2>
@@ -180,7 +180,7 @@ export default function DetallePedidoView({ pedido, telas, clientes, ir, volver,
           onClick={() => pedirConfirmacion({
             text: `¿Qué querés hacer con el pedido "${pedido.prenda}" (${numeroVisible(pedido)})?`,
             buttons: [
-              { text: 'Solo quitar del inicio (queda en el historial)', action: salirY(acciones.ocultar), style: 'bg-rosa-claro text-tinta hover:bg-rosa text-sm' },
+              { text: 'Solo quitar del inicio (queda en el historial)', action: salirY(acciones.ocultar), style: 'bg-rosa-claro text-tinta hover:bg-rosa-medio text-sm' },
               { text: totalPagado(pedido) > 0 ? `Eliminar definitivamente (tiene ${formatearMoneda(totalPagado(pedido))} cobrados)` : 'Eliminar definitivamente', action: salirY(acciones.borrar), style: 'bg-peligro-claro text-peligro border border-peligro/50 text-sm' }
             ]
           })}

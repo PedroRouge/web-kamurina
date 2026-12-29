@@ -4,9 +4,9 @@ import json, subprocess
 from pathlib import Path
 from PIL import Image, ImageDraw
 
-VERSION = 'k3'
+VERSION = 'k4'
 RAIZ = Path(__file__).resolve().parent.parent
-TINTA, BLANCO = '#231c1a', '#ffffff'
+CREMA, NOCHE = '#f4e8dd', '#1a1315'
 
 def trazar(palabra):
     js = f"import('./src/constants/wordmark.js').then(m=>console.log(JSON.stringify(m.trazarPalabra('{palabra}'))))"
@@ -17,16 +17,16 @@ def dibujar(nombre, lado, palabra, proporcion, grosor, redondo=False):
     w = trazar(palabra)
     esc = s * proporcion / max(w['ancho'], w['alto'])
     ox, oy = (s - w['ancho'] * esc) / 2, (s - w['alto'] * esc) / 2
-    img = Image.new('RGBA', (s, s), (0, 0, 0, 0) if redondo else BLANCO)
+    img = Image.new('RGBA', (s, s), (0, 0, 0, 0) if redondo else NOCHE)
     d = ImageDraw.Draw(img)
     if redondo:
-        d.ellipse([0, 0, s - 1, s - 1], fill=BLANCO)
+        d.ellipse([0, 0, s - 1, s - 1], fill=NOCHE)
     g = max(1, round(grosor * esc))
     for t in w['trazos']:
         pts = [(ox + x * esc, oy + y * esc) for x, y in t]
-        d.line(pts, fill=TINTA, width=g, joint='curve')
+        d.line(pts, fill=CREMA, width=g, joint='curve')
         for x, y in (pts[0], pts[-1]):
-            d.ellipse([x - g / 2, y - g / 2, x + g / 2, y + g / 2], fill=TINTA)
+            d.ellipse([x - g / 2, y - g / 2, x + g / 2, y + g / 2], fill=CREMA)
     img.resize((lado, lado), Image.LANCZOS).save(RAIZ / 'public' / nombre)
 
 # Monograma K: el nombre completo no se lee a tamaño de icono.

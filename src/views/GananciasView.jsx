@@ -52,7 +52,7 @@ export default function GananciasView({ resumen, ir, exportarReportePDF, isPdfEx
           <h2 className="text-3xl">Ganancias</h2>
           <p className="text-tinta-suave text-xs mt-1">Cobrado según la fecha de cada pago. Contratado según la fecha de alta. Ganancia: cobrado menos materiales.</p>
         </div>
-        <button onClick={exportarReportePDF} disabled={isPdfExporting} className="shrink-0 whitespace-nowrap bg-oxido text-white px-4 rounded-full text-sm font-bold hover:bg-oxido/90 disabled:opacity-60">
+        <button onClick={exportarReportePDF} disabled={isPdfExporting} className="shrink-0 whitespace-nowrap bg-rosa text-sobre-rosa px-4 rounded-full text-sm font-bold hover:bg-rosa/90 disabled:opacity-60">
           {isPdfExporting ? 'Generando PDF...' : 'Exportar PDF'}
         </button>
       </div>
@@ -68,7 +68,7 @@ export default function GananciasView({ resumen, ir, exportarReportePDF, isPdfEx
       ) : (
         <div className="space-y-6 print-ganancias-exclusiva">
           {meses.map(([mes, datos]) => (
-            <section key={mes} className="bg-white border border-linea shadow-suave p-4 sm:p-5 rounded-2xl">
+            <section key={mes} className="bg-superficie border border-linea shadow-suave p-4 sm:p-5 rounded-2xl">
               <div className="border-b border-linea pb-4 mb-4">
                 <h3 className="titulo text-xl first-letter:uppercase mb-3">{nombreMes(mes)}</h3>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">

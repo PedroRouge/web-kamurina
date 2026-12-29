@@ -22,7 +22,7 @@ const ESTADOS_FILTRO = [
 ];
 
 const TONOS = { atrasado: 'text-peligro', pronto: 'text-oxido', neutro: 'text-tinta-suave' };
-const PRIMARIO = 'flex-1 flex items-center justify-center gap-2 bg-rosa-claro hover:bg-rosa text-tinta px-3 rounded-full text-sm font-bold whitespace-nowrap [&>svg]:shrink-0';
+const PRIMARIO = 'flex-1 flex items-center justify-center gap-2 bg-rosa-claro hover:bg-rosa-medio text-tinta px-3 rounded-full text-sm font-bold whitespace-nowrap [&>svg]:shrink-0';
 
 function TarjetaPedido({ pedido: p, telefono, ir, acciones, abrirPago, alRechazar, pedirConfirmacion, setFotoAmpliada }) {
   const rechazado = p.estado === RECHAZADO;
@@ -36,13 +36,13 @@ function TarjetaPedido({ pedido: p, telefono, ir, acciones, abrirPago, alRechaza
     title: 'Quitar o eliminar',
     text: `¿Qué querés hacer con el pedido "${p.prenda}" (${numeroVisible(p)})?`,
     buttons: [
-      { text: 'Solo quitar del inicio (queda en el historial)', action: () => acciones.ocultar(p.id), style: 'bg-rosa-claro text-tinta hover:bg-rosa text-sm' },
+      { text: 'Solo quitar del inicio (queda en el historial)', action: () => acciones.ocultar(p.id), style: 'bg-rosa-claro text-tinta hover:bg-rosa-medio text-sm' },
       { text: totalPagado(p) > 0 ? `Eliminar definitivamente (tiene ${formatearMoneda(totalPagado(p))} cobrados)` : 'Eliminar definitivamente', action: () => acciones.borrar(p.id), style: 'bg-peligro-claro text-peligro border border-peligro/50 text-sm' }
     ]
   });
 
   return (
-    <article className={`relative flex flex-col gap-4 min-w-0 rounded-2xl bg-white p-4 sm:p-5 border transition-colors ${atrasado || rechazado ? 'border-peligro/50' : 'border-linea hover:border-oxido'}`}>
+    <article className={`relative flex flex-col gap-4 min-w-0 rounded-2xl bg-superficie p-4 sm:p-5 border transition-colors ${atrasado || rechazado ? 'border-peligro/50' : 'border-linea hover:border-oxido'}`}>
       <div className="flex items-center justify-between gap-2 -mt-1.5">
         <p className={`text-sm font-bold first-letter:uppercase ${TONOS[entrega.tono]}`}>{entrega.texto}</p>
         <button onClick={opciones} className="relative z-10 -mr-2 flex items-center justify-center rounded-xl text-tinta-suave hover:text-tinta" aria-label={`Quitar o eliminar el pedido de ${p.cliente}`}>
@@ -115,7 +115,7 @@ function TarjetaPedido({ pedido: p, telefono, ir, acciones, abrirPago, alRechaza
 
 function TarjetaArreglo({ arreglo: a, abrirPago }) {
   return (
-    <article className="rounded-2xl bg-white border border-linea shadow-suave p-4 sm:p-5 space-y-4">
+    <article className="rounded-2xl bg-superficie border border-linea shadow-suave p-4 sm:p-5 space-y-4">
       <div>
         <h3 className="titulo text-2xl break-words">{a.cliente}</h3>
         <p className="text-tinta break-words">{a.descripcion}</p>
@@ -173,10 +173,10 @@ export default function DashboardView({
             aria-label="Buscar pedidos"
             value={busqueda}
             onChange={(e) => setFiltro('busquedaPedidos', e.target.value)}
-            className="w-full bg-white border border-linea-fuerte py-2.5 pl-10 pr-3 rounded-xl"
+            className="w-full bg-superficie border border-linea-fuerte py-2.5 pl-10 pr-3 rounded-xl"
           />
         </div>
-        <button onClick={() => ir('nuevo-pedido')} className="hidden sm:flex items-center gap-1.5 bg-oxido text-white px-4 rounded-full font-bold text-sm whitespace-nowrap">
+        <button onClick={() => ir('nuevo-pedido')} className="hidden sm:flex items-center gap-1.5 bg-rosa text-sobre-rosa px-4 rounded-full font-bold text-sm whitespace-nowrap">
           <Plus aria-hidden="true" size={18} /> Nuevo pedido
         </button>
       </div>
@@ -187,7 +187,7 @@ export default function DashboardView({
             key={value}
             onClick={() => setFiltro('estado', value)}
             aria-pressed={filtroEstado === value}
-            className={`shrink-0 text-sm px-4 rounded-full border font-semibold whitespace-nowrap ${filtroEstado === value ? 'bg-tinta text-white border-tinta' : 'text-tinta border-linea-fuerte hover:border-oxido'}`}
+            className={`shrink-0 text-sm px-4 rounded-full border font-semibold whitespace-nowrap ${filtroEstado === value ? 'bg-tinta text-papel border-tinta' : 'text-tinta border-linea-fuerte hover:border-oxido'}`}
           >
             {label}
             {value === 'ARREGLOS' && arreglosActivos.length > 0 && <span className="ml-1.5 tabular-nums">{arreglosActivos.length}</span>}

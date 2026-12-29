@@ -57,7 +57,7 @@ export default function FormCliente({ titulo, cliente, formRef, marcarSucio, alC
           {MEDIDAS_LISTA.map((m) => (
             <label key={m} className="flex items-center justify-between gap-3 pespunte pt-2">
               <span className="text-sm text-tinta">{m}</span>
-              <input name={m} inputMode="decimal" defaultValue={inicial.medidas[m]} placeholder="—" className="w-24 shrink-0 bg-white px-3 rounded-lg border border-linea-fuerte text-tinta text-right tabular-nums" />
+              <input name={m} inputMode="decimal" defaultValue={inicial.medidas[m]} placeholder="—" className="w-24 shrink-0 bg-superficie px-3 rounded-lg border border-linea-fuerte text-tinta text-right tabular-nums" />
             </label>
           ))}
         </div>
@@ -70,7 +70,7 @@ export default function FormCliente({ titulo, cliente, formRef, marcarSucio, alC
 
       <div className="flex gap-3">
         <button type="button" onClick={alCancelar} className="flex-1 border border-linea-fuerte text-tinta py-3 rounded-full font-bold text-sm hover:bg-rosa-claro">Cancelar</button>
-        <button type="submit" disabled={ocupado} className="flex-1 bg-oxido text-white py-3 rounded-full font-bold text-sm disabled:opacity-50">
+        <button type="submit" disabled={ocupado} className="flex-1 bg-rosa text-sobre-rosa py-3 rounded-full font-bold text-sm disabled:opacity-50">
           {ocupado ? 'Guardando...' : 'Guardar'}
         </button>
       </div>

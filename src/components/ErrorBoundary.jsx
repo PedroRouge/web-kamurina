@@ -18,7 +18,7 @@ export default class ErrorBoundary extends React.Component {
   render() {
     if (this.state.hasError) {
       return (
-        <div role="alert" className="max-w-xl mx-auto my-12 p-8 bg-white border border-linea rounded-3xl text-center space-y-4">
+        <div role="alert" className="max-w-xl mx-auto my-12 p-8 bg-superficie border border-linea rounded-3xl text-center space-y-4">
           <TriangleAlert aria-hidden="true" size={32} className="mx-auto text-peligro" />
           <h2 className="text-xl font-bold text-tinta">Hubo un problema al cargar esta sección</h2>
           <p className="text-tinta-suave text-xs leading-relaxed">
@@ -27,13 +27,13 @@ export default class ErrorBoundary extends React.Component {
           <div className="pt-2 flex justify-center gap-3">
             <button
               onClick={() => this.setState({ hasError: false, error: null })}
-              className="bg-oxido text-white font-bold px-4 py-2 rounded-full text-xs hover:bg-oxido/90 transition-colors"
+              className="bg-rosa text-sobre-rosa font-bold px-4 py-2 rounded-full text-xs hover:bg-rosa/90 transition-colors"
             >
               Reintentar
             </button>
             <button
               onClick={() => window.location.reload()}
-              className="bg-rosa-claro text-tinta font-medium px-4 py-2 rounded-full text-xs hover:bg-rosa transition-colors border border-linea-fuerte"
+              className="bg-rosa-claro text-tinta font-medium px-4 py-2 rounded-full text-xs hover:bg-rosa-medio transition-colors border border-linea-fuerte"
             >
               Recargar Página
             </button>

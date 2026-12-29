@@ -26,12 +26,12 @@ export default function LoginView() {
 
   return (
     <div translate="no" className="notranslate min-h-dvh bg-papel text-tinta flex flex-col lg:flex-row">
-      <header className="bg-rosa flex flex-col items-center justify-center text-center px-6 py-12 lg:flex-1 lg:py-8">
+      <header className="bg-rosa-claro flex flex-col items-center justify-center text-center px-6 py-12 lg:flex-1 lg:py-8">
         <h1 className="w-full max-w-[17rem] lg:max-w-md">
           <span className="sr-only">Atelier </span>
           <Wordmark className="w-full h-auto" />
         </h1>
-        <p className="font-script text-3xl lg:text-5xl mt-5">creación de prendas y arreglos</p>
+        <p className="font-script text-rosa text-3xl lg:text-5xl mt-5">creación de prendas y arreglos</p>
       </header>
 
       <main className="w-full max-w-sm mx-auto px-6 py-10 lg:mx-0 lg:max-w-md lg:px-12 lg:self-center">
@@ -63,7 +63,7 @@ export default function LoginView() {
           <button 
             type="submit"
             disabled={ingresando}
-            className="w-full py-3 rounded-full font-bold bg-oxido text-white disabled:opacity-60"
+            className="w-full py-3 rounded-full font-bold bg-rosa text-sobre-rosa disabled:opacity-60"
           >
             {ingresando ? 'Ingresando…' : 'Iniciar sesión'}
           </button>
@@ -78,7 +78,7 @@ export default function LoginView() {
         <button 
           onClick={() => ingresar(true)} 
           type="button" 
-          className="w-full mt-6 bg-white text-tinta py-3 rounded-full font-bold border border-linea-fuerte hover:bg-rosa-claro transition-colors flex items-center justify-center gap-2"
+          className="w-full mt-6 bg-superficie text-tinta py-3 rounded-full font-bold border border-linea-fuerte hover:bg-rosa-claro transition-colors flex items-center justify-center gap-2"
         >
           <svg aria-hidden="true" className="w-5 h-5" viewBox="0 0 24 24">
             <path fill="currentColor" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />

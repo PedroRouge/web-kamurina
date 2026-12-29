@@ -24,7 +24,7 @@ export default function ModalRechazo({ modalRechazo, setModalRechazo, confirmarR
         />
       </label>
       <div className="flex gap-3">
-        <button onClick={cerrar} className="flex-1 bg-rosa-claro text-tinta py-3 rounded-full font-bold text-sm hover:bg-rosa">Cancelar</button>
+        <button onClick={cerrar} className="flex-1 bg-rosa-claro text-tinta py-3 rounded-full font-bold text-sm hover:bg-rosa-medio">Cancelar</button>
         <button onClick={confirmarRechazoAdmin} className="flex-1 bg-peligro-claro text-peligro border border-peligro/50 py-3 rounded-full font-bold text-sm hover:bg-peligro/15">
           Confirmar rechazo
         </button>
