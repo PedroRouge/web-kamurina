@@ -1,6 +1,11 @@
-node_modules
-   dist
-   .env
-   .env.*
-   !.env.example
-   .DS_Store
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+!.env.emulador
+.DS_Store
+graphify-out/
+*-debug.log
+.firebase/
+coverage/
