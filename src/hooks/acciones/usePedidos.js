@@ -108,7 +108,7 @@ export function usePedidos({ mostrarToast, subirOEncolarFoto, clientes }) {
       return guardar(() => agregarFoto(pedido, url), 'Foto agregada', 'No se pudo agregar la foto');
     } catch (error) {
       console.error(error);
-      mostrarToast(`No se pudo agregar la foto: ${error.message}`);
+      mostrarToast(`No se pudo agregar la foto: ${error.message}`, 'error');
       return false;
     }
   }, [guardar, mostrarToast, subirOEncolarFoto]);

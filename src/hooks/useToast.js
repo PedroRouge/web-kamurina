@@ -8,9 +8,10 @@ export function useToast() {
   const [mensaje, setMensaje] = useState(null);
   const temporizador = useRef();
 
-  const mostrarToast = useCallback((texto) => {
+  /** @param {'exito'|'error'|'aviso'} [tipo] */
+  const mostrarToast = useCallback((texto, tipo = 'aviso') => {
     clearTimeout(temporizador.current);
-    setMensaje(texto);
+    setMensaje({ texto, tipo });
     temporizador.current = setTimeout(() => setMensaje(null), DURACION_MS);
   }, []);
 
@@ -18,7 +19,7 @@ export function useToast() {
 
   // Escrituras dadas por pendientes que el servidor terminó rechazando.
   useEffect(() => suscribirErroresTardios((error) => {
-    mostrarToast(mensajeDeError(error, 'Un cambio pendiente no se pudo guardar'));
+    mostrarToast(mensajeDeError(error, 'Un cambio pendiente no se pudo guardar'), 'error');
   }), [mostrarToast]);
 
   return { mensaje, mostrarToast };

@@ -1,33 +1,25 @@
-import React, { useState, useEffect } from 'react';
+import { CircleCheck, Info, TriangleAlert } from 'lucide-react';
 
+const TIPOS = {
+  exito: { Icono: CircleCheck, color: 'text-salvia', borde: 'border-stone-700' },
+  aviso: { Icono: Info, color: 'text-cinta', borde: 'border-stone-700' },
+  error: { Icono: TriangleAlert, color: 'text-tiza', borde: 'border-red-900' }
+};
+
+/** Abajo, sobre la barra de navegación. La región viva está siempre montada para que se anuncie. */
 export default function Toast({ message }) {
-  const [visible, setVisible] = useState(false);
-  const [texto, setTexto] = useState('');
-
-  useEffect(() => {
-    if (message) {
-      setTexto(message);
-      setVisible(true);
-    } else {
-      setVisible(false);
-    }
-  }, [message]);
-
-  if (!texto) return null;
-
+  const { Icono, color, borde } = TIPOS[message?.tipo] || TIPOS.aviso;
   return (
     <div
-      className="fixed top-5 left-1/2 z-[200] -translate-x-1/2 w-[90vw] max-w-md pointer-events-none"
-      style={{
-        animation: visible
-          ? 'toastIn 0.25s cubic-bezier(0.34,1.56,0.64,1) forwards'
-          : 'toastOut 0.2s ease-in forwards',
-      }}
+      role={message?.tipo === 'error' ? 'alert' : 'status'}
+      className="fixed inset-x-3 bottom-[calc(5.25rem+env(safe-area-inset-bottom))] lg:bottom-6 z-[200] mx-auto max-w-md pointer-events-none"
     >
-      <div className="bg-stone-900 border border-stone-700 text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center justify-center gap-3 w-full">
-        <span className="w-2 h-2 rounded-full bg-emerald-400 flex-shrink-0" />
-        <span className="text-xs font-semibold text-center">{texto}</span>
-      </div>
+      {message && (
+        <div key={message.texto} className={`entrar flex items-start gap-3 bg-stone-900 border ${borde} text-stone-100 px-4 py-3 rounded-2xl shadow-2xl`}>
+          <Icono aria-hidden="true" size={18} className={`shrink-0 mt-px ${color}`} />
+          <span className="text-sm font-medium break-words min-w-0">{message.texto}</span>
+        </div>
+      )}
     </div>
   );
 }

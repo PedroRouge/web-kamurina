@@ -14,11 +14,11 @@ export const mensajeDeError = (error, contexto) => {
 export const guardarConAviso = async (mostrarToast, operacion, exito, fallo) => {
   try {
     const resultado = await operacion();
-    mostrarToast(resultado === 'pendiente' ? `${exito}. Se sincroniza cuando vuelva la conexión.` : exito);
+    mostrarToast(resultado === 'pendiente' ? `${exito}. Se sincroniza cuando vuelva la conexión.` : exito, 'exito');
     return true;
   } catch (error) {
     console.error(fallo, error);
-    mostrarToast(mensajeDeError(error, fallo));
+    mostrarToast(mensajeDeError(error, fallo), 'error');
     return false;
   }
 };

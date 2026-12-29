@@ -1,7 +1,6 @@
 import { useCallback, useRef, useState } from 'react';
 import Avisos from './components/Avisos';
 import ErrorBoundary from './components/ErrorBoundary';
-import FloatingMenu from './components/FloatingMenu';
 import LoadingOverlay from './components/LoadingOverlay';
 import Navbar from './components/Navbar';
 import Toast from './components/Toast';
@@ -32,7 +31,7 @@ export default function Taller() {
   const dialogos = useDialogos();
   const { pedirConfirmacion } = dialogos;
   const formulario = useFormularioSucio(pedirConfirmacion);
-  const [menuAbierto, setMenuAbierto] = useState(false);
+  const [menu, setMenu] = useState(null);
 
   const navegacionRef = useRef(null);
   const navegacion = useNavegacion({
@@ -40,7 +39,7 @@ export default function Taller() {
     alRetroceder: (destino) => {
       if (dialogos.cerrarAbierto()) return true;
       if (pagos.modal.abierto) { pagos.cerrar(); return true; }
-      if (menuAbierto) { setMenuAbierto(false); return true; }
+      if (menu) { setMenu(null); return true; }
       return formulario.frenar(navegacionRef.current.vista, () => navegacionRef.current.ir(destino.vista, destino.params, { forzar: true }));
     }
   });
@@ -80,7 +79,7 @@ export default function Taller() {
       exportarReportePDFNativo(cifras.resumen);
     } catch (error) {
       console.error('Error al generar el PDF:', error);
-      mostrarToast('No se pudo generar el PDF. Revisá la conexión.');
+      mostrarToast('No se pudo generar el PDF. Revisá la conexión.', 'error');
     } finally {
       setExportandoPDF(false);
     }
@@ -119,30 +118,28 @@ export default function Taller() {
   };
 
   return (
-    <div translate="no" className="notranslate min-h-screen bg-stone-950 text-white p-4 md:p-8 font-sans selection:bg-white selection:text-stone-950">
-      <div className="fixed inset-0 opacity-20 pointer-events-none bg-[url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=2070')] bg-cover bg-center" />
-
+    <div translate="no" className="notranslate papel min-h-screen text-stone-100 p-4 md:p-8 overflow-x-clip selection:bg-cinta selection:text-stone-950">
       <Toast message={mensaje} />
       <LoadingOverlay isSaving={enEspera > 0} />
-      <Avisos hayPendientes={datos.hayPendientes} cola={fotos.cola} sincronizar={fotos.sincronizar} />
 
       <Navbar
-        esAdmin
         vista={vista}
+        menu={menu}
+        setMenu={setMenu}
         cambiarVista={ir}
-        totalPedidosActivos={cifras.totalPedidosActivos}
-        solicitudesPendientesAdmin={cifras.solicitudes}
+        onNuevoArreglo={onNuevoArreglo}
+        solicitudes={cifras.solicitudes.length}
         handleLogout={confirmarSalida}
         exportarDatos={exportar}
       />
 
-      <main className="relative z-10 max-w-6xl mx-auto pb-40">
+      <Avisos hayPendientes={datos.hayPendientes} cola={fotos.cola} sincronizar={fotos.sincronizar} />
+
+      <main className="relative z-10 max-w-6xl mx-auto pb-28 lg:pb-10">
         <ErrorBoundary key={vista}>
           <Vistas ctx={ctx} />
         </ErrorBoundary>
       </main>
-
-      <FloatingMenu esAdmin menuAbierto={menuAbierto} setMenuAbierto={setMenuAbierto} cambiarVista={ir} onNuevoArreglo={onNuevoArreglo} />
 
       <ModalPago pagos={pagos} />
       <ModalRechazo modalRechazo={dialogos.rechazo} setModalRechazo={dialogos.setRechazo} confirmarRechazoAdmin={confirmarRechazo} />

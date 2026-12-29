@@ -1,4 +1,5 @@
 import React from 'react';
+import { TriangleAlert } from 'lucide-react';
 
 export default class ErrorBoundary extends React.Component {
   constructor(props) {
@@ -17,8 +18,8 @@ export default class ErrorBoundary extends React.Component {
   render() {
     if (this.state.hasError) {
       return (
-        <div className="max-w-xl mx-auto my-12 p-8 bg-stone-900 border border-stone-800 rounded-3xl text-center space-y-4">
-          <div className="text-4xl">⚠️</div>
+        <div role="alert" className="max-w-xl mx-auto my-12 p-8 bg-stone-900 border border-stone-800 rounded-3xl text-center space-y-4">
+          <TriangleAlert aria-hidden="true" size={32} className="mx-auto text-tiza" />
           <h2 className="text-xl font-bold text-white">Hubo un problema al cargar esta sección</h2>
           <p className="text-stone-400 text-xs leading-relaxed">
             {this.state.error?.message || 'Ocurrió un error inesperado al renderizar la vista.'}
