@@ -88,26 +88,16 @@ function AvioCard({ a, onBorrar, acciones }) {
         <form onSubmit={handleGuardar} className="p-4 space-y-3">
           <p className="text-xs font-semibold text-stone-400 uppercase tracking-wider mb-1">Editando avío</p>
 
-          <input
-            name="nombre"
-            aria-label="Nombre"
-            value={form.nombre}
-            onChange={handleChange}
-            placeholder="Nombre"
-            required
-            className="campo"
-          />
+          <label className="block text-xs text-stone-400">Nombre
+            <input name="nombre" aria-label="Nombre" value={form.nombre} onChange={handleChange} required className="campo mt-1" />
+          </label>
 
-          <select
-            name="tipo"
-            aria-label="Tipo"
-            value={form.tipo}
-            onChange={handleChange}
-            className="campo"
-          >
-            <option value="">Tipo (opcional)</option>
-            {TIPOS_AVIO.map(t => <option key={t} value={t}>{t}</option>)}
-          </select>
+          <label className="block text-xs text-stone-400">Tipo (opcional)
+            <select name="tipo" aria-label="Tipo" value={form.tipo} onChange={handleChange} className="campo mt-1">
+              <option value="">Sin especificar</option>
+              {TIPOS_AVIO.map(t => <option key={t} value={t}>{t}</option>)}
+            </select>
+          </label>
 
           <div className="grid grid-cols-2 gap-2">
             <div>

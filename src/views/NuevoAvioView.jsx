@@ -18,10 +18,13 @@ export default function NuevoAvioView({ acciones, ir, conEspera, mostrarToast })
   return (
     <form onSubmit={(e) => { e.preventDefault(); enviar(e.currentTarget); }} onKeyDown={handleKeyDownEnter} className="max-w-lg mx-auto">
       <h2 className="text-3xl mb-6">Nuevo avío</h2>
-      <input name="nombre" aria-label="Nombre" placeholder="Nombre" className="campo mb-4" required />
+      <label className="block text-xs text-stone-400 mb-4">Nombre
+        <input name="nombre" aria-label="Nombre" className="campo mt-1" required />
+      </label>
        
-      <select name="tipo" aria-label="Tipo" className="campo mb-4">
-        <option value="">Seleccionar tipo (Opcional)</option>
+      <label className="block text-xs text-stone-400 mb-4">Tipo (opcional)
+        <select name="tipo" aria-label="Tipo" className="campo mt-1">
+        <option value="">Sin especificar</option>
         <option value="Fijo">Fijo</option>
         <option value="Desmontable">Desmontable</option>
         <option value="Por metro">Por metro</option>
@@ -34,13 +37,20 @@ export default function NuevoAvioView({ acciones, ir, conEspera, mostrarToast })
         <option value="Agujas">Agujas</option>
         <option value="Abrojo">Abrojo</option>
       </select>
+      </label>
 
-      <input name="centimetros" aria-label="Centímetros" placeholder="Centímetros (cm, opcional)" type="number" min="0" className="campo mb-4" />
-      <input name="cantidad" aria-label="Cantidad" placeholder="Cantidad (opcional)" type="number" min="0" className="campo mb-4" />
-      <CampoDinero name="precio" aria-label="Precio" placeholder="Precio ($)" className="campo mb-4" />
+      <label className="block text-xs text-stone-400 mb-4">Centímetros (opcional)
+        <input name="centimetros" aria-label="Centímetros" type="number" min="0" className="campo mt-1" />
+      </label>
+      <label className="block text-xs text-stone-400 mb-4">Cantidad (opcional)
+        <input name="cantidad" aria-label="Cantidad" type="number" min="0" className="campo mt-1" />
+      </label>
+      <label className="block text-xs text-stone-400 mb-4">Precio ($)
+        <CampoDinero name="precio" aria-label="Precio" placeholder="0" className="campo mt-1" />
+      </label>
        
       <div className="mb-4">
-        <label className="block text-xs text-stone-400 mb-1">Foto del Avío (Opcional)</label>
+        <label className="block text-xs text-stone-400 mb-1">Foto del avío (opcional)</label>
         <input
           aria-label="Foto"
           name="fotoArchivo"

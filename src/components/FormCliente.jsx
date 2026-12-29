@@ -43,8 +43,12 @@ export default function FormCliente({ titulo, cliente, formRef, marcarSucio, alC
     >
       <h2 className="text-3xl mb-6">{titulo}</h2>
       <div className="space-y-3 mb-6">
-        <input name="nombre" aria-label="Nombre completo" defaultValue={inicial.nombre} placeholder="Nombre completo" className={campo} required />
-        <input name="telefono" aria-label="Teléfono" inputMode="tel" defaultValue={inicial.telefono} placeholder="Teléfono con código de área (solo números)" className={campo} required />
+        <label className="block text-xs text-stone-400">Nombre completo
+          <input name="nombre" aria-label="Nombre completo" defaultValue={inicial.nombre} className={`${campo} mt-1`} required />
+        </label>
+        <label className="block text-xs text-stone-400">Teléfono con código de área (solo números)
+          <input name="telefono" aria-label="Teléfono" inputMode="tel" defaultValue={inicial.telefono} className={`${campo} mt-1`} required />
+        </label>
       </div>
 
       <fieldset className="mb-6">

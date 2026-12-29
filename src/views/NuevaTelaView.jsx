@@ -18,14 +18,24 @@ export default function NuevaTelaView({ acciones, ir, conEspera, mostrarToast })
   return (
     <form onSubmit={(e) => { e.preventDefault(); enviar(e.currentTarget); }} onKeyDown={handleKeyDownEnter} className="max-w-lg mx-auto">
       <h2 className="text-3xl mb-6">Nueva tela</h2>
-      <input name="nombre" aria-label="Nombre" placeholder="Nombre" className="campo mb-4" required />
-      <input name="desc" aria-label="Descripción" placeholder="Descripción" className="campo mb-4" />
-      <input name="uso" aria-label="Uso" placeholder="Uso" className="campo mb-4" />
-      <input name="stock" aria-label="Stock" placeholder="Stock" className="campo mb-4" />
-      <CampoDinero name="precio" aria-label="Precio" placeholder="Precio por metro ($)" className="campo mb-4" />
+      <label className="block text-xs text-stone-400 mb-4">Nombre
+        <input name="nombre" aria-label="Nombre" className="campo mt-1" required />
+      </label>
+      <label className="block text-xs text-stone-400 mb-4">Descripción
+        <input name="desc" aria-label="Descripción" className="campo mt-1" />
+      </label>
+      <label className="block text-xs text-stone-400 mb-4">Uso
+        <input name="uso" aria-label="Uso" className="campo mt-1" />
+      </label>
+      <label className="block text-xs text-stone-400 mb-4">Stock
+        <input name="stock" aria-label="Stock" className="campo mt-1" />
+      </label>
+      <label className="block text-xs text-stone-400 mb-4">Precio por metro ($)
+        <CampoDinero name="precio" aria-label="Precio por metro" placeholder="0" className="campo mt-1" />
+      </label>
        
       <div className="mb-4">
-        <label className="block text-xs text-stone-400 mb-1">Foto de la Tela (Opcional)</label>
+        <label className="block text-xs text-stone-400 mb-1">Foto de la tela (opcional)</label>
         <input
           aria-label="Foto"
           name="fotoArchivo"

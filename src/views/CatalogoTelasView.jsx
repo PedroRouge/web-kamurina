@@ -93,16 +93,9 @@ function TelaCard({ t, onBorrar, acciones }) {
             { name: 'descripcion', placeholder: 'Descripción' },
             { name: 'uso', placeholder: 'Uso' },
           ].map(({ name, placeholder, required }) => (
-            <input
-              key={name}
-              name={name}
-              aria-label={placeholder}
-              value={form[name]}
-              onChange={handleChange}
-              placeholder={placeholder}
-              required={required}
-              className="campo"
-            />
+            <label key={name} className="block text-xs text-stone-400">{placeholder}
+              <input name={name} aria-label={placeholder} value={form[name]} onChange={handleChange} required={required} className="campo mt-1" />
+            </label>
           ))}
 
           <div className="grid grid-cols-2 gap-2">

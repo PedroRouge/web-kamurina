@@ -54,8 +54,12 @@ export default function SelectorClienta({ clientes, inicial = '' }) {
 
       {elegida === NUEVA && (
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3">
-          <input name="nuevoNombre" aria-label="Nombre de la clienta" placeholder="Nombre" defaultValue={soloNumeros ? '' : busqueda} className="campo" autoComplete="off" required />
-          <input name="nuevoTelefono" aria-label="Teléfono de la clienta" type="tel" inputMode="tel" placeholder="Teléfono con código de área" defaultValue={soloNumeros ? busqueda.replace(/\D/g, '') : ''} className="campo" autoComplete="off" required />
+          <label className="block text-xs text-stone-400">Nombre de la clienta
+            <input name="nuevoNombre" aria-label="Nombre de la clienta" defaultValue={soloNumeros ? '' : busqueda} className="campo mt-1" autoComplete="off" required />
+          </label>
+          <label className="block text-xs text-stone-400">Teléfono con código de área
+            <input name="nuevoTelefono" aria-label="Teléfono de la clienta" type="tel" inputMode="tel" defaultValue={soloNumeros ? busqueda.replace(/\D/g, '') : ''} className="campo mt-1" autoComplete="off" required />
+          </label>
         </div>
       )}
     </fieldset>
