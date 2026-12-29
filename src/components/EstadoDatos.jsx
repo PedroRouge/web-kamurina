@@ -6,7 +6,7 @@ export default function EstadoDatos({ colecciones, children }) {
   const aviso = conError.length > 0 && (
     <div role="alert" className="bg-red-950/50 border border-red-900/60 text-red-200 text-sm rounded-2xl p-4 mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
       <span>No se pudieron leer los datos. Revisá la conexión.</span>
-      <button onClick={() => conError.forEach((c) => c.reintentar())} className="tap-target bg-white text-stone-950 font-bold px-4 py-2 rounded-xl text-xs">
+      <button onClick={() => conError.forEach((c) => c.reintentar())} className="shrink-0 bg-stone-100 text-stone-950 font-bold px-4 rounded-xl text-sm">
         Reintentar
       </button>
     </div>
@@ -14,7 +14,7 @@ export default function EstadoDatos({ colecciones, children }) {
 
   if (conError.some(sinDatos)) return aviso;
   if (colecciones.some((c) => c.cargando && sinDatos(c))) {
-    return <p role="status" className="py-20 text-center text-stone-400 text-sm italic">Cargando datos...</p>;
+    return <p role="status" className="py-20 text-center text-stone-400 animate-pulse">Cargando…</p>;
   }
   return <>{aviso}{children}</>;
 }

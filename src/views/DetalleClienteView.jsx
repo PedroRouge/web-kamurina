@@ -1,3 +1,5 @@
+import { ArrowLeft, Trash2 } from 'lucide-react';
+import Cinta from '../components/Cinta';
 import FotosPedido from '../components/FotosPedido';
 import IconoWhatsApp from '../components/IconoWhatsApp';
 import WhatsAppBoton from '../components/WhatsAppBoton';
@@ -9,7 +11,7 @@ import { medidasExtra } from '../domain/medidas';
 import { formatearMoneda } from '../domain/numeros';
 import { masRecientes, numeroVisible } from '../domain/pedidos';
 
-const BOTON = 'bg-stone-800 px-4 py-3 sm:py-2 rounded-xl text-sm sm:text-xs border border-stone-700 hover:bg-stone-700 font-medium';
+const BOTON = 'px-4 rounded-xl text-sm border border-stone-700 hover:bg-stone-800 font-semibold';
 
 function ListaMedidas({ medidas, nombres, impresion }) {
   return (
@@ -27,22 +29,22 @@ function ListaMedidas({ medidas, nombres, impresion }) {
 function PedidoDeClienta({ pedido: p, acciones, ir, pedirConfirmacion, setFotoAmpliada, conEspera }) {
   const rechazado = p.estado === RECHAZADO;
   return (
-    <div className={`bg-stone-950/40 border p-4 rounded-2xl flex flex-col gap-3 ${rechazado ? 'border-red-900/50' : 'border-stone-800'}`}>
+    <div className={`bg-stone-900 border p-4 rounded-2xl flex flex-col gap-3 ${rechazado ? 'border-red-900/50' : 'border-stone-800'}`}>
       <div className="flex items-start justify-between gap-2">
-        <button onClick={() => ir('detalle-pedido', { pedidoId: p.id })} className="text-left text-xs font-bold hover:underline">
+        <button onClick={() => ir('detalle-pedido', { pedidoId: p.id })} className="text-left text-base font-bold hover:underline min-w-0 break-words">
           {p.prenda} (<span className={rechazado ? 'text-red-400' : ''}>{p.estado}</span>) · {numeroVisible(p)}
         </button>
         <button
           onClick={() => pedirConfirmacion({ text: `¿Eliminar definitivamente el pedido "${p.prenda}" (${numeroVisible(p)})?`, action: () => acciones.borrar(p.id) })}
-          className="tap-target text-stone-600 hover:text-red-400 text-xs p-1"
-          aria-label="Eliminar definitivamente"
-        >✕</button>
+          className="shrink-0 flex items-center justify-center text-stone-400 hover:text-tiza"
+          aria-label={`Eliminar definitivamente ${p.prenda}`}
+        ><Trash2 aria-hidden="true" size={16} /></button>
       </div>
       <div className="flex items-center gap-2 flex-wrap">
         {p.ocultoDashboard ? (
-          <button type="button" onClick={() => acciones.restaurar(p.id)} className="text-[11px] font-bold bg-white text-stone-950 px-2.5 py-1 rounded-lg">Mostrar en Dashboard</button>
+          <button type="button" onClick={() => acciones.restaurar(p.id)} className="text-sm font-bold text-cinta border border-stone-700 px-3 rounded-xl">Mostrar en el inicio</button>
         ) : (
-          <button type="button" onClick={() => acciones.ocultar(p.id)} className="text-[11px] text-stone-400 bg-stone-900 px-2.5 py-1 rounded-lg border border-stone-800">Quitar del Dashboard</button>
+          <button type="button" onClick={() => acciones.ocultar(p.id)} className="text-sm text-stone-300 px-3 rounded-xl border border-stone-700">Quitar del inicio</button>
         )}
         {p.entrega && <span className="text-xs text-stone-400">Entrega {fechaCorta(p.entrega)}</span>}
       </div>
@@ -50,7 +52,7 @@ function PedidoDeClienta({ pedido: p, acciones, ir, pedirConfirmacion, setFotoAm
       {rechazado && p.motivoRechazo && (
         <p className="text-xs text-red-200 bg-red-950/40 border border-red-900/50 p-2.5 rounded-xl"><strong className="text-red-400 block mb-0.5">Motivo de rechazo:</strong> {p.motivoRechazo}</p>
       )}
-      <div className="text-sm font-semibold">{p.precio > 0 ? formatearMoneda(p.precio) : 'Sin precio asignado'}</div>
+      {!rechazado && <Cinta item={p} />}
       <FotosPedido titulo="Fotos" pedido={p} acciones={acciones} pedirConfirmacion={pedirConfirmacion} setFotoAmpliada={setFotoAmpliada} conEspera={conEspera} />
     </div>
   );
@@ -64,19 +66,19 @@ export default function DetalleClienteView({ cliente, clientes, pedidos, ir, vol
 
   return (
     <>
-      <div className="bg-stone-900/40 backdrop-blur-md border border-stone-800 p-5 md:p-8 rounded-3xl max-w-2xl mx-auto print:hidden">
+      <div className="max-w-2xl mx-auto print:hidden">
         <div className="flex items-start justify-between gap-3 mb-6">
           <div className="min-w-0">
-            <h2 className="text-2xl md:text-3xl font-bold mb-1 break-words">{cliente.nombre}</h2>
+            <h2 className="text-3xl md:text-4xl break-words">{cliente.nombre}</h2>
             <p className="text-stone-400 text-sm">{cliente.telefono}{cliente.archivado ? ' · Archivada' : ''}</p>
           </div>
-          <button onClick={volver} className="tap-target flex-shrink-0 text-stone-400 hover:text-white text-sm">Volver</button>
+          <button onClick={volver} className="shrink-0 flex items-center gap-1.5 text-stone-300 border border-stone-700 px-3 rounded-xl text-sm"><ArrowLeft aria-hidden="true" size={16} />Volver</button>
         </div>
 
-        <div className="flex flex-col sm:flex-row flex-wrap gap-3 mb-4">
-          <button onClick={() => ir('nuevo-pedido', { clienteId: cliente.id })} className="bg-white text-stone-950 px-4 py-3 sm:py-2 rounded-xl text-sm sm:text-xs font-bold">Nuevo pedido</button>
-          <button onClick={() => ir('editar-cliente', { clienteId: cliente.id })} className={BOTON}>Editar Datos y Medidas</button>
-          <button onClick={() => window.print()} className={BOTON}>Imprimir Ficha</button>
+        <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 mb-2">
+          <button onClick={() => ir('nuevo-pedido', { clienteId: cliente.id })} className="col-span-2 bg-cinta text-stone-950 px-4 rounded-xl text-sm font-bold">Nuevo pedido</button>
+          <button onClick={() => ir('editar-cliente', { clienteId: cliente.id })} className={BOTON}>Editar datos y medidas</button>
+          <button onClick={() => window.print()} className={BOTON}>Imprimir ficha</button>
           {cliente.archivado ? (
             <button onClick={() => acciones.restaurar(cliente)} className={BOTON}>Restaurar</button>
           ) : (
@@ -96,31 +98,31 @@ export default function DetalleClienteView({ cliente, clientes, pedidos, ir, vol
           <IconoWhatsApp /> Escribir por WhatsApp
         </WhatsAppBoton>
 
-        <h3 className="text-lg font-semibold mb-3">Medidas Registradas</h3>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 text-xs mb-8 bg-stone-950/50 p-4 rounded-2xl border border-stone-800">
+        <h3 className="titulo text-xl mb-3">Medidas (cm)</h3>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5 text-sm mb-8 bg-stone-900 p-4 rounded-2xl border border-stone-800 tabular-nums">
           {columnas.map((col, i) => <ListaMedidas key={i} medidas={cliente.medidas} nombres={col} />)}
           {extras.length > 0 && <div className="sm:col-span-2 mt-3"><ListaMedidas medidas={cliente.medidas} nombres={extras} /></div>}
         </div>
 
         {sugeridos.length > 0 && (
-          <div className="mb-8 bg-amber-950/30 border border-amber-900/50 rounded-2xl p-4">
-            <h3 className="text-sm font-semibold text-amber-200 mb-1">Posibles pedidos de esta clienta</h3>
-            <p className="text-[11px] text-stone-400 mb-3">Coinciden el nombre o el teléfono y no están vinculados a nadie.</p>
+          <div className="mb-8 bg-stone-900 border border-dashed border-cinta/50 rounded-2xl p-4">
+            <h3 className="text-base font-bold text-cinta mb-1">Posibles pedidos de esta clienta</h3>
+            <p className="text-xs text-stone-400 mb-3">Coinciden el nombre o el teléfono y no están vinculados a nadie.</p>
             <ul className="space-y-2">
               {sugeridos.map((p) => (
-                <li key={p.id} className="flex items-center justify-between gap-3 text-xs">
+                <li key={p.id} className="flex items-center justify-between gap-3 text-sm">
                   <span className="min-w-0">{p.prenda} · {p.cliente} · {numeroVisible(p)}</span>
-                  <button onClick={() => acciones.vincular(p, cliente)} className="tap-target bg-white text-stone-950 font-bold px-3 py-1.5 rounded-lg">Vincular</button>
+                  <button onClick={() => acciones.vincular(p, cliente)} className="shrink-0 bg-cinta text-stone-950 font-bold px-3 rounded-xl">Vincular</button>
                 </li>
               ))}
             </ul>
           </div>
         )}
 
-        <h3 className="text-lg font-semibold mb-3">Historial de Pedidos</h3>
+        <h3 className="titulo text-xl mb-3">Historial de pedidos</h3>
         <div className="space-y-4">
           {propios.length === 0 ? (
-            <p className="text-stone-500 text-xs italic">No hay pedidos vinculados a esta clienta.</p>
+            <p className="text-stone-400 text-sm">No hay pedidos vinculados a esta clienta.</p>
           ) : (
             propios.map((p) => (
               <PedidoDeClienta key={p.id} pedido={p} acciones={accionesPedido} ir={ir} pedirConfirmacion={pedirConfirmacion} setFotoAmpliada={setFotoAmpliada} conEspera={conEspera} />

@@ -1,4 +1,5 @@
 import EstadoDatos from './EstadoDatos';
+import { RECHAZADO } from '../constants/estados';
 import DashboardView from '../views/DashboardView';
 import SolicitudesView from '../views/SolicitudesView';
 import DetallePedidoView from '../views/DetallePedidoView';
@@ -20,7 +21,7 @@ const COLECCIONES = {
   solicitudes: ['pedidos'],
   'detalle-pedido': ['pedidos', 'clientes', 'telas'],
   'nuevo-pedido': ['clientes', 'telas'],
-  clientes: ['clientes'],
+  clientes: ['clientes', 'pedidos'],
   'detalle-cliente': ['clientes', 'pedidos'],
   'editar-cliente': ['clientes', 'pedidos'],
   'nuevo-cliente': [],
@@ -36,8 +37,8 @@ const COLECCIONES = {
 function NoEncontrado({ ir }) {
   return (
     <div className="py-20 text-center text-stone-400 text-sm space-y-4">
-      <p>Ese registro ya no existe.</p>
-      <button onClick={() => ir('dashboard')} className="tap-target bg-white text-stone-950 font-bold px-4 py-2 rounded-xl">Ir al inicio</button>
+      <p>Ese registro ya no existe. Puede que se haya borrado desde otro dispositivo.</p>
+      <button onClick={() => ir('dashboard')} className="tap-target bg-cinta text-stone-950 font-bold px-4 rounded-xl">Ir a pedidos</button>
     </div>
   );
 }
@@ -72,7 +73,7 @@ export default function Vistas({ ctx }) {
       case 'nuevo-pedido':
         return <NuevoPedidoView {...comunes} key={params.clienteId || 'nuevo'} clienteId={params.clienteId} clientes={clientes} telas={datos.telas.datos} crear={ctx.acciones.pedidos.crear} />;
       case 'clientes':
-        return <ClientesView {...comunes} clientes={clientes} />;
+        return <ClientesView {...comunes} clientes={clientes} pedidos={pedidos} />;
       case 'nuevo-cliente':
         return <NuevoClienteView {...formulario} />;
       case 'editar-cliente':
@@ -92,7 +93,7 @@ export default function Vistas({ ctx }) {
       case 'calculadora':
         return <CalculadoraView {...comunes} calc={ctx.calc} setCalc={ctx.setCalc} telas={datos.telas.datos} pedidos={ctx.pedidosParaCalculadora} acciones={ctx.acciones.pedidos} />;
       case 'ganancias':
-        return <GananciasView {...comunes} resumen={ctx.resumen} exportarReportePDF={ctx.exportarPDF} isPdfExporting={ctx.exportandoPDF} pedidosSinPrecio={ctx.pedidosSinPrecio} />;
+        return <GananciasView {...comunes} resumen={ctx.resumen} exportarReportePDF={ctx.exportarPDF} isPdfExporting={ctx.exportandoPDF} pedidosSinPrecio={ctx.pedidosSinPrecio} rechazados={pedidos.filter((p) => p.estado === RECHAZADO)} />;
       case 'arreglos':
         return <ArreglosView {...comunes} arreglos={datos.arreglos.datos} formAbierto={ctx.formArregloAbierto} setFormAbierto={ctx.setFormArregloAbierto} acciones={ctx.acciones.arreglos} />;
       default:
@@ -101,12 +102,10 @@ export default function Vistas({ ctx }) {
             {...comunes}
             totalPedidosActivos={ctx.totalPedidosActivos}
             cobradoDelMes={ctx.cobradoDelMes}
-            pendientes={ctx.solicitudes.length}
             pedidos={pedidos}
             clientes={clientes}
             arreglos={datos.arreglos.datos}
             acciones={ctx.acciones.pedidos}
-            onNuevoArreglo={ctx.onNuevoArreglo}
           />
         );
     }
