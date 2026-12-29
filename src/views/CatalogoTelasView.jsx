@@ -77,7 +77,7 @@ function TelaCard({ t, onBorrar, acciones }) {
             </div>
             <button
               onClick={abrirEdicion}
-              className="shrink-0 text-sm font-semibold px-3 rounded-xl border border-linea-fuerte text-tinta hover:border-oxido"
+              className="shrink-0 text-sm font-semibold px-3 rounded-full border border-linea-fuerte text-tinta hover:border-oxido"
             >
               Editar
             </button>
@@ -156,7 +156,7 @@ function TelaCard({ t, onBorrar, acciones }) {
             <button
               type="button"
               onClick={cerrarEdicion}
-              className="px-4 py-3 rounded-xl text-sm text-tinta-suave border border-linea-fuerte hover:text-tinta hover:border-oxido transition-colors"
+              className="px-4 py-3 rounded-full text-sm text-tinta-suave border border-linea-fuerte hover:text-tinta hover:border-oxido transition-colors"
             >
               Cancelar
             </button>

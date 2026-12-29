@@ -22,7 +22,7 @@ const ESTADOS_FILTRO = [
 ];
 
 const TONOS = { atrasado: 'text-peligro', pronto: 'text-oxido', neutro: 'text-tinta-suave' };
-const PRIMARIO = 'flex-1 flex items-center justify-center gap-2 bg-rosa-claro hover:bg-rosa text-tinta px-3 rounded-xl text-sm font-bold';
+const PRIMARIO = 'flex-1 flex items-center justify-center gap-2 bg-rosa-claro hover:bg-rosa text-tinta px-3 rounded-full text-sm font-bold';
 
 function TarjetaPedido({ pedido: p, telefono, ir, acciones, abrirPago, alRechazar, pedirConfirmacion, setFotoAmpliada }) {
   const rechazado = p.estado === RECHAZADO;
@@ -72,10 +72,10 @@ function TarjetaPedido({ pedido: p, telefono, ir, acciones, abrirPago, alRechaza
       {p.descripcionDetalle && <p className="text-sm text-tinta-suave line-clamp-2">{p.descripcionDetalle}</p>}
 
       {fotos.length > 0 && (
-        <div className="relative z-10 flex gap-2 overflow-x-auto snap-x">
+        <div className="scrollbar-hide relative z-10 flex gap-2 overflow-x-auto snap-x">
           {fotos.map((img, i) => (
             <button type="button" key={img} className={`shrink-0 snap-start ${fotos.length === 1 ? 'w-full' : 'w-[78%]'}`} onClick={() => setFotoAmpliada(img)}>
-              <img src={img} alt={`Foto ${i + 1} del pedido`} width="320" height="240" loading="lazy" className="foto w-full aspect-[4/3] object-cover rounded-xl bg-papel" />
+              <img src={img} alt={`Foto ${i + 1} del pedido`} width="320" height="240" loading="lazy" className="foto w-full aspect-square object-cover rounded-xl bg-papel" />
             </button>
           ))}
         </div>
@@ -159,8 +159,8 @@ export default function DashboardView({
     <div>
       <h2 className="sr-only">Pedidos</h2>
       <p className="mb-5 text-tinta-suave text-sm flex flex-wrap items-baseline gap-x-5 gap-y-1 tabular-nums">
-        <span><strong className="titulo text-4xl text-tinta mr-1.5">{totalPedidosActivos}</strong>en curso</span>
-        {atrasados > 0 && <span className="text-peligro"><strong className="titulo text-4xl mr-1.5">{atrasados}</strong>{atrasados === 1 ? 'atrasado' : 'atrasados'}</span>}
+        <span><strong className="text-4xl font-medium text-tinta mr-1.5">{totalPedidosActivos}</strong>en curso</span>
+        {atrasados > 0 && <span className="text-peligro"><strong className="text-4xl font-medium mr-1.5">{atrasados}</strong>{atrasados === 1 ? 'atrasado' : 'atrasados'}</span>}
         <span>Cobrado este mes <strong className="text-exito text-base">{formatearMoneda(cobradoDelMes)}</strong></span>
       </p>
 

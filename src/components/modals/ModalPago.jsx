@@ -49,7 +49,7 @@ export default function ModalPago({ pagos }) {
           </div>
 
           <div className="flex gap-3">
-            <button type="button" onClick={cerrar} className="flex-1 bg-rosa-claro text-tinta py-3 rounded-xl font-bold text-sm hover:bg-rosa">
+            <button type="button" onClick={cerrar} className="flex-1 bg-rosa-claro text-tinta py-3 rounded-full font-bold text-sm hover:bg-rosa">
               Cancelar
             </button>
             <button type="submit" disabled={!validacion.ok || ocupado} className="flex-1 bg-oxido text-white py-3 rounded-full font-bold text-sm hover:bg-oxido/90 disabled:opacity-50 disabled:cursor-not-allowed">

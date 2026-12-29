@@ -95,7 +95,7 @@ function FormArreglo({ inicial, onGuardar, onCancelar, titulo, labelBoton }) {
         <button
           type="button"
           onClick={onCancelar}
-          className="px-4 py-2.5 rounded-xl text-sm text-tinta-suave border border-linea-fuerte hover:text-tinta hover:border-oxido transition-colors"
+          className="px-4 py-2.5 rounded-full text-sm text-tinta-suave border border-linea-fuerte hover:text-tinta hover:border-oxido transition-colors"
         >
           Cancelar
         </button>
@@ -221,7 +221,7 @@ export default function ArreglosView({ arreglos, formAbierto, setFormAbierto, ac
                       )}
                       <button
                         onClick={() => { setEditandoId(a.id); setFormAbierto(false); }}
-                        className="text-sm font-semibold px-3 rounded-xl border border-linea-fuerte text-tinta hover:border-oxido hover:text-tinta transition-colors"
+                        className="text-sm font-semibold px-3 rounded-full border border-linea-fuerte text-tinta hover:border-oxido hover:text-tinta transition-colors"
                       >
                         Editar
                       </button>

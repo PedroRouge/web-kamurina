@@ -69,7 +69,7 @@ export default function FormCliente({ titulo, cliente, formRef, marcarSucio, alC
       </fieldset>
 
       <div className="flex gap-3">
-        <button type="button" onClick={alCancelar} className="flex-1 border border-linea-fuerte text-tinta py-3 rounded-xl font-bold text-sm hover:bg-rosa-claro">Cancelar</button>
+        <button type="button" onClick={alCancelar} className="flex-1 border border-linea-fuerte text-tinta py-3 rounded-full font-bold text-sm hover:bg-rosa-claro">Cancelar</button>
         <button type="submit" disabled={ocupado} className="flex-1 bg-oxido text-white py-3 rounded-full font-bold text-sm disabled:opacity-50">
           {ocupado ? 'Guardando...' : 'Guardar'}
         </button>

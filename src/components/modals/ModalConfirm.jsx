@@ -26,12 +26,12 @@ export default function ModalConfirm({ modalConfirm, setModalConfirm }) {
         </div>
       ) : (
         <div className="flex gap-3">
-          <button data-foco onClick={cerrar} className="flex-1 bg-rosa-claro text-tinta py-3 rounded-xl font-bold hover:bg-rosa">
+          <button data-foco onClick={cerrar} className="flex-1 bg-rosa-claro text-tinta py-3 rounded-full font-bold hover:bg-rosa">
             Cancelar
           </button>
           <button
             onClick={() => elegir(modalConfirm.action)}
-            className="flex-1 bg-peligro-claro text-peligro py-3 rounded-xl font-bold border border-peligro/50 hover:bg-peligro/15"
+            className="flex-1 bg-peligro-claro text-peligro py-3 rounded-full font-bold border border-peligro/50 hover:bg-peligro/15"
           >
             {modalConfirm.confirmText || 'Eliminar'}
           </button>

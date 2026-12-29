@@ -72,7 +72,7 @@ export default function Navbar({ vista, menu, setMenu, cambiarVista, onNuevoArre
 
         <div className="flex items-center gap-2">
           {solicitudes > 0 && (
-            <button onClick={() => navegar('solicitudes')} aria-label={`Solicitudes pendientes: ${solicitudes}`} className="flex items-center gap-1.5 px-3 rounded-xl border border-linea-fuerte text-oxido text-sm font-bold">
+            <button onClick={() => navegar('solicitudes')} aria-label={`Solicitudes pendientes: ${solicitudes}`} className="flex items-center gap-1.5 px-3 rounded-full border border-linea-fuerte text-oxido text-sm font-bold">
               <Bell aria-hidden="true" size={18} />{solicitudes}
             </button>
           )}

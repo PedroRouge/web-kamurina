@@ -48,7 +48,7 @@ body {
 /* Una palabra larguísima se corta antes que salirse de la tarjeta. */
 h1, h2, h3, .titulo { overflow-wrap: anywhere; min-width: 0; }
 h3 > button { max-width: 100%; overflow-wrap: anywhere; }
-h1, h2, .titulo { font-family: var(--font-display); font-weight: 500; letter-spacing: -0.005em; line-height: 1.1; text-wrap: balance; }
+h1, h2, .titulo { font-variation-settings: "opsz" 24; font-family: var(--font-display); font-weight: 500; letter-spacing: -0.005em; line-height: 1.1; text-wrap: balance; }
 /* Título de vista: mayúsculas, como "AGENDA ABIERTA". */
 main h2 { text-transform: uppercase; letter-spacing: 0.01em; }
 

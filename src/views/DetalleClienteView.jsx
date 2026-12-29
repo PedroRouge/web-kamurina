@@ -11,7 +11,7 @@ import { fechaCorta } from '../domain/fechas';
 import { medidasExtra } from '../domain/medidas';
 import { masRecientes, numeroVisible } from '../domain/pedidos';
 
-const BOTON = 'px-4 rounded-xl text-sm border border-linea-fuerte hover:bg-rosa-claro font-semibold';
+const BOTON = 'px-4 rounded-full text-sm border border-linea-fuerte hover:bg-rosa-claro font-semibold';
 
 function ListaMedidas({ medidas, nombres, impresion }) {
   return (
@@ -42,9 +42,9 @@ function PedidoDeClienta({ pedido: p, acciones, ir, pedirConfirmacion, setFotoAm
       </div>
       <div className="flex items-center gap-2 flex-wrap">
         {p.ocultoDashboard ? (
-          <button type="button" onClick={() => acciones.restaurar(p.id)} className="text-sm font-bold text-oxido border border-linea-fuerte px-3 rounded-xl">Mostrar en el inicio</button>
+          <button type="button" onClick={() => acciones.restaurar(p.id)} className="text-sm font-bold text-oxido border border-linea-fuerte px-3 rounded-full">Mostrar en el inicio</button>
         ) : (
-          <button type="button" onClick={() => acciones.ocultar(p.id)} className="text-sm text-tinta px-3 rounded-xl border border-linea-fuerte">Quitar del inicio</button>
+          <button type="button" onClick={() => acciones.ocultar(p.id)} className="text-sm text-tinta px-3 rounded-full border border-linea-fuerte">Quitar del inicio</button>
         )}
         {p.entrega && <span className="text-xs text-tinta-suave">Entrega {fechaCorta(p.entrega)}</span>}
       </div>
@@ -72,7 +72,7 @@ export default function DetalleClienteView({ cliente, clientes, pedidos, ir, vol
             <h2 className="text-3xl md:text-4xl break-words">{cliente.nombre}</h2>
             <p className="text-tinta-suave text-sm">{cliente.telefono}{cliente.archivado ? ' · Archivada' : ''}</p>
           </div>
-          <button onClick={volver} className="shrink-0 flex items-center gap-1.5 text-tinta border border-linea-fuerte px-3 rounded-xl text-sm"><ArrowLeft aria-hidden="true" size={16} />Volver</button>
+          <button onClick={volver} className="shrink-0 flex items-center gap-1.5 text-tinta border border-linea-fuerte px-3 rounded-full text-sm"><ArrowLeft aria-hidden="true" size={16} />Volver</button>
         </div>
 
         <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 mb-2">

@@ -33,7 +33,7 @@ export default class ErrorBoundary extends React.Component {
             </button>
             <button
               onClick={() => window.location.reload()}
-              className="bg-rosa-claro text-tinta font-medium px-4 py-2 rounded-xl text-xs hover:bg-rosa transition-colors border border-linea-fuerte"
+              className="bg-rosa-claro text-tinta font-medium px-4 py-2 rounded-full text-xs hover:bg-rosa transition-colors border border-linea-fuerte"
             >
               Recargar Página
             </button>

@@ -156,7 +156,7 @@ export default function DetallePedidoView({ pedido, telas, clientes, ir, volver,
           <h2 className="text-3xl break-words">{pedido.cliente}</h2>
           <p className="text-tinta-suave text-sm break-words">{pedido.prenda} · {numeroVisible(pedido)}</p>
         </div>
-        <button onClick={volver} className="shrink-0 flex items-center gap-1.5 text-tinta border border-linea-fuerte px-3 rounded-xl text-sm"><ArrowLeft aria-hidden="true" size={16} />Volver</button>
+        <button onClick={volver} className="shrink-0 flex items-center gap-1.5 text-tinta border border-linea-fuerte px-3 rounded-full text-sm"><ArrowLeft aria-hidden="true" size={16} />Volver</button>
       </div>
 
       {esRechazado && pedido.motivoRechazo && (
@@ -184,7 +184,7 @@ export default function DetallePedidoView({ pedido, telas, clientes, ir, volver,
               { text: totalPagado(pedido) > 0 ? `Eliminar definitivamente (tiene ${formatearMoneda(totalPagado(pedido))} cobrados)` : 'Eliminar definitivamente', action: salirY(acciones.borrar), style: 'bg-peligro-claro text-peligro border border-peligro/50 text-sm' }
             ]
           })}
-          className="flex items-center justify-center gap-2 text-peligro border border-peligro/50 hover:bg-peligro/15 px-4 rounded-xl text-sm font-bold w-full sm:w-auto"
+          className="flex items-center justify-center gap-2 text-peligro border border-peligro/50 hover:bg-peligro/15 px-4 rounded-full text-sm font-bold w-full sm:w-auto"
         >
           <Trash2 aria-hidden="true" size={16} /> Eliminar pedido
         </button>

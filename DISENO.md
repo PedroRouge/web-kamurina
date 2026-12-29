@@ -19,7 +19,7 @@ Crema + serif + terracota podría ser un default; acá lo fija la marca, y el pr
 | peligro | #B3261E | atraso y borrado, siempre con texto | 6.5:1 |
 | exito | #2F6B45 | cobrado | 6.3:1 |
 
-Tipografía (fontsource, local): Bodoni Moda para títulos (vista en mayúsculas como sus placas; nombres en caja normal),
+Tipografía (fontsource, local): Bodoni Moda para títulos (títulos de vista en mayúsculas como sus placas; nombres en tarjetas en caja normal),
 Instrument Sans para interfaz y cifras, Sacramento solo en el login (la script de sus placas).
 Wordmark: trazos propios en `src/constants/wordmark.js` (SVG, iconos PWA y PDF salen de ahí).
 

@@ -12,7 +12,7 @@ export default function WhatsAppBoton({ telefono, mensaje, children, className =
       href={url}
       target="_blank"
       rel="noopener noreferrer"
-      className={`boton border border-oxido text-tinta px-4 rounded-xl text-sm font-bold flex items-center justify-center gap-2 hover:bg-rosa-claro [&>svg]:text-exito ${className}`}
+      className={`boton border border-oxido text-tinta px-4 rounded-full text-sm font-bold flex items-center justify-center gap-2 hover:bg-rosa-claro [&>svg]:text-exito ${className}`}
     >
       {children}
     </a>

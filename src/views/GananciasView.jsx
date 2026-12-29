@@ -52,7 +52,7 @@ export default function GananciasView({ resumen, ir, exportarReportePDF, isPdfEx
           <h2 className="text-3xl">Ganancias</h2>
           <p className="text-tinta-suave text-xs mt-1">Cobrado según la fecha de cada pago. Contratado según la fecha de alta. Ganancia: cobrado menos materiales.</p>
         </div>
-        <button onClick={exportarReportePDF} disabled={isPdfExporting} className="bg-oxido text-white px-4 rounded-full text-sm font-bold hover:bg-oxido/90 disabled:opacity-60">
+        <button onClick={exportarReportePDF} disabled={isPdfExporting} className="shrink-0 whitespace-nowrap bg-oxido text-white px-4 rounded-full text-sm font-bold hover:bg-oxido/90 disabled:opacity-60">
           {isPdfExporting ? 'Generando PDF...' : 'Exportar PDF'}
         </button>
       </div>
