@@ -2,7 +2,7 @@
 // Uso: con `npm run emu` corriendo, ejecutar `npm run seed`.
 const PROYECTO = 'demo-kamurina';
 const AUTH = 'http://127.0.0.1:9099/identitytoolkit.googleapis.com/v1';
-const FIRESTORE = `http://127.0.0.1:8080/v1/projects/${PROYECTO}/databases/(default)/documents`;
+const FIRESTORE = `http://127.0.0.1:8189/v1/projects/${PROYECTO}/databases/(default)/documents`;
 
 // Credenciales de prueba: solo existen dentro del emulador.
 export const ADMIN_PRUEBA = { email: 'admin@kamurina.test', password: 'prueba-emulador-123' };
