@@ -40,7 +40,7 @@ export default function SolicitudesView({ solicitudes, alRechazar, acciones }) {
                 </button>
                 <button 
                   onClick={() => acciones.aceptar(p)}
-                  className="flex-1 bg-white text-stone-950 py-2.5 rounded-xl text-sm font-bold hover:bg-stone-200 transition-colors"
+                  className="flex-1 bg-stone-100 text-stone-950 py-2.5 rounded-xl text-sm font-bold hover:bg-stone-200 transition-colors"
                 >
                   Aceptar
                 </button>

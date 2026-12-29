@@ -27,8 +27,8 @@ export default function CalculadoraView({ calc, setCalc, telas, pedidos, accione
   return (
     <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
 
-      {/* ── FORMULARIO (col-span-2, segundo en mobile) ── */}
-      <div className="order-2 md:order-1 min-w-0 md:col-span-2">
+      {/* ── FORMULARIO (2 columnas) ── */}
+      <div className="min-w-0 md:col-span-2">
         <h2 className="text-3xl mb-5">Calculadora de presupuestos</h2>
 
         <div className="mb-4">
@@ -105,8 +105,8 @@ export default function CalculadoraView({ calc, setCalc, telas, pedidos, accione
         </form>
       </div>
 
-      {/* ── DESGLOSE (primero en mobile, derecha en desktop) ── */}
-      <div className="order-1 md:order-2 bg-stone-900 border border-stone-800 p-5 rounded-2xl flex flex-col gap-4">
+      {/* ── DESGLOSE (debajo en mobile, derecha en desktop) ── */}
+      <div className="bg-stone-900 border border-stone-800 p-5 rounded-2xl flex flex-col gap-4">
         <div>
           <h3 className="titulo text-xl mb-4">Desglose de costos</h3>
           <div className="space-y-3 text-sm">

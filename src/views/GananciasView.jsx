@@ -33,7 +33,7 @@ function Item({ item, ir, rechazado }) {
           {arreglo ? '' : `${item.numero} · `}{item.createdAt ? fechaCorta(hoyISO(new Date(item.createdAt))) : ''}
         </span>
       </span>
-      <span className="text-right flex-shrink-0">
+      <span className="sm:text-right flex-shrink-0">
         <span className="text-sm font-bold block">{formatearMoneda(item.precio)}</span>
         <span className="block text-xs text-salvia font-medium">Cobrado en el mes {formatearMoneda(item.cobrado)}</span>
       </span>

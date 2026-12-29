@@ -157,7 +157,7 @@ export default function ArreglosView({ arreglos, formAbierto, setFormAbierto, ac
             aria-pressed={tab === key}
             className={`px-4 py-2 rounded-xl text-sm font-medium transition-colors capitalize ${
               tab === key
-                ? 'bg-white text-stone-950'
+                ? 'bg-stone-100 text-stone-950'
                 : 'bg-stone-900/60 text-stone-400 border border-stone-700 hover:text-stone-200'
             }`}
           >
