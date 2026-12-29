@@ -52,7 +52,7 @@ export default function ModalPago({ pagos }) {
             <button type="button" onClick={cerrar} className="flex-1 bg-stone-800 text-white py-3 rounded-xl font-bold text-sm hover:bg-stone-700">
               Cancelar
             </button>
-            <button type="submit" disabled={!validacion.ok || ocupado} className="flex-1 bg-white text-stone-950 py-3 rounded-xl font-bold text-sm hover:bg-stone-200 disabled:opacity-50 disabled:cursor-not-allowed">
+            <button type="submit" disabled={!validacion.ok || ocupado} className="flex-1 bg-stone-100 text-stone-950 py-3 rounded-xl font-bold text-sm hover:bg-stone-200 disabled:opacity-50 disabled:cursor-not-allowed">
               {ocupado ? 'Guardando...' : 'Registrar pago'}
             </button>
           </div>
