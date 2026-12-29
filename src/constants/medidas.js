@@ -32,7 +32,7 @@ export const ALIASES_MEDIDAS = {
   'Largo de espalda': ['Largo de espalda', 'Largo de Espalda', 'Largo de Talle', 'Largo espalda'],
   'Ancho de espalda': ['Ancho de espalda', 'Ancho de Espalda', 'Ancho espalda'],
   'Ancho de hombros': ['Ancho de hombros', 'Ancho de Hombros', 'Ancho hombros'],
-  'Ancho de pecho': ['Ancho de pecho', 'Ancho de Pecho', 'Contorno de Busto', 'Pecho', 'Busto'],
+  'Ancho de pecho': ['Ancho de pecho', 'Ancho de Pecho'],
   'Altura de busto': ['Altura de busto', 'Altura de Busto', 'Alto busto'],
   'Separación de busto': ['Separación de busto', 'Separación de Busto', 'Separacion de busto'],
   'Radio': ['Radio', 'Radio de busto'],
