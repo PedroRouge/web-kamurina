@@ -4,7 +4,7 @@ import json, subprocess
 from pathlib import Path
 from PIL import Image, ImageDraw
 
-VERSION = 'k2'
+VERSION = 'k3'
 RAIZ = Path(__file__).resolve().parent.parent
 TINTA, BLANCO = '#231c1a', '#ffffff'
 
@@ -29,8 +29,9 @@ def dibujar(nombre, lado, palabra, proporcion, grosor, redondo=False):
             d.ellipse([x - g / 2, y - g / 2, x + g / 2, y + g / 2], fill=TINTA)
     img.resize((lado, lado), Image.LANCZOS).save(RAIZ / 'public' / nombre)
 
-dibujar(f'icono-{VERSION}-192.png', 192, 'KAMURINA', .86, 11)
-dibujar(f'icono-{VERSION}-512.png', 512, 'KAMURINA', .86, 9)
-dibujar(f'icono-{VERSION}-maskable.png', 512, 'KAMURINA', .72, 10)
-dibujar(f'icono-{VERSION}-apple.png', 180, 'KAMURINA', .86, 11)
+# Monograma K: el nombre completo no se lee a tamaño de icono.
+dibujar(f'icono-{VERSION}-192.png', 192, 'K', .6, 11)
+dibujar(f'icono-{VERSION}-512.png', 512, 'K', .6, 8)
+dibujar(f'icono-{VERSION}-maskable.png', 512, 'K', .5, 9)
+dibujar(f'icono-{VERSION}-apple.png', 180, 'K', .6, 11)
 dibujar(f'favicon-{VERSION}.png', 64, 'K', .66, 12, redondo=True)

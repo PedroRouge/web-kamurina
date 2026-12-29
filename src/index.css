@@ -211,3 +211,5 @@ button:not(:disabled):active, a.boton:active { transform: scale(0.97); }
 
 /* Con un diálogo abierto (hoja inferior) el aviso sube para no tapar sus botones. */
 body:has([aria-modal="true"]) .aviso-flotante { top: max(0.75rem, env(safe-area-inset-top)); bottom: auto; }
+/* En el visor de foto la X está arriba: el aviso va abajo. */
+body:has([aria-label="Foto ampliada"]) .aviso-flotante { top: auto; bottom: max(0.75rem, env(safe-area-inset-bottom)); }

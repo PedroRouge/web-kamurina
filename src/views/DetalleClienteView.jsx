@@ -63,6 +63,8 @@ export default function DetalleClienteView({ cliente, clientes, pedidos, ir, vol
   const sugeridos = sugerirPedidosSinVincular(cliente, pedidos, clientes);
   const extras = medidasExtra(cliente.medidas);
   const columnas = [MEDIDAS_COL_IZQ, MEDIDAS_COL_DER].map((col) => col.map((m) => [m]));
+  // Las extra siguen en la columna más corta, con la misma fila que el resto.
+  extras.forEach((extra) => (columnas[1].length <= columnas[0].length ? columnas[1] : columnas[0]).push(extra));
 
   return (
     <>
@@ -101,7 +103,6 @@ export default function DetalleClienteView({ cliente, clientes, pedidos, ir, vol
         <h3 className="titulo text-xl mb-3">Medidas (cm)</h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5 text-sm mb-8 bg-white p-4 rounded-2xl border border-linea tabular-nums">
           {columnas.map((col, i) => <ListaMedidas key={i} medidas={cliente.medidas} nombres={col} />)}
-          {extras.length > 0 && <div className="sm:col-span-2 mt-3"><ListaMedidas medidas={cliente.medidas} nombres={extras} /></div>}
         </div>
 
         {sugeridos.length > 0 && (
@@ -145,7 +146,6 @@ export default function DetalleClienteView({ cliente, clientes, pedidos, ir, vol
           <h3 className="text-md font-bold uppercase tracking-wider border-b border-gray-400 pb-1 mb-2 text-black">Medidas Registradas</h3>
           <div className="grid grid-cols-2 gap-x-8 text-sm mb-4 shrink-0">
             {columnas.map((col, i) => <ListaMedidas key={i} medidas={cliente.medidas} nombres={col} impresion />)}
-            {extras.length > 0 && <ListaMedidas medidas={cliente.medidas} nombres={extras} impresion />}
           </div>
           <div className="w-full flex-1 flex flex-col pb-2">
             <h3 className="text-md font-bold text-black mb-2 uppercase tracking-wider">Notas:</h3>

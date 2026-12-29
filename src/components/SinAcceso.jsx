@@ -12,7 +12,7 @@ export default function SinAcceso({ estado }) {
         <p role="alert" className="mb-6">
           {sinPermiso
             ? 'Cerrá sesión e ingresá con la cuenta del taller.'
-            : 'Revisá la conexión a internet y probá de nuevo. Tus datos no se tocaron.'}
+            : 'Puede ser la conexión a internet o que esta cuenta no tenga permiso. Probá de nuevo o ingresá con la cuenta del taller. Tus datos no se tocaron.'}
         </p>
         {estado === 'error' && (
           <button onClick={reintentarRol} className="w-full bg-oxido text-white rounded-full font-bold mb-3">Reintentar</button>

@@ -181,7 +181,7 @@ export default function CatalogoTelasView({ telas, filtros, setFiltro, acciones,
       </div>
       <input
         type="search"
-        placeholder="Buscar tela por nombre, descripción, uso o precio..."
+        placeholder="Buscar por nombre, uso o precio"
         aria-label="Buscar tela"
         className="campo mb-4"
         value={busqueda}

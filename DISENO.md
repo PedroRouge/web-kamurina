@@ -21,6 +21,6 @@ Crema + serif + terracota podría ser un default; acá lo fija la marca, y el pr
 
 Tipografía (fontsource, local): Bodoni Moda para títulos (títulos de vista en mayúsculas como sus placas; nombres en tarjetas en caja normal),
 Instrument Sans para interfaz y cifras, Sacramento solo en el login (la script de sus placas).
-Wordmark: trazos propios en `src/constants/wordmark.js` (SVG, iconos PWA y PDF salen de ahí).
+Wordmark: trazos propios en `src/constants/wordmark.js` (SVG, iconos PWA (monograma K) y PDF salen de ahí).
 
 Movimiento: solo respuesta al toque (press 0.97, hoja que entra, cinta métrica). Herramienta diaria: sin reveals ni scroll effects.

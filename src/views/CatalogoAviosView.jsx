@@ -198,7 +198,7 @@ export default function CatalogoAviosView({ avios, filtros, setFiltro, acciones,
       </div>
       <input
         type="search"
-        placeholder="Buscar avío por nombre, tipo o precio..."
+        placeholder="Buscar por nombre, tipo o precio"
         aria-label="Buscar avío"
         className="campo mb-4"
         value={busqueda}

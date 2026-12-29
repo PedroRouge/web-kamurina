@@ -162,7 +162,7 @@ export default function ArreglosView({ arreglos, formAbierto, setFormAbierto, ac
           >
             {key.charAt(0).toUpperCase() + key.slice(1)}
             {lista.length > 0 && (
-              <span className={`ml-2 text-xs px-1.5 py-0.5 rounded-full font-bold ${tab === key ? 'bg-white/25 text-tinta' : 'bg-rosa text-tinta'}`}>
+              <span className={`ml-2 text-xs px-1.5 py-0.5 rounded-full font-bold ${tab === key ? 'bg-white/25 text-white' : 'bg-rosa text-tinta'}`}>
                 {lista.length}
               </span>
             )}

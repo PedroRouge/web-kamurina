@@ -62,7 +62,7 @@ export default function FormCliente({ titulo, cliente, formRef, marcarSucio, alC
           ))}
         </div>
         {extras.length > 0 && (
-          <p className="text-[11px] text-tinta-suave mt-3">
+          <p className="text-xs text-tinta-suave mt-3">
             Otras medidas guardadas (se conservan): {extras.map(([n, v]) => `${n}: ${v}`).join(' · ')}
           </p>
         )}

@@ -22,7 +22,7 @@ const ESTADOS_FILTRO = [
 ];
 
 const TONOS = { atrasado: 'text-peligro', pronto: 'text-oxido', neutro: 'text-tinta-suave' };
-const PRIMARIO = 'flex-1 flex items-center justify-center gap-2 bg-rosa-claro hover:bg-rosa text-tinta px-3 rounded-full text-sm font-bold';
+const PRIMARIO = 'flex-1 flex items-center justify-center gap-2 bg-rosa-claro hover:bg-rosa text-tinta px-3 rounded-full text-sm font-bold whitespace-nowrap [&>svg]:shrink-0';
 
 function TarjetaPedido({ pedido: p, telefono, ir, acciones, abrirPago, alRechazar, pedirConfirmacion, setFotoAmpliada }) {
   const rechazado = p.estado === RECHAZADO;
@@ -103,7 +103,7 @@ function TarjetaPedido({ pedido: p, telefono, ir, acciones, abrirPago, alRechaza
           <WhatsAppBoton
             telefono={telefono}
             mensaje={`Hola ${p.cliente}, te escribo desde Atelier Kamurina por tu pedido de ${p.prenda} para coordinar detalles y fotos.`}
-            className="flex-1"
+            className="flex-1 whitespace-nowrap"
           >
             <IconoWhatsApp /> WhatsApp
           </WhatsAppBoton>

@@ -49,7 +49,7 @@ export default function Navbar({ vista, menu, setMenu, cambiarVista, onNuevoArre
   const salirDelMenu = (accion) => () => { setMenu(null); accion(); };
 
   const pestania = (item) => (
-    <button key={item.vista} onClick={() => navegar(item.vista)} aria-current={activa(item) ? 'page' : undefined} className={`flex flex-col items-center justify-center gap-1 py-2 text-[11px] font-semibold ${activa(item) ? 'text-oxido' : 'text-tinta-suave'}`}>
+    <button key={item.vista} onClick={() => navegar(item.vista)} aria-current={activa(item) ? 'page' : undefined} className={`flex flex-col items-center justify-center gap-1 py-2 text-xs font-semibold ${activa(item) ? 'text-oxido' : 'text-tinta-suave'}`}>
       <span className={`flex items-center justify-center w-11 h-7 rounded-full ${activa(item) ? 'bg-rosa-claro' : ''}`}><item.Icono aria-hidden="true" size={21} /></span>
       {item.nombre}
     </button>
@@ -88,12 +88,12 @@ export default function Navbar({ vista, menu, setMenu, cambiarVista, onNuevoArre
       <nav aria-label="Secciones" className="lg:hidden fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 bg-white border-t border-linea px-1 pb-[env(safe-area-inset-bottom)]">
         {pestania(PEDIDOS)}
         {pestania(CLIENTAS)}
-        <button onClick={() => setMenu('crear')} className="flex flex-col items-center justify-center gap-1 py-2 text-[11px] font-semibold text-tinta">
+        <button onClick={() => setMenu('crear')} className="flex flex-col items-center justify-center gap-1 py-2 text-xs font-semibold text-tinta">
           <span className="flex items-center justify-center w-11 h-7 rounded-full bg-oxido text-white"><Plus aria-hidden="true" size={20} /></span>
           Nuevo
         </button>
         {pestania(ARREGLOS)}
-        <button onClick={() => setMenu('mas')} aria-current={enMas ? 'page' : undefined} className={`flex flex-col items-center justify-center gap-1 py-2 text-[11px] font-semibold ${enMas ? 'text-oxido' : 'text-tinta-suave'}`}>
+        <button onClick={() => setMenu('mas')} aria-current={enMas ? 'page' : undefined} className={`flex flex-col items-center justify-center gap-1 py-2 text-xs font-semibold ${enMas ? 'text-oxido' : 'text-tinta-suave'}`}>
           <span className={`flex items-center justify-center w-11 h-7 rounded-full ${enMas ? 'bg-rosa-claro' : ''}`}><Ellipsis aria-hidden="true" size={21} /></span>
           Más
         </button>

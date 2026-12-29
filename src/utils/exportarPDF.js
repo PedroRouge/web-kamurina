@@ -73,7 +73,7 @@ export function exportarReportePDFNativo(resumen) {
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(9);
   doc.setTextColor(...SUAVE);
-  doc.text('Atelier & Gestion de Confecciones', MARGIN, 25);
+  doc.text('Atelier & Gestión de Confecciones', MARGIN, 25);
 
   doc.setFont('times', 'bold');
   doc.setFontSize(15);
@@ -177,7 +177,7 @@ export function exportarReportePDFNativo(resumen) {
         font: 'helvetica',
         fontSize: 7.5,
         textColor: TINTA,
-        cellPadding: { top: 2.5, bottom: 2.5, left: 3, right: 3 },
+        cellPadding: { top: 2.5, bottom: 2.5, left: 1.5, right: 1.5 },
         lineColor: LINEA,
         lineWidth: 0.15,
       },
@@ -191,14 +191,14 @@ export function exportarReportePDFNativo(resumen) {
         fillColor: [253, 251, 250],
       },
       columnStyles: {
-        0: { cellWidth: 24, fontStyle: 'bold' },
-        1: { cellWidth: 30 },
+        0: { cellWidth: 28, fontStyle: 'bold' },
+        1: { cellWidth: 26 },
         2: { cellWidth: 'auto' },
-        3: { cellWidth: 20, halign: 'center' },
-        4: { cellWidth: 22, halign: 'center' },
-        5: { cellWidth: 22, halign: 'right' },
-        6: { cellWidth: 18, halign: 'right' },
-        7: { cellWidth: 22, halign: 'right', fontStyle: 'bold' },
+        3: { cellWidth: 17, halign: 'center' },
+        4: { cellWidth: 17, halign: 'center' },
+        5: { cellWidth: 18, halign: 'right' },
+        6: { cellWidth: 16, halign: 'right' },
+        7: { cellWidth: 18, halign: 'right', fontStyle: 'bold' },
       },
       didParseCell(data) {
         if (data.column.index === 0 && typeof data.cell.raw === 'string' && data.cell.raw === 'Arreglo') {

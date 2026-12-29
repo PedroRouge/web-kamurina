@@ -3,19 +3,19 @@
   "name": "Atelier Kamurina",
   "icons": [
     {
-      "src": "/icono-k2-192.png",
+      "src": "/icono-k3-192.png",
       "type": "image/png",
       "sizes": "192x192",
       "purpose": "any"
     },
     {
-      "src": "/icono-k2-512.png",
+      "src": "/icono-k3-512.png",
       "type": "image/png",
       "sizes": "512x512",
       "purpose": "any"
     },
     {
-      "src": "/icono-k2-maskable.png",
+      "src": "/icono-k3-maskable.png",
       "type": "image/png",
       "sizes": "512x512",
       "purpose": "maskable"

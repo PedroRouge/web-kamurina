@@ -27,8 +27,8 @@ function Item({ item, ir }) {
       <span className="min-w-0 w-full sm:w-auto break-words">
         <span className="flex items-center gap-2 mb-1 flex-wrap">
           <span className="min-w-0 max-w-full text-sm font-bold text-tinta [overflow-wrap:anywhere]">{item.cliente} — {item.prenda}</span>
-          {arreglo && <span className="text-[11px] px-2 py-0.5 rounded font-bold bg-rosa-claro text-tinta">Arreglo</span>}
-          <span className={`text-[11px] px-2 py-0.5 rounded font-bold ${rechazado ? 'bg-peligro-claro text-peligro' : item.pagado ? 'bg-exito-claro text-exito' : 'bg-rosa-claro text-tinta'}`}>{estado}</span>
+          {arreglo && <span className="text-xs px-2 py-0.5 rounded font-bold bg-rosa-claro text-tinta">Arreglo</span>}
+          <span className={`text-xs px-2 py-0.5 rounded font-bold ${rechazado ? 'bg-peligro-claro text-peligro' : item.pagado ? 'bg-exito-claro text-exito' : 'bg-rosa-claro text-tinta'}`}>{estado}</span>
         </span>
         <span className="block text-xs text-tinta-suave">
           {arreglo ? '' : `${item.numero} · `}{item.createdAt ? fechaCorta(hoyISO(new Date(item.createdAt))) : ''}
