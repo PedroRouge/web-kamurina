@@ -1,4 +1,5 @@
-const CACHE_NAME = 'atelier-app-v6';
+// __BUILD_ID__ lo reemplaza el build (vite.config.js).
+const CACHE_NAME = 'atelier-app-__BUILD_ID__';
 
 const findScriptAssets = (script, baseUrl) => {
   const assetUrls = [...script.matchAll(/["'`]([^"'`]+\.js(?:\?[^"'`]*)?)["'`]/g)].map((match) => match[1]);
@@ -7,7 +8,8 @@ const findScriptAssets = (script, baseUrl) => {
 
 const cacheAppShell = async () => {
   const cache = await caches.open(CACHE_NAME);
-  const indexResponse = await fetch('/index.html');
+  const indexResponse = await fetch('/index.html', { cache: 'no-cache' });
+  if (!indexResponse.ok) throw new Error(`index.html respondió ${indexResponse.status}`);
   await cache.put('/index.html', indexResponse.clone());
   await cache.put('/', indexResponse.clone());
 
@@ -64,8 +66,10 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(event.request)
         .then((response) => {
-          const responseCopy = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, responseCopy));
+          if (response.ok) {
+            const responseCopy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, responseCopy));
+          }
           return response;
         })
         .catch(() => caches.match(event.request).then((cachedResponse) => cachedResponse || caches.match('/index.html')))

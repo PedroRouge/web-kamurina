@@ -11,7 +11,8 @@ Atelier Kamurina centraliza clientes, medidas, pedidos, telas, avios, pagos y ga
 - **Catalogos:** telas y avios con stock, precios e imagenes.
 - **Calculadora:** costos de materiales, mano de obra, margen y precio final.
 - **Ganancias:** resumen mensual y exportacion para imprimir.
-- **Acceso por roles:** vistas y permisos diferenciados para administradores y clientes.
+- **Acceso de una sola administradora:** sin registro; el rol se asigna desde la consola de Firebase.
+- **Respaldo:** boton "Exportar datos" (JSON).
 - **Modo offline:** datos de Firestore persistidos localmente y sincronizados al recuperar conexion.
 - **Fotos pendientes:** las imagenes pueden quedar en cola local y subirse automaticamente al volver Internet.
 
@@ -21,19 +22,19 @@ Atelier Kamurina centraliza clientes, medidas, pedidos, telas, avios, pagos y ga
 
 ## Puesta en marcha
 
-Requisitos: Node.js 18 o superior.
+Requisitos: Node.js 20.19 o superior y Java 17 (emulador).
 
 ```bash
 npm install
 ```
 
-Copiar `.env.example` como `.env` y completar las credenciales de Firebase y Cloudinary.
+Desarrollo sin tocar datos reales (emulador `demo-kamurina`, Cloudinary simulado), en tres terminales:
 
 ```bash
-npm run dev
+npm run emu       # Auth (9099) y Firestore (8189)
+npm run seed      # usuarios y datos ficticios (credenciales en scripts/seed-emulador.mjs)
+npm run dev:emu   # http://localhost:3000
 ```
-
-La aplicacion quedara disponible en la URL local que indique Vite.
 
 ## Comandos
 
@@ -42,11 +43,14 @@ npm run dev       # Desarrollo con recarga automatica
 npm run build     # Build de produccion
 npm run preview   # Vista previa del build
 npm run lint      # Revision estatica del codigo
+npm test          # Pruebas unitarias
+npm run test:rules # Reglas y servicios contra el emulador (cerrar `npm run emu` antes)
+npm run build:emu # Build contra el emulador, para `npm run preview -- --mode emulador`
 ```
 
 ## Seguridad
 
-Las reglas de Firestore se encuentran en [`firestore.rules`](firestore.rules). Antes de publicar, aplicarlas en el proyecto de Firebase y verificar que el primer usuario administrador tenga su documento en `usuarios_roles` con `rol: "admin"`.
+Las reglas estan en [`firestore.rules`](firestore.rules): solo entra quien tiene `usuarios_roles/{uid}.rol == "admin"`. **Antes de publicar seguir el orden de [`PASOS-MANUALES.md`](PASOS-MANUALES.md)**.
 
 Las variables de entorno no deben subirse al repositorio. Usar `.env.example` como referencia.
 
