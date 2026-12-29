@@ -35,9 +35,9 @@ const COLECCIONES = {
 
 function NoEncontrado({ ir }) {
   return (
-    <div className="py-20 text-center text-stone-400 text-sm space-y-4">
+    <div className="py-20 text-center text-tinta-suave text-sm space-y-4">
       <p>Ese registro ya no existe. Puede que se haya borrado desde otro dispositivo.</p>
-      <button onClick={() => ir('dashboard')} className="bg-cinta text-stone-950 font-bold px-4 rounded-xl">Ir a pedidos</button>
+      <button onClick={() => ir('dashboard')} className="bg-oxido text-white font-bold px-4 rounded-full">Ir a pedidos</button>
     </div>
   );
 }

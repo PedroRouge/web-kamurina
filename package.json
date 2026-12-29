@@ -16,8 +16,9 @@
     "test:rules": "npx -y firebase-tools@14 emulators:exec --only auth,firestore --project demo-kamurina \"vitest run tests/rules --no-file-parallelism\""
   },
   "dependencies": {
+    "@fontsource-variable/bodoni-moda": "^6.0.0",
     "@fontsource-variable/instrument-sans": "^6.0.0",
-    "@fontsource/young-serif": "^6.0.1",
+    "@fontsource/sacramento": "^6.0.0",
     "@tailwindcss/vite": "^4.3.3",
     "firebase": "^12.16.0",
     "jspdf": "^4.2.1",

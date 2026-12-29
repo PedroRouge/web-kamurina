@@ -45,39 +45,39 @@ function TelaCard({ t, onBorrar, acciones }) {
   };
 
   return (
-    <div className="min-w-0 bg-stone-900 border border-stone-800 rounded-2xl overflow-hidden flex flex-col">
+    <div className="min-w-0 bg-white border border-linea shadow-suave rounded-2xl overflow-hidden flex flex-col">
       {/* Foto */}
       {t.foto && !editando && (
-        <img src={t.foto} alt={t.nombre} className="w-full h-36 object-cover" />
+        <img src={t.foto} alt={t.nombre} className="foto w-full aspect-[4/3] object-cover" />
       )}
 
       {!editando ? (
         /* ── VISTA ── */
         <div className="p-4 flex flex-col flex-1">
           <div className="flex items-start justify-between gap-2 mb-2">
-            <h3 className="font-bold text-white leading-tight">{t.nombre}</h3>
+            <h3 className="titulo text-xl text-tinta leading-tight">{t.nombre}</h3>
             <button
               onClick={onBorrar}
-              className="shrink-0 -mt-2 -mr-2 flex items-center justify-center text-stone-400 hover:text-tiza"
+              className="shrink-0 -mt-2 -mr-2 flex items-center justify-center text-tinta-suave hover:text-peligro"
               aria-label={`Eliminar ${t.nombre}`}
             ><Trash2 aria-hidden="true" size={16} /></button>
           </div>
 
-          {t.descripcion && <p className="text-xs text-stone-400 mb-1 line-clamp-2">{t.descripcion}</p>}
-          {t.uso && <p className="text-xs text-stone-400 mb-3">Uso: {t.uso}</p>}
+          {t.descripcion && <p className="text-xs text-tinta-suave mb-1 line-clamp-2">{t.descripcion}</p>}
+          {t.uso && <p className="text-xs text-tinta-suave mb-3">Uso: {t.uso}</p>}
 
-          <div className="mt-auto flex items-center justify-between pt-3 border-t border-stone-800/60">
+          <div className="mt-auto flex items-center justify-between pt-3 border-t border-linea">
             <div className="space-y-0.5">
-              <p className="text-xs text-stone-400">Stock: <span className="text-stone-300 font-medium">{t.stock || '—'}</span></p>
-              <p className="text-xs text-stone-400">
-                Precio: <span className={`font-semibold ${t.precio > 0 ? 'text-salvia' : 'text-stone-400'}`}>
+              <p className="text-xs text-tinta-suave">Stock: <span className="text-tinta font-medium">{t.stock || '—'}</span></p>
+              <p className="text-xs text-tinta-suave">
+                Precio: <span className={`font-semibold ${t.precio > 0 ? 'text-exito' : 'text-tinta-suave'}`}>
                   {t.precio > 0 ? `${formatearMoneda(t.precio)}/m` : '—'}
                 </span>
               </p>
             </div>
             <button
               onClick={abrirEdicion}
-              className="shrink-0 text-sm font-semibold px-3 rounded-xl border border-stone-700 text-stone-200 hover:border-stone-500"
+              className="shrink-0 text-sm font-semibold px-3 rounded-xl border border-linea-fuerte text-tinta hover:border-oxido"
             >
               Editar
             </button>
@@ -86,21 +86,21 @@ function TelaCard({ t, onBorrar, acciones }) {
       ) : (
         /* ── EDICIÓN INLINE ── */
         <form onSubmit={handleGuardar} className="p-4 space-y-3">
-          <p className="text-xs font-semibold text-stone-400 uppercase tracking-wider mb-1">Editando tela</p>
+          <p className="text-xs font-semibold text-tinta-suave uppercase tracking-wider mb-1">Editando tela</p>
 
           {[
             { name: 'nombre', placeholder: 'Nombre', required: true },
             { name: 'descripcion', placeholder: 'Descripción' },
             { name: 'uso', placeholder: 'Uso' },
           ].map(({ name, placeholder, required }) => (
-            <label key={name} className="block text-xs text-stone-400">{placeholder}
+            <label key={name} className="block text-xs text-tinta-suave">{placeholder}
               <input name={name} aria-label={placeholder} value={form[name]} onChange={handleChange} required={required} className="campo mt-1" />
             </label>
           ))}
 
           <div className="grid grid-cols-2 gap-2">
             <div>
-              <label className="text-xs text-stone-400 block mb-1">Stock</label>
+              <label className="text-xs text-tinta-suave block mb-1">Stock</label>
               <input
                 name="stock"
                 aria-label="Stock"
@@ -111,7 +111,7 @@ function TelaCard({ t, onBorrar, acciones }) {
               />
             </div>
             <div>
-              <label className="text-xs text-stone-400 block mb-1">Precio / metro ($)</label>
+              <label className="text-xs text-tinta-suave block mb-1">Precio / metro ($)</label>
               <CampoDinero
                 name="precio"
                 aria-label="Precio"
@@ -124,7 +124,7 @@ function TelaCard({ t, onBorrar, acciones }) {
           </div>
 
           <div>
-            <label className="text-xs text-stone-400 block mb-1">Foto (opcional)</label>
+            <label className="text-xs text-tinta-suave block mb-1">Foto (opcional)</label>
             <input
               type="file"
               aria-label="Foto"
@@ -140,7 +140,7 @@ function TelaCard({ t, onBorrar, acciones }) {
               <img
                 src={preview || t.foto}
                 alt="preview"
-                className="mt-2 w-full h-24 object-cover rounded-xl border border-stone-800"
+                className="foto mt-2 w-full h-40 object-cover rounded-xl"
               />
             )}
           </div>
@@ -149,14 +149,14 @@ function TelaCard({ t, onBorrar, acciones }) {
             <button
               type="submit"
               disabled={guardando}
-              className="flex-1 bg-cinta text-stone-950 font-bold py-2 rounded-xl text-sm hover:bg-stone-200 transition-colors disabled:opacity-50"
+              className="flex-1 bg-oxido text-white font-bold py-2 rounded-full text-sm hover:bg-oxido/90 transition-colors disabled:opacity-50"
             >
               {guardando ? 'Guardando...' : 'Guardar'}
             </button>
             <button
               type="button"
               onClick={cerrarEdicion}
-              className="px-4 py-3 rounded-xl text-sm text-stone-400 border border-stone-700 hover:text-white hover:border-stone-500 transition-colors"
+              className="px-4 py-3 rounded-xl text-sm text-tinta-suave border border-linea-fuerte hover:text-tinta hover:border-oxido transition-colors"
             >
               Cancelar
             </button>
@@ -175,7 +175,7 @@ export default function CatalogoTelasView({ telas, filtros, setFiltro, acciones,
     <div>
       <div className="flex items-center justify-between gap-3 mb-4">
         <h2 className="text-3xl">Telas</h2>
-        <button onClick={() => ir('nueva-tela')} className="flex items-center gap-1.5 bg-stone-100 text-stone-950 px-4 rounded-xl font-bold text-sm">
+        <button onClick={() => ir('nueva-tela')} className="flex items-center gap-1.5 bg-oxido text-white px-4 rounded-full font-bold text-sm">
           <Plus aria-hidden="true" size={18} /> Nueva tela
         </button>
       </div>
@@ -187,9 +187,9 @@ export default function CatalogoTelasView({ telas, filtros, setFiltro, acciones,
         value={busqueda}
         onChange={(e) => setFiltro('busquedaTelas', e.target.value)}
       />
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 items-start">
         {lista.length === 0 ? (
-          <p className="col-span-full text-stone-400 text-center py-10 italic">{busqueda ? 'No se encontraron telas con esa búsqueda.' : 'Todavía no hay telas.'}</p>
+          <p className="col-span-full text-tinta-suave text-center py-10 italic">{busqueda ? 'No se encontraron telas con esa búsqueda.' : 'Todavía no hay telas.'}</p>
         ) : (
           lista.map((t) => <TelaCard key={t.id} t={t} onBorrar={() => onBorrar(t)} acciones={acciones} />)
         )}

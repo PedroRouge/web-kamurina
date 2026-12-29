@@ -1,56 +1,56 @@
 @import "tailwindcss";
-@import "@fontsource/young-serif/latin-400.css";
 @import "@fontsource-variable/instrument-sans/index.css";
+@import "@fontsource-variable/bodoni-moda/opsz.css";
+@import "@fontsource/sacramento/latin-400.css";
 
 /*
- * "Mesa de corte": paño oscuro y cálido, hueso de papel de molde, amarillo de cinta
- * métrica como único acento y tiza roja solo para atrasos y borrados.
+ * "La etiqueta del atelier" (DISENO.md): papel claro, rosa de sus placas, óxido de blusa y carreteles.
+ * El rosa solo rellena; el texto va en tinta u óxido.
  */
 @theme {
   --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Young Serif", ui-serif, Georgia, serif;
+  --font-display: "Bodoni Moda Variable", "Bodoni 72", Didot, ui-serif, serif;
+  --font-script: "Sacramento", cursive;
 
-  --color-stone-50: #faf6ef;
-  --color-stone-100: #f3eee6;
-  --color-stone-200: #e6dfd4;
-  --color-stone-300: #cfc6b9;
-  --color-stone-400: #b0a598;
-  --color-stone-500: #9d9286; /* texto secundario: 6:1 sobre el fondo */
-  --color-stone-600: #8a8075;
-  --color-stone-700: #4a423b;
-  --color-stone-800: #332d28;
-  --color-stone-900: #221e1a;
-  --color-stone-950: #151210;
+  --color-papel: #fbf7f4;
+  --color-tinta: #231c1a;
+  --color-tinta-suave: #6b5b55;
+  --color-rosa: #f0b8c0;
+  --color-rosa-claro: #fbe6e8;
+  --color-oxido: #95482a;
+  --color-linea: #ebdfd9;
+  --color-linea-fuerte: #9c8780;
+  --color-peligro: #b3261e;
+  --color-peligro-claro: #fcecea;
+  --color-exito: #2f6b45;
+  --color-exito-claro: #e8f2ea;
 
-  --color-cinta: #e9c352;
-  --color-tiza: #f29383;
-  --color-salvia: #a3c9a4;
-
+  --shadow-suave: 0 1px 2px rgb(94 52 40 / 0.06), 0 8px 24px -16px rgb(94 52 40 / 0.28);
+  --shadow-alta: 0 2px 8px rgb(94 52 40 / 0.1), 0 24px 48px -16px rgb(94 52 40 / 0.3);
   --ease-salida: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-:root { color-scheme: dark; }
+:root { color-scheme: light; }
 
 body {
-  background: var(--color-stone-950);
-  color: var(--color-stone-100);
+  background: var(--color-papel);
+  color: var(--color-tinta);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
 }
 
-/* Puntos de papel de molde. */
+/* Un velo rosa arriba, como el fondo de sus publicaciones. */
 .papel {
-  background-image:
-    radial-gradient(ellipse 90% 55% at 50% -10%, rgb(233 195 82 / 0.07), transparent 70%),
-    radial-gradient(rgb(243 238 230 / 0.055) 1px, transparent 1px);
-  background-size: 100% 100%, 22px 22px;
-  background-attachment: fixed, scroll;
+  background-image: linear-gradient(180deg, var(--color-rosa-claro), transparent 18rem);
+  background-repeat: no-repeat;
 }
 
 /* Una palabra larguísima se corta antes que salirse de la tarjeta. */
 h1, h2, h3, .titulo { overflow-wrap: anywhere; min-width: 0; }
 h3 > button { max-width: 100%; overflow-wrap: anywhere; }
-h1, h2, .titulo { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.005em; text-wrap: balance; }
+h1, h2, .titulo { font-family: var(--font-display); font-weight: 500; letter-spacing: -0.005em; line-height: 1.1; text-wrap: balance; }
+/* Título de vista: mayúsculas, como "AGENDA ABIERTA". */
+main h2 { text-transform: uppercase; letter-spacing: 0.01em; }
 
 /* Sin capa: ganan a las utilidades. 16px evita el zoom de iPhone; 44px de área táctil. */
 input, select, textarea { font-size: 16px; }
@@ -70,7 +70,7 @@ button, a.boton {
 }
 button:not(:disabled):active, a.boton:active { transform: scale(0.97); }
 
-:focus-visible { outline: 2px solid var(--color-cinta); outline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--color-oxido); outline-offset: 2px; }
 
 /* Cinta métrica: el avance de lo cobrado sobre el precio. */
 .cinta {
@@ -78,13 +78,13 @@ button:not(:disabled):active, a.boton:active { transform: scale(0.97); }
   height: 12px;
   border-radius: 3px;
   overflow: hidden;
-  background: var(--color-stone-800);
+  background: var(--color-rosa-claro);
 }
 .cinta > span {
   position: absolute;
   inset: 0;
   transform-origin: left;
-  background: var(--color-cinta);
+  background: var(--color-oxido);
   transition: transform 500ms var(--ease-salida);
 }
 .cinta::after {
@@ -92,12 +92,15 @@ button:not(:disabled):active, a.boton:active { transform: scale(0.97); }
   position: absolute;
   inset: 0;
   background:
-    repeating-linear-gradient(90deg, rgb(21 18 16 / 0.55) 0 1px, transparent 1px 10%) bottom / 100% 100% no-repeat,
-    repeating-linear-gradient(90deg, rgb(21 18 16 / 0.45) 0 1px, transparent 1px 2%) bottom / 100% 45% no-repeat;
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.75) 0 1px, transparent 1px 10%) bottom / 100% 100% no-repeat,
+    repeating-linear-gradient(90deg, rgb(35 28 26 / 0.18) 0 1px, transparent 1px 2%) bottom / 100% 45% no-repeat;
 }
 
+/* Filo suave para que una prenda blanca no se funda con la tarjeta. */
+.foto { outline: 1px solid rgb(35 28 26 / 0.08); outline-offset: -1px; }
+
 /* Pespunte: separa sin caja. */
-.pespunte { border-top: 1px dashed var(--color-stone-700); }
+.pespunte { border-top: 1px dashed var(--color-linea-fuerte); }
 
 @keyframes entrar { from { opacity: 0; transform: translateY(10px); } }
 .entrar { animation: entrar 260ms var(--ease-salida); }
@@ -122,7 +125,7 @@ button:not(:disabled):active, a.boton:active { transform: scale(0.97); }
   scrollbar-width: none !important;  /* Firefox */
 }
 
-/* Scrollbar estilizada y discreta para el resto de la app en modo oscuro */
+/* Scrollbar estilizada y discreta para el resto de la app en general */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -131,11 +134,11 @@ button:not(:disabled):active, a.boton:active { transform: scale(0.97); }
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--color-stone-800);
+  background: var(--color-linea);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-stone-700);
+  background: var(--color-linea-fuerte);
 }
 
 @media print {
@@ -188,20 +191,20 @@ button:not(:disabled):active, a.boton:active { transform: scale(0.97); }
     width: 100%;
     min-width: 0;
     padding: 0.625rem 0.75rem;
-    border: 1px solid var(--color-stone-700);
+    border: 1px solid var(--color-linea-fuerte);
     border-radius: 0.75rem;
-    background: var(--color-stone-950);
-    color: var(--color-stone-50);
+    background: #fff;
+    color: var(--color-tinta);
   }
-  .campo::placeholder { color: var(--color-stone-500); }
-  .campo[type="file"] { font-size: 0.875rem; color: var(--color-stone-300); }
+  .campo::placeholder { color: var(--color-tinta-suave); }
+  .campo[type="file"] { font-size: 0.875rem; color: var(--color-tinta-suave); }
   .campo::file-selector-button {
     margin-right: 0.75rem;
     padding: 0.25rem 0.75rem;
     border: 0;
     border-radius: 0.5rem;
-    background: var(--color-stone-800);
-    color: var(--color-stone-50);
+    background: var(--color-rosa-claro);
+    color: var(--color-tinta);
     font-weight: 700;
   }
 }

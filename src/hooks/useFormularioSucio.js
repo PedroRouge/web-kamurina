@@ -18,8 +18,8 @@ export function useFormularioSucio(pedirConfirmacion) {
     pedirConfirmacion({
       text: 'Tenés información sin guardar. ¿Qué querés hacer?',
       buttons: [
-        { text: 'Salir sin guardar', action: () => { sucio.current = false; salir(); }, style: 'bg-red-950/40 text-red-400 border border-red-900/50 hover:bg-red-900/40' },
-        { text: 'Guardar ahora', action: () => formRef.current?.requestSubmit(), style: 'bg-stone-100 text-stone-950 hover:bg-stone-200' }
+        { text: 'Salir sin guardar', action: () => { sucio.current = false; salir(); }, style: 'bg-peligro-claro text-peligro border border-peligro/50 hover:bg-peligro/15' },
+        { text: 'Guardar ahora', action: () => formRef.current?.requestSubmit(), style: 'bg-tinta text-white hover:bg-tinta/85' }
       ]
     });
     return true;

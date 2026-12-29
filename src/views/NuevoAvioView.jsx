@@ -18,11 +18,11 @@ export default function NuevoAvioView({ acciones, ir, conEspera, mostrarToast })
   return (
     <form onSubmit={(e) => { e.preventDefault(); enviar(e.currentTarget); }} onKeyDown={handleKeyDownEnter} className="max-w-lg mx-auto">
       <h2 className="text-3xl mb-6">Nuevo avío</h2>
-      <label className="block text-xs text-stone-400 mb-4">Nombre
+      <label className="block text-xs text-tinta-suave mb-4">Nombre
         <input name="nombre" aria-label="Nombre" className="campo mt-1" required />
       </label>
        
-      <label className="block text-xs text-stone-400 mb-4">Tipo (opcional)
+      <label className="block text-xs text-tinta-suave mb-4">Tipo (opcional)
         <select name="tipo" aria-label="Tipo" className="campo mt-1">
         <option value="">Sin especificar</option>
         <option value="Fijo">Fijo</option>
@@ -39,18 +39,18 @@ export default function NuevoAvioView({ acciones, ir, conEspera, mostrarToast })
       </select>
       </label>
 
-      <label className="block text-xs text-stone-400 mb-4">Centímetros (opcional)
+      <label className="block text-xs text-tinta-suave mb-4">Centímetros (opcional)
         <input name="centimetros" aria-label="Centímetros" type="number" min="0" className="campo mt-1" />
       </label>
-      <label className="block text-xs text-stone-400 mb-4">Cantidad (opcional)
+      <label className="block text-xs text-tinta-suave mb-4">Cantidad (opcional)
         <input name="cantidad" aria-label="Cantidad" type="number" min="0" className="campo mt-1" />
       </label>
-      <label className="block text-xs text-stone-400 mb-4">Precio ($)
+      <label className="block text-xs text-tinta-suave mb-4">Precio ($)
         <CampoDinero name="precio" aria-label="Precio" placeholder="0" className="campo mt-1" />
       </label>
        
       <div className="mb-4">
-        <label className="block text-xs text-stone-400 mb-1">Foto del avío (opcional)</label>
+        <label className="block text-xs text-tinta-suave mb-1">Foto del avío (opcional)</label>
         <input
           aria-label="Foto"
           name="fotoArchivo"
@@ -65,13 +65,13 @@ export default function NuevoAvioView({ acciones, ir, conEspera, mostrarToast })
         />
         {preview && (
           <div className="mt-3 flex items-center gap-3">
-            <img src={preview} alt="Vista previa" className="w-20 h-20 object-contain rounded-xl border border-stone-700 bg-stone-950/60" />
-            <span className="text-xs text-stone-400">Vista previa</span>
+            <img src={preview} alt="Vista previa" className="w-20 h-20 object-contain rounded-xl border border-linea-fuerte bg-papel" />
+            <span className="text-xs text-tinta-suave">Vista previa</span>
           </div>
         )}
       </div>
 
-      <button type="submit" disabled={ocupado} className="w-full mt-6 bg-cinta text-stone-950 py-3 rounded-xl font-bold disabled:opacity-50">
+      <button type="submit" disabled={ocupado} className="w-full mt-6 bg-oxido text-white py-3 rounded-full font-bold disabled:opacity-50">
         {ocupado ? 'Guardando...' : 'Guardar avío'}
       </button>
     </form>

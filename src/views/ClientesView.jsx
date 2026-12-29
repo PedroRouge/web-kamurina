@@ -18,43 +18,43 @@ export default function ClientesView({ clientes, pedidos, filtros, setFiltro, ir
     <div className="max-w-2xl mx-auto">
       <div className="flex items-center justify-between gap-3 mb-4">
         <h2 className="text-3xl">{archivadas ? 'Clientas archivadas' : 'Clientas'}</h2>
-        <button onClick={() => ir('nuevo-cliente')} className="hidden sm:flex items-center gap-1.5 bg-cinta text-stone-950 px-4 rounded-xl font-bold text-sm">
+        <button onClick={() => ir('nuevo-cliente')} className="hidden sm:flex items-center gap-1.5 bg-oxido text-white px-4 rounded-full font-bold text-sm">
           <UserPlus aria-hidden="true" size={18} /> Nueva clienta
         </button>
       </div>
       <div className="relative mb-2">
-        <Search aria-hidden="true" size={18} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-500 pointer-events-none" />
+        <Search aria-hidden="true" size={18} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-tinta-suave pointer-events-none" />
         <input
           type="search"
           placeholder="Nombre o teléfono"
           aria-label="Buscar clienta"
           value={busqueda}
-          className="w-full bg-stone-900 border border-stone-700 py-2.5 pl-10 pr-3 rounded-xl"
+          className="w-full bg-white border border-linea-fuerte py-2.5 pl-10 pr-3 rounded-xl"
           onChange={(e) => setFiltro('busquedaClientes', e.target.value)}
         />
       </div>
       {(hayArchivadas || archivadas) && (
-        <button onClick={() => setFiltro('archivadas', !archivadas)} aria-pressed={archivadas} className="text-sm text-stone-400 underline underline-offset-4">
+        <button onClick={() => setFiltro('archivadas', !archivadas)} aria-pressed={archivadas} className="text-sm text-tinta-suave underline underline-offset-4">
           {archivadas ? 'Ver clientas activas' : 'Ver archivadas'}
         </button>
       )}
       {lista.length === 0 ? (
-        <p className="text-stone-400 text-center py-12">
+        <p className="text-tinta-suave text-center py-12">
           {busqueda ? 'No hay clientas con esa búsqueda.' : archivadas ? 'No hay clientas archivadas.' : 'Todavía no hay clientas.'}
         </p>
       ) : (
-        <ul className="mt-2 divide-y divide-dashed divide-stone-700 border-y border-dashed border-stone-700">
+        <ul className="mt-2 divide-y divide-dashed divide-linea border-y border-dashed border-linea-fuerte">
           {lista.map((c) => {
             const activos = activosDe(c);
             return (
               <li key={c.id}>
-                <button onClick={() => ir('detalle-cliente', { clienteId: c.id })} className="w-full flex items-center gap-3 py-3 text-left hover:bg-stone-900">
+                <button onClick={() => ir('detalle-cliente', { clienteId: c.id })} className="w-full flex items-center gap-3 py-3 text-left hover:bg-white">
                   <span className="flex-1 min-w-0">
                     <span className="titulo block text-xl break-words">{c.nombre}</span>
-                    <span className="block text-sm text-stone-400 tabular-nums">{c.telefono}</span>
+                    <span className="block text-sm text-tinta-suave tabular-nums">{c.telefono}</span>
                   </span>
-                  {activos > 0 && <span className="shrink-0 text-sm font-bold text-cinta">{activos} {activos === 1 ? 'pedido' : 'pedidos'}</span>}
-                  <ChevronRight aria-hidden="true" size={18} className="shrink-0 text-stone-500" />
+                  {activos > 0 && <span className="shrink-0 text-sm font-bold text-oxido">{activos} {activos === 1 ? 'pedido' : 'pedidos'}</span>}
+                  <ChevronRight aria-hidden="true" size={18} className="shrink-0 text-tinta-suave" />
                 </button>
               </li>
             );
