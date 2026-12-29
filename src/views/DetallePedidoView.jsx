@@ -25,14 +25,15 @@ const valoresDe = (p) => ({
 });
 
 /** Guarda solo lo que se cambió respecto de lo que había al abrir el formulario. */
-function FormPedido({ pedido, telas, alGuardar }) {
+function FormPedido({ pedido, telas, alGuardar, alRechazar }) {
   const [inicial] = useState(() => valoresDe(pedido));
   const [error, setError] = useState('');
 
   const [enviar, ocupado] = useAccionUnica(async (form) => {
     const actual = Object.fromEntries(new FormData(form));
     actual.descripcionDetalle = actual.descripcionDetalle.trim();
-    const cambios = camposCambiados(inicial, actual);
+    // El estado se compara con el actual: el diálogo de rechazo lo cambia sin pasar por este formulario.
+    const cambios = camposCambiados({ ...inicial, estado: pedido.estado || '' }, actual);
     const malo = ['precio', 'gastos'].find((c) => cambios[c] && Number.isNaN(parseNumero(cambios[c], NaN)));
     if (malo) return setError(`El campo ${malo} no es un número válido.`);
     setError('');
@@ -62,7 +63,15 @@ function FormPedido({ pedido, telas, alGuardar }) {
           <input name="entrega" type="date" defaultValue={inicial.entrega} className={`${CAMPO} mt-1`} />
         </label>
         <label className="text-stone-400 text-xs">Estado Confección / Logística
-          <select name="estado" defaultValue={inicial.estado} className={`${CAMPO} mt-1 font-bold`} required>
+          <select
+            key={pedido.estado}
+            name="estado"
+            defaultValue={pedido.estado || ''}
+            onChange={(e) => {
+              if (e.target.value !== RECHAZADO || pedido.estado === RECHAZADO) return;
+              e.target.value = pedido.estado || '';
+              alRechazar(pedido.id);
+            }} className={`${CAMPO} mt-1 font-bold`} required>
             {ESTADOS.map((e) => <option key={e} value={e}>{e}</option>)}
           </select>
         </label>
@@ -128,7 +137,7 @@ function Pagos({ pedido, abrirPago, pedirConfirmacion, eliminarPago }) {
   );
 }
 
-export default function DetallePedidoView({ pedido, telas, clientes, ir, volver, acciones, abrirPago, eliminarPago, pedirConfirmacion, setFotoAmpliada, conEspera }) {
+export default function DetallePedidoView({ pedido, telas, clientes, ir, volver, acciones, abrirPago, eliminarPago, pedirConfirmacion, setFotoAmpliada, conEspera, alRechazar }) {
   const esRechazado = pedido.estado === RECHAZADO;
   const telefono = pedido.telefono || clientes.find((c) => c.id === pedido.clienteId || (c.authUid && c.authUid === pedido.clienteId))?.telefono;
 
@@ -156,7 +165,7 @@ export default function DetallePedidoView({ pedido, telas, clientes, ir, volver,
         </div>
       )}
 
-      <FormPedido key={pedido.id} pedido={pedido} telas={telas} alGuardar={guardar} />
+      <FormPedido key={pedido.id} pedido={pedido} telas={telas} alGuardar={guardar} alRechazar={alRechazar} />
       <Pagos pedido={pedido} abrirPago={abrirPago} pedirConfirmacion={pedirConfirmacion} eliminarPago={eliminarPago} />
 
       <WhatsAppBoton telefono={telefono} mensaje={`Hola ${pedido.cliente}, te escribo desde Atelier Kamurina por tu pedido de ${pedido.prenda}.`} className="mb-8">

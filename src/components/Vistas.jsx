@@ -67,7 +67,7 @@ export default function Vistas({ ctx }) {
         return <SolicitudesView solicitudes={ctx.solicitudes} alRechazar={ctx.alRechazar} acciones={ctx.acciones.pedidos} />;
       case 'detalle-pedido':
         return pedido
-          ? <DetallePedidoView {...comunes} pedido={pedido} telas={datos.telas.datos} clientes={clientes} acciones={ctx.acciones.pedidos} />
+          ? <DetallePedidoView {...comunes} pedido={pedido} telas={datos.telas.datos} clientes={clientes} acciones={ctx.acciones.pedidos} alRechazar={ctx.alRechazar} />
           : <NoEncontrado ir={ir} />;
       case 'nuevo-pedido':
         return <NuevoPedidoView {...comunes} key={params.clienteId || 'nuevo'} clienteId={params.clienteId} clientes={clientes} telas={datos.telas.datos} crear={ctx.acciones.pedidos.crear} />;
