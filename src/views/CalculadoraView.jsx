@@ -8,9 +8,11 @@ import { handleKeyDownEnter } from '../utils/helpers';
 const DECIMALES = ['cm', 'horas', 'margen'];
 const errorDe = (campo, texto) => {
   if (!String(texto).trim()) return '';
+  // El parser recorta los negativos a 0: el signo se mira en el texto.
+  if (String(texto).includes('-')) return 'No puede ser negativo.';
   const valor = (DECIMALES.includes(campo) ? parseDecimal : parseNumero)(texto, NaN);
   if (Number.isNaN(valor)) return 'Escribí solo números.';
-  return valor < 0 ? 'No puede ser negativo.' : '';
+  return '';
 };
 
 export default function CalculadoraView({ calc, setCalc, telas, pedidos, acciones, pedirConfirmacion, mostrarToast, ir }) {

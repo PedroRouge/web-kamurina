@@ -4,12 +4,11 @@ import SelectorClienta, { NUEVA } from '../components/SelectorClienta';
 import { METODOS_PAGO } from '../constants/estados';
 import { useAccionUnica } from '../hooks/useAccionUnica';
 import { handleKeyDownEnter } from '../utils/helpers';
-import { parseNumero } from '../domain/numeros';
 import { validarPedido } from '../domain/pedidos';
 
 const errorImportes = ({ precio, sena }) => {
-  if (parseNumero(precio, 0) < 0) return { precio: 'El precio no puede ser negativo.' };
-  if (parseNumero(sena, 0) < 0) return { sena: 'La seña no puede ser negativa.' };
+  if (precio.includes('-')) return { precio: 'El precio no puede ser negativo.' };
+  if (sena.includes('-')) return { sena: 'La seña no puede ser negativa.' };
   const mensaje = validarPedido({ prenda: '-', precio, sena });
   if (!mensaje) return {};
   return mensaje.startsWith('El precio') ? { precio: mensaje } : { sena: mensaje };
