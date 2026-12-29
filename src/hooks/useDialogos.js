@@ -24,6 +24,7 @@ export function useDialogos() {
   return {
     confirmacion, setConfirmacion, pedirConfirmacion,
     rechazo, setRechazo, abrirRechazo, cerrarRechazo,
-    foto, setFoto, cerrarAbierto
+    foto, setFoto, cerrarAbierto,
+    hayAbierto: Boolean(foto) || confirmacion.isOpen || rechazo.isOpen
   };
 }

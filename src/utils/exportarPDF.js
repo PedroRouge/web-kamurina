@@ -144,7 +144,7 @@ export function exportarReportePDFNativo(resumen) {
       i.tipo === 'arreglo' ? 'Arreglo' : i.numero,
       i.cliente || '-',
       i.prenda || '-',
-      i.sinPagoRegistrado ? 'Sin pago' : (i.pagado ? 'Pagado' : 'Pendiente'),
+      i.rechazado ? 'Rechazado' : i.sinPagoRegistrado ? 'Sin pago' : (i.pagado ? 'Pagado' : 'Pendiente'),
       i.createdAt ? fechaCorta(hoyISO(new Date(i.createdAt))) : '-',
       fmt(i.precio),
       fmt(i.gastos),

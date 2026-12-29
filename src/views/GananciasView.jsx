@@ -15,7 +15,8 @@ function Cifra({ titulo, valor, destacada }) {
   );
 }
 
-function Item({ item, ir, rechazado }) {
+function Item({ item, ir }) {
+  const { rechazado } = item;
   const arreglo = item.tipo === 'arreglo';
   const estado = rechazado ? 'Rechazado' : item.sinPagoRegistrado ? 'Sin pago registrado' : item.pagado ? 'Pagado' : 'Pendiente';
   return (
@@ -41,7 +42,7 @@ function Item({ item, ir, rechazado }) {
   );
 }
 
-export default function GananciasView({ resumen, ir, exportarReportePDF, isPdfExporting, pedidosSinPrecio, rechazados }) {
+export default function GananciasView({ resumen, ir, exportarReportePDF, isPdfExporting, pedidosSinPrecio }) {
   const meses = Object.entries(resumen).sort(([a], [b]) => b.localeCompare(a));
 
   return (
@@ -78,7 +79,7 @@ export default function GananciasView({ resumen, ir, exportarReportePDF, isPdfEx
                 </div>
               </div>
               <div className="space-y-2">
-                {[...datos.items].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)).map((i) => <Item key={i.id} item={i} ir={ir} rechazado={rechazados.some((p) => p.id === i.id)} />)}
+                {[...datos.items].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)).map((i) => <Item key={i.id} item={i} ir={ir} />)}
               </div>
             </section>
           ))}

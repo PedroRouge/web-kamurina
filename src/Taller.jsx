@@ -9,6 +9,7 @@ import ModalConfirm from './components/modals/ModalConfirm';
 import ModalFotoAmpliada from './components/modals/ModalFotoAmpliada';
 import ModalPago from './components/modals/ModalPago';
 import ModalRechazo from './components/modals/ModalRechazo';
+import { totalPagado } from './domain/pagos';
 import { CALCULO_VACIO } from './domain/presupuesto';
 import { ENTREGADO, RECHAZADO } from './constants/estados';
 import { useArreglos } from './hooks/acciones/useArreglos';
@@ -33,21 +34,25 @@ export default function Taller() {
   const formulario = useFormularioSucio(pedirConfirmacion);
   const [menu, setMenu] = useState(null);
 
+  const fotos = useFotos(mostrarToast);
+  const pagos = usePagos({ mostrarToast, pedidos: datos.pedidos.datos, arreglos: datos.arreglos.datos });
   const navegacionRef = useRef(null);
   const navegacion = useNavegacion({
     alNavegar: (destino) => formulario.frenar(navegacionRef.current.vista, () => navegacionRef.current.ir(destino.vista, destino.params, { forzar: true })),
-    alRetroceder: (destino) => {
+    capaAbierta: Boolean(menu || pagos.modal.abierto || dialogos.hayAbierto),
+    cerrarCapa: () => {
       if (dialogos.cerrarAbierto()) return true;
       if (pagos.modal.abierto) { pagos.cerrar(); return true; }
       if (menu) { setMenu(null); return true; }
+      return false;
+    },
+    alRetroceder: (destino) => {
       return formulario.frenar(navegacionRef.current.vista, () => navegacionRef.current.ir(destino.vista, destino.params, { forzar: true }));
     }
   });
   navegacionRef.current = navegacion;
   const { vista, ir } = navegacion;
 
-  const fotos = useFotos(mostrarToast);
-  const pagos = usePagos({ mostrarToast, pedidos: datos.pedidos.datos, arreglos: datos.arreglos.datos });
   const acciones = {
     pedidos: usePedidos({ mostrarToast, subirOEncolarFoto: fotos.subirOEncolarFoto, clientes: datos.clientes.datos }),
     clientes: useClientes({ mostrarToast, pedidos: datos.pedidos.datos }),
@@ -142,7 +147,7 @@ export default function Taller() {
       </main>
 
       <ModalPago pagos={pagos} />
-      <ModalRechazo modalRechazo={dialogos.rechazo} setModalRechazo={dialogos.setRechazo} confirmarRechazoAdmin={confirmarRechazo} />
+      <ModalRechazo cobrado={totalPagado(datos.pedidos.datos.find((p) => p.id === dialogos.rechazo.pedidoId) || {})} modalRechazo={dialogos.rechazo} setModalRechazo={dialogos.setRechazo} confirmarRechazoAdmin={confirmarRechazo} />
       <ModalFotoAmpliada fotoAmpliada={dialogos.foto} setFotoAmpliada={dialogos.setFoto} />
       <ModalConfirm modalConfirm={dialogos.confirmacion} setModalConfirm={dialogos.setConfirmacion} />
     </div>

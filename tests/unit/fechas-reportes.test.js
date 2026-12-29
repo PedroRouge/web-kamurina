@@ -44,3 +44,11 @@ describe('resumenMensual', () => {
     expect(r['2026-12'].items.find((i) => i.id === 'z')).toMatchObject({ sinPagoRegistrado: true, cobrado: 0 });
   });
 });
+
+describe('resumenMensual con rechazados', () => {
+  it('marca el item del pedido rechazado con seña para que pantalla y PDF coincidan', () => {
+    const pagos = [{ id: 'g', monto: 5000, createdAt: new Date(2026, 11, 10).getTime() }];
+    const meses = resumenMensual([{ id: 'r', estado: 'Rechazado', precio: 15000, createdAt: new Date(2026, 11, 10).getTime(), pagos }], []);
+    expect(Object.values(meses)[0].items[0].rechazado).toBe(true);
+  });
+});

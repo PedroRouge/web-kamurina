@@ -24,7 +24,7 @@ const ESTADOS_FILTRO = [
 const TONOS = { atrasado: 'text-tiza', pronto: 'text-cinta', neutro: 'text-stone-400' };
 const PRIMARIO = 'flex-1 flex items-center justify-center gap-2 bg-stone-800 hover:bg-stone-700 text-stone-50 px-3 rounded-xl text-sm font-bold';
 
-function TarjetaPedido({ pedido: p, telefono, ir, acciones, abrirPago, pedirConfirmacion, setFotoAmpliada }) {
+function TarjetaPedido({ pedido: p, telefono, ir, acciones, abrirPago, alRechazar, pedirConfirmacion, setFotoAmpliada }) {
   const rechazado = p.estado === RECHAZADO;
   const pagado = estaPagado(p);
   const atrasado = estaAtrasado(p);
@@ -57,12 +57,14 @@ function TarjetaPedido({ pedido: p, telefono, ir, acciones, abrirPago, pedirConf
         </h3>
         <p className="text-stone-300 break-words">{p.prenda}{p.tela && <span className="text-stone-400">, {p.tela}</span>}</p>
         <p className="text-xs text-stone-500 mt-1 tabular-nums break-all">
-          {numeroVisible(p)}{precio > 0 && ` · ganancia ${formatearMoneda(precio - parseNumero(p.gastos))}`}
+          {numeroVisible(p)}{!rechazado && pagado && ` · ganancia ${formatearMoneda(precio - parseNumero(p.gastos))}`}
         </p>
       </div>
 
       {rechazado ? (
-        <p className="text-sm text-stone-300"><strong className="text-tiza">Rechazado.</strong> {p.motivoRechazo}</p>
+        <p className="text-sm text-stone-300"><strong className="text-tiza">Rechazado.</strong> {p.motivoRechazo}
+          {totalPagado(p) > 0 && <strong className="block text-cinta tabular-nums">Seña cobrada {formatearMoneda(totalPagado(p))}</strong>}
+        </p>
       ) : (
         <Cinta item={p} />
       )}
@@ -88,7 +90,7 @@ function TarjetaPedido({ pedido: p, telefono, ir, acciones, abrirPago, pedirConf
       <div className="mt-auto space-y-2">
         <label className="relative z-10 block text-xs text-stone-400">
           Estado
-          <select value={p.estado} onChange={(e) => acciones.cambiarEstado(p, e.target.value)} className="mt-1 block w-full bg-stone-950 border border-stone-700 px-2 rounded-xl text-stone-50 font-semibold">
+          <select value={p.estado} onChange={(e) => (e.target.value === RECHAZADO ? alRechazar(p.id) : acciones.cambiarEstado(p, e.target.value))} className="mt-1 block w-full bg-stone-950 border border-stone-700 px-2 rounded-xl text-stone-50 font-semibold">
             {ESTADOS.map((e) => <option key={e} value={e}>{e}</option>)}
           </select>
         </label>
@@ -130,7 +132,7 @@ function TarjetaArreglo({ arreglo: a, abrirPago }) {
 
 export default function DashboardView({
   totalPedidosActivos, cobradoDelMes, ir, filtros, setFiltro, pedidos, clientes, arreglos,
-  acciones, abrirPago, pedirConfirmacion, setFotoAmpliada
+  acciones, abrirPago, alRechazar, pedirConfirmacion, setFotoAmpliada
 }) {
   const filtroEstado = filtros.estado || 'TODOS';
   const busqueda = filtros.busquedaPedidos || '';
@@ -211,6 +213,7 @@ export default function DashboardView({
                 ir={ir}
                 acciones={acciones}
                 abrirPago={abrirPago}
+                alRechazar={alRechazar}
                 pedirConfirmacion={pedirConfirmacion}
                 setFotoAmpliada={setFotoAmpliada}
               />

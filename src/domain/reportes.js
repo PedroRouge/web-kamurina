@@ -9,7 +9,7 @@ const mesVacio = () => ({ cobrado: 0, contratado: 0, saldo: 0, costos: 0, gananc
 const fuentes = (pedidos, arreglos) => [
   ...pedidos.map((p) => ({
     doc: p, tipo: 'pedido', creado: p.createdAt, cliente: p.cliente, prenda: p.prenda,
-    numero: numeroVisible(p), cuenta: p.estado !== RECHAZADO && p.estado !== PENDIENTE,
+    numero: numeroVisible(p), rechazado: p.estado === RECHAZADO, cuenta: p.estado !== RECHAZADO && p.estado !== PENDIENTE,
     entregado: p.estado === ENTREGADO
   })),
   ...arreglos.map((a) => ({
@@ -34,7 +34,7 @@ export const resumenMensual = (pedidos = [], arreglos = []) => {
       if (!meses[mes].items.has(f.doc.id)) {
         meses[mes].items.set(f.doc.id, {
           id: f.doc.id, tipo: f.tipo, numero: f.numero, cliente: f.cliente, prenda: f.prenda,
-          createdAt: f.creado, precio, gastos: 0, cobrado: 0, saldo: saldo(f.doc),
+          createdAt: f.creado, rechazado: Boolean(f.rechazado), precio, gastos: 0, cobrado: 0, saldo: saldo(f.doc),
           pagado: estaPagado(f.doc), ganancia: 0,
           sinPagoRegistrado: f.entregado && precio > 0 && !(f.doc.pagos || []).length
         });

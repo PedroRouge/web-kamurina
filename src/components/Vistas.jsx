@@ -1,5 +1,4 @@
 import EstadoDatos from './EstadoDatos';
-import { RECHAZADO } from '../constants/estados';
 import DashboardView from '../views/DashboardView';
 import SolicitudesView from '../views/SolicitudesView';
 import DetallePedidoView from '../views/DetallePedidoView';
@@ -93,7 +92,7 @@ export default function Vistas({ ctx }) {
       case 'calculadora':
         return <CalculadoraView {...comunes} calc={ctx.calc} setCalc={ctx.setCalc} telas={datos.telas.datos} pedidos={ctx.pedidosParaCalculadora} acciones={ctx.acciones.pedidos} />;
       case 'ganancias':
-        return <GananciasView {...comunes} resumen={ctx.resumen} exportarReportePDF={ctx.exportarPDF} isPdfExporting={ctx.exportandoPDF} pedidosSinPrecio={ctx.pedidosSinPrecio} rechazados={pedidos.filter((p) => p.estado === RECHAZADO)} />;
+        return <GananciasView {...comunes} resumen={ctx.resumen} exportarReportePDF={ctx.exportarPDF} isPdfExporting={ctx.exportandoPDF} pedidosSinPrecio={ctx.pedidosSinPrecio} />;
       case 'arreglos':
         return <ArreglosView {...comunes} arreglos={datos.arreglos.datos} formAbierto={ctx.formArregloAbierto} setFormAbierto={ctx.setFormArregloAbierto} acciones={ctx.acciones.arreglos} />;
       default:
@@ -106,6 +105,7 @@ export default function Vistas({ ctx }) {
             clientes={clientes}
             arreglos={datos.arreglos.datos}
             acciones={ctx.acciones.pedidos}
+            alRechazar={ctx.alRechazar}
           />
         );
     }
