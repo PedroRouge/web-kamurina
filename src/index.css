@@ -202,3 +202,6 @@ button:not(:disabled):active, a.boton:active { transform: scale(0.97); }
     font-weight: 700;
   }
 }
+
+/* Con un diálogo abierto (hoja inferior) el aviso sube para no tapar sus botones. */
+body:has([aria-modal="true"]) .aviso-flotante { top: max(0.75rem, env(safe-area-inset-top)); bottom: auto; }
