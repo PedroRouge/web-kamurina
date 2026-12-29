@@ -1,8 +1,8 @@
 import React, { useState, useEffect, useRef, Suspense } from 'react';
-import { collection, onSnapshot, doc, setDoc, deleteDoc, getDoc, query, where } from "firebase/firestore";
-import { signInWithEmailAndPassword, createUserWithEmailAndPassword, signInWithPopup, onAuthStateChanged, signOut } from "firebase/auth";
+import { collection, onSnapshot, doc, setDoc, deleteDoc } from "firebase/firestore";
 
-import { db, auth, googleProvider } from './services/firebase';
+import { db } from './services/firebase';
+import { observarSesion, iniciarSesion, iniciarSesionGoogle, reintentarRol, cerrarSesion } from './services/auth';
 import { subirACloudinary } from './services/cloudinary';
 import { encolarFoto, iniciarProcesadorDeFotos, suscribirEstadoCola, sincronizarFotosManualmente } from './services/offlinePhotos';
 import { MEDIDAS_LISTA } from './constants/medidas';
@@ -51,9 +51,9 @@ const ViewLoadingFallback = () => (
 );
 
 export default function App() {
-  const [user, setUser] = useState(null);
-  const [esAdmin, setEsAdmin] = useState(false);
-  const [loadingRol, setLoadingRol] = useState(true);
+  const [sesion, setSesion] = useState({ estado: 'cargando', user: null });
+  const { estado: estadoSesion, user } = sesion;
+  const esAdmin = estadoSesion === 'admin';
 
   const [vista, setVista] = useState('dashboard');
   const [menuAbierto, setMenuAbierto] = useState(false);
@@ -64,9 +64,6 @@ export default function App() {
   
   const [loginUser, setLoginUser] = useState('');
   const [loginPass, setLoginPass] = useState('');
-
-  const [isLoginView, setIsLoginView] = useState(true); 
-  const [authLoading, setAuthLoading] = useState(true); 
 
   const [busquedaDashboard, setBusquedaDashboard] = useState('');
   const [filtroEstadoDashboard] = useState('TODOS');
@@ -79,7 +76,7 @@ export default function App() {
   const [isSaving, setIsSaving] = useState(false);
   const [isPdfExporting, setIsPdfExporting] = useState(false);
   const [toastMessage, setToastMessage] = useState(null);
-  const [fotosPendientesCount, setFotosPendientesCount] = useState(0);
+  const [colaFotos, setColaFotos] = useState({ pendientes: 0, conError: 0 });
 
   const formRef = useRef(null);
   const [formDirty, setFormDirty] = useState(false);
@@ -117,19 +114,6 @@ export default function App() {
     });
   }, [clientes, user]);
 
-  useEffect(() => {
-    if (user && clienteActual && !esAdmin) {
-      if (!clienteActual.authUid || !clienteActual.email) {
-        const actualizacion = {};
-        if (!clienteActual.authUid) actualizacion.authUid = user.uid;
-        if (!clienteActual.email && user.email) actualizacion.email = user.email;
-        setDoc(doc(db, "clientes", String(clienteActual.id)), actualizacion, { merge: true }).catch(err => {
-          console.warn("No se pudo autovincular authUid del cliente:", err);
-        });
-      }
-    }
-  }, [user, clienteActual, esAdmin]);
-
   const mostrarToast = (msg) => {
     setToastMessage(msg);
     setTimeout(() => setToastMessage(null), 3500);
@@ -153,62 +137,20 @@ export default function App() {
     }
   };
 
+  useEffect(() => suscribirEstadoCola(setColaFotos), []);
+
   useEffect(() => {
-    const unsubCola = suscribirEstadoCola((cant) => setFotosPendientesCount(cant));
-    const unsubProcesador = iniciarProcesadorDeFotos((cant) => {
+    if (!esAdmin) return undefined;
+    return iniciarProcesadorDeFotos((cant) => {
       mostrarToast(`¡${cant} foto(s) sincronizada(s) con la nube!`);
     });
-    return () => {
-      unsubCola();
-      unsubProcesador();
-    };
-  }, []);
+  }, [esAdmin]);
+
+  useEffect(() => observarSesion(setSesion), []);
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
-      setUser(currentUser);
-      if (currentUser) {
-        setLoadingRol(true);
-        try {
-          const ADMIN_EMAILS = ['pedrorouge2022@gmail.com'];
-          const esAdminEmail = currentUser.email && ADMIN_EMAILS.includes(currentUser.email.toLowerCase());
-
-          const docRef = doc(db, "usuarios_roles", currentUser.uid);
-          const docSnap = await getDoc(docRef);
-          
-          if (esAdminEmail) {
-            setEsAdmin(true);
-            if (!docSnap.exists() || docSnap.data().rol !== 'admin') {
-              try {
-                await setDoc(docRef, { rol: 'admin', email: currentUser.email }, { merge: true });
-              } catch (e) {
-                console.warn("No se pudo escribir en usuarios_roles:", e);
-              }
-            }
-          } else if (docSnap.exists() && docSnap.data().rol === 'admin') {
-            setEsAdmin(true);
-          } else {
-            setEsAdmin(false);
-          }
-        } catch (err) {
-          console.error("Error consultando rol:", err);
-          const ADMIN_EMAILS = ['pedrorouge2022@gmail.com'];
-          setEsAdmin(currentUser.email && ADMIN_EMAILS.includes(currentUser.email.toLowerCase()));
-        }
-        setLoadingRol(false);
-        window.history.replaceState({ vista: 'dashboard' }, '');
-      } else {
-        setEsAdmin(false);
-        setLoadingRol(false);
-        setClientes([]);
-        setPedidos([]);
-        setTelas([]);
-        setAvios([]);
-      }
-      setAuthLoading(false);
-    });
-    return () => unsubscribe();
-  }, []);
+    if (esAdmin) window.history.replaceState({ vista: 'dashboard' }, '');
+  }, [esAdmin]);
 
   useEffect(() => {
     if (!user) return;
@@ -325,68 +267,38 @@ export default function App() {
   };
 
   useEffect(() => {
-    if (!user || loadingRol) return;
-    
-    let unsubClientes = () => {};
-    let unsubPedidos = () => {};
-    let unsubTelas = () => {};
-    let unsubAvios = () => {};
+    if (!esAdmin) return undefined;
 
-    if (esAdmin) {
-      unsubClientes = onSnapshot(collection(db, "clientes"), (snapshot) => {
-        const list = snapshot.docs.map(doc => ({ ...doc.data(), id: doc.id }));
-        setClientes(list);
-      }, (err) => {
-        console.error("Error leyendo clientes:", err);
-        mostrarToast("Error de conexión al cargar clientes");
-      });
+    const unsubClientes = onSnapshot(collection(db, "clientes"), (snapshot) => {
+      setClientes(snapshot.docs.map(d => ({ ...d.data(), id: d.id })));
+    }, (err) => {
+      console.error("Error leyendo clientes:", err);
+      mostrarToast("Error de conexión al cargar clientes");
+    });
 
-      unsubPedidos = onSnapshot(collection(db, "pedidos"), (snapshot) => {
-        const list = snapshot.docs.map(doc => ({ ...doc.data(), id: doc.id }));
-        setPedidos(list);
-      }, (err) => {
-        console.error("Error leyendo pedidos:", err);
-        mostrarToast("Error de conexión al cargar pedidos");
-      });
+    const unsubPedidos = onSnapshot(collection(db, "pedidos"), (snapshot) => {
+      setPedidos(snapshot.docs.map(d => ({ ...d.data(), id: d.id })));
+    }, (err) => {
+      console.error("Error leyendo pedidos:", err);
+      mostrarToast("Error de conexión al cargar pedidos");
+    });
 
-      unsubTelas = onSnapshot(collection(db, "telas"), (snapshot) => {
-        const list = snapshot.docs.map(doc => ({ ...doc.data(), id: doc.id }));
-        setTelas(list);
-      }, (err) => {
-        console.error("Error leyendo telas:", err);
-        mostrarToast("Error de conexión al cargar telas");
-      });
+    const unsubTelas = onSnapshot(collection(db, "telas"), (snapshot) => {
+      setTelas(snapshot.docs.map(d => ({ ...d.data(), id: d.id })));
+    }, (err) => {
+      console.error("Error leyendo telas:", err);
+      mostrarToast("Error de conexión al cargar telas");
+    });
 
-      unsubAvios = onSnapshot(collection(db, "avios"), (snapshot) => {
-        const list = snapshot.docs.map(doc => ({ ...doc.data(), id: doc.id }));
-        setAvios(list);
-      }, (err) => {
-        console.error("Error leyendo avios:", err);
-        mostrarToast("Error de conexión al cargar avíos");
-      });
-    } else {
-      unsubClientes = onSnapshot(collection(db, "clientes"), (snapshot) => {
-        const list = snapshot.docs.map(doc => ({ ...doc.data(), id: doc.id }));
-        setClientes(list);
-      }, (err) => {
-        console.error("Error leyendo clientes:", err);
-      });
-
-      unsubPedidos = onSnapshot(collection(db, "pedidos"), (snapshot) => {
-        const list = snapshot.docs.map(doc => ({ ...doc.data(), id: doc.id }));
-        setPedidos(list);
-      }, (err) => {
-        console.error("Error leyendo pedidos del cliente:", err);
-        mostrarToast("Error de conexión. Verificá tu conexión a internet.");
-      });
-
-      setTelas([]);
-      setAvios([]);
-    }
+    const unsubAvios = onSnapshot(collection(db, "avios"), (snapshot) => {
+      setAvios(snapshot.docs.map(d => ({ ...d.data(), id: d.id })));
+    }, (err) => {
+      console.error("Error leyendo avios:", err);
+      mostrarToast("Error de conexión al cargar avíos");
+    });
 
     const unsubArreglos = onSnapshot(collection(db, "arreglos"), (snapshot) => {
-      const list = snapshot.docs.map(d => ({ ...d.data(), id: d.id }));
-      setArreglos(list);
+      setArreglos(snapshot.docs.map(d => ({ ...d.data(), id: d.id })));
     }, (err) => {
       console.error("Error leyendo arreglos:", err);
       mostrarToast("Error de conexión al cargar arreglos");
@@ -399,7 +311,7 @@ export default function App() {
       unsubAvios();
       unsubArreglos();
     };
-  }, [user, esAdmin, loadingRol]);
+  }, [esAdmin]);
 
   const onNuevoArreglo = () => {
     cambiarVista('arreglos');
@@ -1093,25 +1005,23 @@ const borrarPedidoDefinitivo = async (idOrObj) => {
     e.preventDefault();
     setError('');
     try {
-      if (isLoginView) {
-        await signInWithEmailAndPassword(auth, loginUser, loginPass);
-      } else {
-        await createUserWithEmailAndPassword(auth, loginUser, loginPass);
-      }
+      await iniciarSesion(loginUser, loginPass);
     } catch (err) {
+      console.error("Error al ingresar:", err.code);
       if (err.code === 'auth/invalid-credential') setError('Correo o contraseña incorrectos');
-      else if (err.code === 'auth/email-already-in-use') setError('El correo ya está registrado');
-      else if (err.code === 'auth/weak-password') setError('La contraseña debe tener al menos 6 caracteres');
-      else setError(err.message);
+      else if (err.code === 'auth/too-many-requests') setError('Demasiados intentos. Esperá unos minutos.');
+      else if (err.code === 'auth/network-request-failed') setError('Sin conexión. Probá de nuevo.');
+      else setError('No se pudo iniciar sesión');
     }
   };
 
   const handleGoogleLogin = async () => {
     setError('');
     try {
-      await signInWithPopup(auth, googleProvider);
+      await iniciarSesionGoogle();
     } catch (err) {
-      setError(err.message);
+      console.error("Error con Google:", err.code);
+      setError('No se pudo ingresar con Google');
     }
   };
 
@@ -1129,13 +1039,24 @@ const borrarPedidoDefinitivo = async (idOrObj) => {
     }
   };
 
-  const handleLogout = async () => {
+  const salir = async (forzar = false) => {
     try {
-      await signOut(auth);
+      const resultado = await cerrarSesion({ forzar });
+      if (resultado.ok) return;
+      setModalConfirm({
+        isOpen: true,
+        text: resultado.motivo === 'otra-pestana'
+          ? "La app está abierta en otra pestaña. Cerrala antes de salir. Si salís igual, podrían perderse cambios sin sincronizar."
+          : "Hay cambios sin sincronizar. Si salís ahora se pierden. ¿Salir igual?",
+        action: () => salir(true)
+      });
     } catch (err) {
       console.error("Error al salir:", err);
+      mostrarToast("No se pudo cerrar sesión");
     }
   };
+
+  const handleLogout = () => salir(false);
 
   const pedidosVisibles = pedidos.filter(p => {
     if (!esAdmin) {
@@ -1334,26 +1255,39 @@ const borrarPedidoDefinitivo = async (idOrObj) => {
     });
   };
 
-  if (authLoading || loadingRol) {
+  if (estadoSesion === 'cargando') {
     return <div className="min-h-screen bg-stone-950 flex justify-center items-center text-stone-400">Cargando aplicación...</div>;
   }
 
-  if (!user) {
+  if (estadoSesion === 'anonimo') {
     return (
-      <Suspense fallback={<div className="min-h-screen bg-stone-950 flex justify-center items-center text-stone-400">Cargando...</div>}>
-        <LoginView 
-          isLoginView={isLoginView}
-          setIsLoginView={setIsLoginView}
-          loginUser={loginUser}
-          setLoginUser={setLoginUser}
-          loginPass={loginPass}
-          setLoginPass={setLoginPass}
-          error={error}
-          handleEmailAuth={handleEmailAuth}
-          handleGoogleLogin={handleGoogleLogin}
-          handleKeyDownEnter={handleKeyDownEnter}
-        />
-      </Suspense>
+      <LoginView
+        loginUser={loginUser}
+        setLoginUser={setLoginUser}
+        loginPass={loginPass}
+        setLoginPass={setLoginPass}
+        error={error}
+        handleEmailAuth={handleEmailAuth}
+        handleGoogleLogin={handleGoogleLogin}
+        handleKeyDownEnter={handleKeyDownEnter}
+      />
+    );
+  }
+
+  // Pantalla provisoria para 'sin-permiso' y 'error' (la rediseña frontend).
+  if (!esAdmin) {
+    return (
+      <div className="min-h-screen bg-stone-950 flex flex-col justify-center items-center gap-4 p-6 text-center text-stone-300">
+        <p role="alert">
+          {estadoSesion === 'sin-permiso'
+            ? 'Esta cuenta no tiene permiso para usar la app.'
+            : 'No pudimos verificar tu acceso. Revisá la conexión.'}
+        </p>
+        {estadoSesion === 'error' && (
+          <button onClick={reintentarRol} className="tap-target bg-white text-stone-950 px-4 py-2 rounded-xl font-bold">Reintentar</button>
+        )}
+        <button onClick={() => cerrarSesion({ forzar: true })} className="tap-target text-stone-400 underline">Cerrar sesión</button>
+      </div>
     );
   }
 
@@ -1364,11 +1298,11 @@ const borrarPedidoDefinitivo = async (idOrObj) => {
       <Toast message={toastMessage} />
       <LoadingOverlay isSaving={isSaving} />
 
-      {fotosPendientesCount > 0 && (
+      {colaFotos.pendientes > 0 && (
         <div className="relative z-20 max-w-6xl mx-auto mb-4 bg-amber-950/70 border border-amber-800/80 p-3 rounded-2xl flex items-center justify-between text-xs text-amber-200 backdrop-blur-md">
           <div className="flex items-center gap-2">
             <span>📷</span>
-            <span>Tienes <strong>{fotosPendientesCount}</strong> foto(s) guardada(s) localmente en cola. Se subirán automáticamente al recuperar conexión.</span>
+            <span>Tienes <strong>{colaFotos.pendientes}</strong> foto(s) guardada(s) localmente en cola{colaFotos.conError > 0 ? ` (${colaFotos.conError} con error, se reintentan)` : ''}. No se borran hasta subirse.</span>
           </div>
           {navigator.onLine && (
             <button 

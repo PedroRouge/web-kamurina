@@ -1,8 +1,6 @@
 import React from 'react';
 
 export default function LoginView({
-  isLoginView,
-  setIsLoginView,
   loginUser,
   setLoginUser,
   loginPass,
@@ -14,13 +12,13 @@ export default function LoginView({
 }) {
   return (
     <div translate="no" className="notranslate min-h-screen bg-stone-950 text-white flex items-center justify-center p-4 md:p-8 font-sans">
-      <div className={`p-6 md:p-8 rounded-3xl w-full max-w-sm backdrop-blur-xl transition-all duration-500 border ${isLoginView ? 'bg-stone-900/40 border-stone-800' : 'bg-stone-900/60 border-stone-600 shadow-2xl shadow-stone-800/50'}`}>
+      <div className="p-6 md:p-8 rounded-3xl w-full max-w-sm backdrop-blur-xl border bg-stone-900/40 border-stone-800">
         
         <h1 className="text-3xl font-bold mb-1 text-center tracking-tighter">
-          {isLoginView ? 'Atelier Kamurina' : 'Nueva Cuenta'}
+          Atelier Kamurina
         </h1>
         <p className="text-center text-stone-400 text-sm mb-8 transition-opacity">
-          {isLoginView ? 'Ingresa para continuar' : 'Regístrate para solicitar pedidos'}
+          Ingresa para continuar
         </p>
         
         <form onSubmit={handleEmailAuth} onKeyDown={handleKeyDownEnter} className="space-y-4">
@@ -44,9 +42,9 @@ export default function LoginView({
           
           <button 
             type="submit" 
-            className={`w-full py-3 rounded-xl font-bold transition-all duration-300 ${isLoginView ? 'bg-white text-stone-950 hover:bg-stone-200' : 'bg-stone-800 text-white hover:bg-stone-700 border border-stone-600'}`}
+            className="w-full py-3 rounded-xl font-bold transition-all duration-300 bg-white text-stone-950 hover:bg-stone-200"
           >
-            {isLoginView ? 'Iniciar Sesión' : 'Registrarme'}
+            Iniciar Sesión
           </button>
         </form>
 
@@ -69,16 +67,6 @@ export default function LoginView({
           </svg>
           Continuar con Google
         </button>
-
-        <p className="mt-6 text-center text-sm text-stone-400">
-          {isLoginView ? '¿No tienes cuenta? ' : '¿Ya tienes cuenta? '}
-          <button 
-            onClick={() => setIsLoginView(!isLoginView)} 
-            className="text-white hover:underline font-bold transition-colors"
-          >
-            {isLoginView ? 'Regístrate aquí' : 'Inicia sesión'}
-          </button>
-        </p>
 
       </div>
     </div>
