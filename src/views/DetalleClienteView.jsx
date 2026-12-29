@@ -79,7 +79,7 @@ export default function DetalleClienteView({ cliente, clientes, pedidos, ir, vol
           <button onClick={() => ir('editar-cliente', { clienteId: cliente.id })} className={BOTON}>Editar datos y medidas</button>
           <button onClick={() => window.print()} className={BOTON}>Imprimir ficha</button>
           {cliente.archivado ? (
-            <button onClick={() => acciones.restaurar(cliente)} className={BOTON}>Restaurar</button>
+            <button onClick={() => acciones.restaurar(cliente)} className={`col-span-2 sm:col-auto ${BOTON}`}>Restaurar</button>
           ) : (
             <button
               onClick={() => pedirConfirmacion({
@@ -87,7 +87,7 @@ export default function DetalleClienteView({ cliente, clientes, pedidos, ir, vol
                 confirmText: 'Archivar',
                 action: async () => { if (await acciones.archivar(cliente)) ir('clientes'); }
               })}
-              className={BOTON}
+              className={`col-span-2 sm:col-auto ${BOTON}`}
             >
               Archivar
             </button>

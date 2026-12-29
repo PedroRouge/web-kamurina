@@ -47,6 +47,9 @@ body {
   background-attachment: fixed, scroll;
 }
 
+/* Una palabra larguísima se corta antes que salirse de la tarjeta. */
+h1, h2, h3, .titulo { overflow-wrap: anywhere; min-width: 0; }
+h3 > button { max-width: 100%; overflow-wrap: anywhere; }
 h1, h2, .titulo { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.005em; text-wrap: balance; }
 
 /* Sin capa: ganan a las utilidades. 16px evita el zoom de iPhone; 44px de área táctil. */
