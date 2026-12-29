@@ -130,12 +130,11 @@ export default function ArreglosView({ arreglos, formAbierto, setFormAbierto, ac
     <div className="max-w-3xl mx-auto space-y-5">
       <div className="flex items-center justify-between gap-3">
         <h2 className="text-3xl">Arreglos</h2>
-        <button
-          onClick={() => setFormAbierto(v => !v)}
-          className="bg-stone-100 text-stone-950 font-bold px-4 rounded-xl text-sm"
-        >
-          {formAbierto ? 'Cancelar' : 'Nuevo arreglo'}
-        </button>
+        {!formAbierto && (
+          <button onClick={() => setFormAbierto(true)} className="bg-stone-100 text-stone-950 font-bold px-4 rounded-xl text-sm">
+            Nuevo arreglo
+          </button>
+        )}
       </div>
 
       {formAbierto && (

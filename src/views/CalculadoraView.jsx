@@ -2,15 +2,27 @@ import { useState } from 'react';
 import { formatearMoneda, valorDineroInicial } from '../domain/numeros';
 import { calcularPresupuesto } from '../domain/presupuesto';
 import { numeroVisible } from '../domain/pedidos';
+import { parseDecimal, parseNumero } from '../domain/numeros';
 import { handleKeyDownEnter } from '../utils/helpers';
+
+const DECIMALES = ['cm', 'horas', 'margen'];
+const errorDe = (campo, texto) => {
+  if (!String(texto).trim()) return '';
+  const valor = (DECIMALES.includes(campo) ? parseDecimal : parseNumero)(texto, NaN);
+  if (Number.isNaN(valor)) return 'Escribí solo números.';
+  return valor < 0 ? 'No puede ser negativo.' : '';
+};
 
 export default function CalculadoraView({ calc, setCalc, telas, pedidos, acciones, pedirConfirmacion, mostrarToast, ir }) {
   const [pedidoId, setPedidoId] = useState('');
   const { materiales, manoObra, costoTotal, precioFinal, gananciaNeta } = calcularPresupuesto(calc);
+  const errores = Object.fromEntries(Object.entries(calc).map(([campo, texto]) => [campo, errorDe(campo, texto)]));
+  const conError = Object.values(errores).some(Boolean);
   const handleChange = (campo, valor) => setCalc((previo) => ({ ...previo, [campo]: valor }));
 
   const asignar = (e) => {
     e.preventDefault();
+    if (conError) return mostrarToast('Corregí los campos marcados antes de asignar.', 'error');
     const pedido = pedidos.find((p) => p.id === pedidoId);
     if (!pedido) return mostrarToast('Elegí el pedido al que querés asignar el precio.');
     if (precioFinal <= 0) return mostrarToast('Completá el cálculo: el precio tiene que ser mayor a 0.');
@@ -65,8 +77,10 @@ export default function CalculadoraView({ calc, setCalc, telas, pedidos, accione
                 aria-label={label}
                 value={calc[campo]}
                 onChange={e => handleChange(campo, e.target.value)}
+                aria-invalid={Boolean(errores[campo])}
                 className="campo"
               />
+              {errores[campo] && <p role="alert" className="text-sm text-tiza mt-1">{errores[campo]}</p>}
             </div>
           ))}
           <div className="sm:col-span-2">
@@ -78,13 +92,15 @@ export default function CalculadoraView({ calc, setCalc, telas, pedidos, accione
               placeholder="Dejá en blanco para usar el cálculo automático"
               value={calc.precioPersonalizado}
               onChange={e => handleChange('precioPersonalizado', e.target.value)}
+              aria-invalid={Boolean(errores.precioPersonalizado)}
               className="campo"
             />
+            {errores.precioPersonalizado && <p role="alert" className="text-sm text-tiza mt-1">{errores.precioPersonalizado}</p>}
           </div>
         </div>
 
         <div className="text-2xl font-bold mb-6 text-center text-white bg-stone-950/70 p-4 rounded-2xl border border-stone-800">
-          Total a cobrar: <span className="text-salvia">{formatearMoneda(precioFinal)}</span>
+          Total a cobrar: <span className="text-salvia">{conError ? 'revisá los datos' : formatearMoneda(precioFinal)}</span>
         </div>
 
         <form onSubmit={asignar} onKeyDown={handleKeyDownEnter} className="border-t border-stone-800 pt-6">

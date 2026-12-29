@@ -4,6 +4,16 @@ import SelectorClienta, { NUEVA } from '../components/SelectorClienta';
 import { METODOS_PAGO } from '../constants/estados';
 import { useAccionUnica } from '../hooks/useAccionUnica';
 import { handleKeyDownEnter } from '../utils/helpers';
+import { parseNumero } from '../domain/numeros';
+import { validarPedido } from '../domain/pedidos';
+
+const errorImportes = ({ precio, sena }) => {
+  if (parseNumero(precio, 0) < 0) return { precio: 'El precio no puede ser negativo.' };
+  if (parseNumero(sena, 0) < 0) return { sena: 'La seña no puede ser negativa.' };
+  const mensaje = validarPedido({ prenda: '-', precio, sena });
+  if (!mensaje) return {};
+  return mensaje.startsWith('El precio') ? { precio: mensaje } : { sena: mensaje };
+};
 
 const CAMPO = 'campo';
 
@@ -11,9 +21,14 @@ export default function NuevoPedidoView({ clientes, telas, clienteId = '', volve
   // Ids fijos mientras el formulario está abierto: reintentar no duplica pedido, clienta ni seña.
   const [ids] = useState(() => ({ id: crypto.randomUUID(), pagoId: crypto.randomUUID(), clienteNuevoId: crypto.randomUUID() }));
   const [preview, setPreview] = useState(null);
+  const [importes, setImportes] = useState({ precio: '', sena: '' });
+  const errores = errorImportes(importes);
+  const anotar = (e) => setImportes((previo) => ({ ...previo, [e.target.name]: e.target.value }));
   useEffect(() => () => { if (preview) URL.revokeObjectURL(preview); }, [preview]);
 
   const [enviar, ocupado] = useAccionUnica(async (form) => {
+    const malo = errores.precio ? 'precio' : errores.sena ? 'sena' : null;
+    if (malo) return form.elements[malo].focus();
     const datos = Object.fromEntries(new FormData(form));
     const ok = await conEspera(() => crear({
       ...datos,
@@ -35,12 +50,18 @@ export default function NuevoPedidoView({ clientes, telas, clienteId = '', volve
       </label>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <label className="block text-xs text-stone-400">Precio ($, opcional)
-          <CampoDinero name="precio" placeholder="0" className={`${CAMPO} mt-1`} />
-        </label>
-        <label className="block text-xs text-stone-400">Seña ($, opcional)
-          <CampoDinero name="sena" placeholder="0" className={`${CAMPO} mt-1`} />
-        </label>
+        <div>
+          <label className="block text-xs text-stone-400">Precio ($, opcional)
+            <CampoDinero name="precio" onChange={anotar} aria-invalid={Boolean(errores.precio)} placeholder="0" className={`${CAMPO} mt-1`} />
+          </label>
+          {errores.precio && <p role="alert" className="text-sm text-tiza">{errores.precio}</p>}
+        </div>
+        <div>
+          <label className="block text-xs text-stone-400">Seña ($, opcional)
+            <CampoDinero name="sena" onChange={anotar} aria-invalid={Boolean(errores.sena)} placeholder="0" className={`${CAMPO} mt-1`} />
+          </label>
+          {errores.sena && <p role="alert" className="text-sm text-tiza">{errores.sena}</p>}
+        </div>
         <label className="block text-xs text-stone-400">Método de la seña
           <select name="metodo" className={`${CAMPO} mt-1`}>
             {METODOS_PAGO.map((m) => <option key={m} value={m}>{m}</option>)}

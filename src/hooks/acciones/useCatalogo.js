@@ -6,8 +6,8 @@ import { parseNumero } from '../../domain/numeros';
 import { guardarConAviso, mensajeDeError } from '../mensajes';
 
 const REPOS = {
-  telas: { crear: crearTela, actualizar: actualizarTela, borrar: borrarTela, nombre: 'Tela', fallo: 'la tela' },
-  avios: { crear: crearAvio, actualizar: actualizarAvio, borrar: borrarAvio, nombre: 'Avío', fallo: 'el avío' }
+  telas: { crear: crearTela, actualizar: actualizarTela, borrar: borrarTela, nombre: 'Tela', guardado: 'guardada', eliminado: 'eliminada', fallo: 'la tela' },
+  avios: { crear: crearAvio, actualizar: actualizarAvio, borrar: borrarAvio, nombre: 'Avío', guardado: 'guardado', eliminado: 'eliminado', fallo: 'el avío' }
 };
 
 export function useCatalogo({ mostrarToast, subirOEncolarFoto }) {
@@ -28,7 +28,7 @@ export function useCatalogo({ mostrarToast, subirOEncolarFoto }) {
         /** @param {object} datos incluye `id` fijado al abrir el formulario */
         crear: (datos, archivo) => guardar(
           () => conFoto(archivo, datos.id, (foto) => repo.crear({ ...normalizar(datos), foto })),
-          `${repo.nombre} guardado`, 'guardar'
+          `${repo.nombre} ${repo.guardado}`, 'guardar'
         ),
         /** @param {object} cambios solo los campos modificados */
         editar: (id, cambios, archivo) => guardar(
@@ -38,10 +38,10 @@ export function useCatalogo({ mostrarToast, subirOEncolarFoto }) {
         borrar: async (id) => {
           try {
             await repo.borrar(id);
-            mostrarToast(`${repo.nombre} eliminado`);
+            mostrarToast(`${repo.nombre} ${repo.eliminado}`, 'exito');
           } catch (error) {
             console.error(error);
-            mostrarToast(mensajeDeError(error, `No se pudo eliminar ${repo.fallo}`));
+            mostrarToast(mensajeDeError(error, `No se pudo eliminar ${repo.fallo}`), 'error');
           }
         }
       };
