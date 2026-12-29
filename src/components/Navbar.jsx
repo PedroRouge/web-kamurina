@@ -7,7 +7,8 @@ export default function Navbar({
   totalPedidosActivos,
   ingresosDelMes,
   solicitudesPendientesAdmin,
-  handleLogout
+  handleLogout,
+  exportarDatos
 }) {
   const [menuMobileAbierto, setMenuMobileAbierto] = useState(false);
 
@@ -101,6 +102,11 @@ export default function Navbar({
                 </button>
               </>
             )}
+            {esAdmin && (
+              <button onClick={() => { setMenuMobileAbierto(false); exportarDatos(); }} className="text-left px-5 py-3.5 text-sm font-medium text-stone-400 hover:text-white hover:bg-stone-800/40 transition-colors">
+                Exportar datos
+              </button>
+            )}
             <button onClick={handleLogout} className="text-left px-5 py-3.5 text-sm font-medium text-red-400 hover:text-red-300 hover:bg-stone-800/40 transition-colors">
               🚪 Cerrar sesión
             </button>
@@ -135,6 +141,10 @@ export default function Navbar({
               <button onClick={() => cambiarVista('ganancias')} className={`whitespace-nowrap transition-colors hover:text-stone-200 ${vista === 'ganancias' ? 'text-white font-semibold' : ''}`}>Ganancias</button>
               <button onClick={() => cambiarVista('arreglos')} className={`whitespace-nowrap transition-colors hover:text-stone-200 ${vista === 'arreglos' ? 'text-white font-semibold' : ''}`}>Arreglos</button>
             </>
+          )}
+
+          {esAdmin && (
+            <button onClick={exportarDatos} className="whitespace-nowrap text-xs transition-colors hover:text-stone-200">Exportar datos</button>
           )}
 
           <button onClick={handleLogout} className="text-red-400 hover:text-red-300 text-xs ml-2 whitespace-nowrap transition-colors">Cerrar sesión</button>

@@ -9,6 +9,7 @@ import { MEDIDAS_LISTA } from './constants/medidas';
 import { handleKeyDownEnter, generarIdPedido, parseNumero, formatearMoneda, validarTelefono } from './utils/helpers';
 import { buscarClienteCoincidente, sonNombresEquivalentes, coincidenTelefonos } from './utils/clienteMatcher';
 import { exportarReportePDFNativo } from './utils/exportarPDF';
+import { exportarDatos, descargarRespaldo } from './services/exportar';
 
 import Navbar from './components/Navbar';
 import Toast from './components/Toast';
@@ -1116,6 +1117,20 @@ const borrarPedidoDefinitivo = async (idOrObj) => {
     }
   };
 
+  const handleExportarDatos = async () => {
+    try {
+      mostrarToast("Preparando respaldo...");
+      const respaldo = await exportarDatos();
+      descargarRespaldo(respaldo);
+      mostrarToast(respaldo.desdeCache
+        ? "Respaldo descargado SIN conexión: puede estar incompleto"
+        : "Respaldo descargado");
+    } catch (err) {
+      console.error("Error al exportar:", err);
+      mostrarToast("No se pudo exportar los datos");
+    }
+  };
+
   const handleLogout = async () => {
     try {
       await signOut(auth);
@@ -1380,6 +1395,7 @@ const borrarPedidoDefinitivo = async (idOrObj) => {
         ingresosDelMes={ingresosDelMes}
         solicitudesPendientesAdmin={solicitudesPendientesAdmin}
         handleLogout={handleLogout}
+        exportarDatos={handleExportarDatos}
       />
 
       <main className="relative z-10 max-w-6xl mx-auto pb-40">
