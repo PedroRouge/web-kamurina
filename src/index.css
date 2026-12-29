@@ -1,60 +1,56 @@
 @import "tailwindcss";
+@import "@fontsource/young-serif/latin-400.css";
 @import "@fontsource-variable/instrument-sans/index.css";
-@import "@fontsource-variable/bodoni-moda/opsz.css";
-@import "@fontsource/sacramento/latin-400.css";
 
 /*
- * "La etiqueta del atelier" (DISENO.md): de noche: ciruela-café, crema, rosa de sus placas y terracota.
- * Único tema oscuro. La impresión vuelve al papel claro.
+ * "Mesa de corte": paño oscuro y cálido, hueso de papel de molde, amarillo de cinta
+ * métrica como único acento y tiza roja solo para atrasos y borrados.
  */
 @theme {
   --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Bodoni Moda Variable", "Bodoni 72", Didot, ui-serif, serif;
-  --font-script: "Sacramento", cursive;
+  --font-display: "Young Serif", ui-serif, Georgia, serif;
 
-  --color-papel: #1a1315;
-  --color-superficie: #261c1f;
-  --color-campo: #1f1719;
-  --color-tinta: #f4e8dd;
-  --color-tinta-suave: #bfa9a1;
-  --color-rosa: #e9b2bc;
-  --color-rosa-claro: #382529;
-  --color-rosa-medio: #4a3036;
-  --color-sobre-rosa: #2a171b;
-  --color-oxido: #e2946f;
-  --color-linea: #3d2e32;
-  --color-linea-fuerte: #8b7175;
-  --color-peligro: #ff9d94;
-  --color-peligro-claro: #46201f;
-  --color-exito: #93cda2;
-  --color-exito-claro: #1e3426;
+  --color-stone-50: #faf6ef;
+  --color-stone-100: #f3eee6;
+  --color-stone-200: #e6dfd4;
+  --color-stone-300: #cfc6b9;
+  --color-stone-400: #b0a598;
+  --color-stone-500: #9d9286; /* texto secundario: 6:1 sobre el fondo */
+  --color-stone-600: #8a8075;
+  --color-stone-700: #4a423b;
+  --color-stone-800: #332d28;
+  --color-stone-900: #221e1a;
+  --color-stone-950: #151210;
 
-  --shadow-suave: 0 1px 2px rgb(0 0 0 / 0.35), 0 8px 24px -16px rgb(0 0 0 / 0.7);
-  --shadow-alta: 0 2px 8px rgb(0 0 0 / 0.4), 0 24px 48px -16px rgb(0 0 0 / 0.75);
+  --color-cinta: #e9c352;
+  --color-tiza: #f29383;
+  --color-salvia: #a3c9a4;
+
   --ease-salida: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 :root { color-scheme: dark; }
 
 body {
-  background: var(--color-papel);
-  color: var(--color-tinta);
+  background: var(--color-stone-950);
+  color: var(--color-stone-100);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
 }
 
-/* Un velo rosa arriba, como el fondo de sus publicaciones. */
+/* Puntos de papel de molde. */
 .papel {
-  background-image: linear-gradient(180deg, var(--color-rosa-claro), transparent 18rem);
-  background-repeat: no-repeat;
+  background-image:
+    radial-gradient(ellipse 90% 55% at 50% -10%, rgb(233 195 82 / 0.07), transparent 70%),
+    radial-gradient(rgb(243 238 230 / 0.055) 1px, transparent 1px);
+  background-size: 100% 100%, 22px 22px;
+  background-attachment: fixed, scroll;
 }
 
 /* Una palabra larguísima se corta antes que salirse de la tarjeta. */
 h1, h2, h3, .titulo { overflow-wrap: anywhere; min-width: 0; }
 h3 > button { max-width: 100%; overflow-wrap: anywhere; }
-h1, h2, .titulo { font-variation-settings: "opsz" 24; font-family: var(--font-display); font-weight: 500; letter-spacing: -0.005em; line-height: 1.1; text-wrap: balance; }
-/* Título de vista: mayúsculas, como "AGENDA ABIERTA". */
-main h2 { text-transform: uppercase; letter-spacing: 0.01em; }
+h1, h2, .titulo { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.005em; text-wrap: balance; }
 
 /* Sin capa: ganan a las utilidades. 16px evita el zoom de iPhone; 44px de área táctil. */
 input, select, textarea { font-size: 16px; }
@@ -74,7 +70,7 @@ button, a.boton {
 }
 button:not(:disabled):active, a.boton:active { transform: scale(0.97); }
 
-:focus-visible { outline: 2px solid var(--color-rosa); outline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--color-cinta); outline-offset: 2px; }
 
 /* Cinta métrica: el avance de lo cobrado sobre el precio. */
 .cinta {
@@ -82,13 +78,13 @@ button:not(:disabled):active, a.boton:active { transform: scale(0.97); }
   height: 12px;
   border-radius: 3px;
   overflow: hidden;
-  background: var(--color-rosa-claro);
+  background: var(--color-stone-800);
 }
 .cinta > span {
   position: absolute;
   inset: 0;
   transform-origin: left;
-  background: var(--color-rosa);
+  background: var(--color-cinta);
   transition: transform 500ms var(--ease-salida);
 }
 .cinta::after {
@@ -96,15 +92,12 @@ button:not(:disabled):active, a.boton:active { transform: scale(0.97); }
   position: absolute;
   inset: 0;
   background:
-    repeating-linear-gradient(90deg, rgb(26 19 21 / 0.75) 0 1px, transparent 1px 10%) bottom / 100% 100% no-repeat,
-    repeating-linear-gradient(90deg, rgb(244 232 221 / 0.2) 0 1px, transparent 1px 2%) bottom / 100% 45% no-repeat;
+    repeating-linear-gradient(90deg, rgb(21 18 16 / 0.55) 0 1px, transparent 1px 10%) bottom / 100% 100% no-repeat,
+    repeating-linear-gradient(90deg, rgb(21 18 16 / 0.45) 0 1px, transparent 1px 2%) bottom / 100% 45% no-repeat;
 }
 
-/* Filo suave para que una prenda blanca no se funda con la tarjeta. */
-.foto { outline: 1px solid rgb(244 232 221 / 0.12); outline-offset: -1px; }
-
 /* Pespunte: separa sin caja. */
-.pespunte { border-top: 1px dashed var(--color-linea-fuerte); }
+.pespunte { border-top: 1px dashed var(--color-stone-700); }
 
 @keyframes entrar { from { opacity: 0; transform: translateY(10px); } }
 .entrar { animation: entrar 260ms var(--ease-salida); }
@@ -129,7 +122,7 @@ button:not(:disabled):active, a.boton:active { transform: scale(0.97); }
   scrollbar-width: none !important;  /* Firefox */
 }
 
-/* Scrollbar estilizada y discreta para el resto de la app en general */
+/* Scrollbar estilizada y discreta para el resto de la app en modo oscuro */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -138,42 +131,18 @@ button:not(:disabled):active, a.boton:active { transform: scale(0.97); }
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--color-linea);
+  background: var(--color-stone-800);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-linea-fuerte);
+  background: var(--color-stone-700);
 }
 
 @media print {
-  /* Papel: la ficha y el reporte usan los tokens claros. */
-  :root {
-    color-scheme: light;
-    --color-papel: #fbf7f4;
-    --color-superficie: #fff;
-    --color-campo: #fff;
-    --color-tinta: #231c1a;
-    --color-tinta-suave: #6b5b55;
-    --color-rosa: #f0b8c0;
-    --color-rosa-claro: #fbe6e8;
-    --color-sobre-rosa: #231c1a;
-    --color-oxido: #95482a;
-    --color-linea: #ebdfd9;
-    --color-linea-fuerte: #9c8780;
-    --color-peligro: #b3261e;
-    --color-peligro-claro: #fcecea;
-    --color-exito: #2f6b45;
-    --color-exito-claro: #e8f2ea;
-    --shadow-suave: none;
-    --shadow-alta: none;
-  }
   @page {
     /* Esto quita TODO el margen del navegador. Lo pega al borde absoluto. */
     margin: 0 !important; 
   }
-
-  /* Sin transiciones: que no se imprima un color a medio cambiar. */
-  * { transition: none !important; }
 
   ::-webkit-scrollbar {
     display: none;
@@ -219,25 +188,23 @@ button:not(:disabled):active, a.boton:active { transform: scale(0.97); }
     width: 100%;
     min-width: 0;
     padding: 0.625rem 0.75rem;
-    border: 1px solid var(--color-linea-fuerte);
+    border: 1px solid var(--color-stone-700);
     border-radius: 0.75rem;
-    background: var(--color-campo);
-    color: var(--color-tinta);
+    background: var(--color-stone-950);
+    color: var(--color-stone-50);
   }
-  .campo::placeholder { color: var(--color-tinta-suave); }
-  .campo[type="file"] { font-size: 0.875rem; color: var(--color-tinta-suave); }
+  .campo::placeholder { color: var(--color-stone-500); }
+  .campo[type="file"] { font-size: 0.875rem; color: var(--color-stone-300); }
   .campo::file-selector-button {
     margin-right: 0.75rem;
     padding: 0.25rem 0.75rem;
     border: 0;
     border-radius: 0.5rem;
-    background: var(--color-rosa-claro);
-    color: var(--color-tinta);
+    background: var(--color-stone-800);
+    color: var(--color-stone-50);
     font-weight: 700;
   }
 }
 
 /* Con un diálogo abierto (hoja inferior) el aviso sube para no tapar sus botones. */
 body:has([aria-modal="true"]) .aviso-flotante { top: max(0.75rem, env(safe-area-inset-top)); bottom: auto; }
-/* En el visor de foto la X está arriba: el aviso va abajo. */
-body:has([aria-label="Foto ampliada"]) .aviso-flotante { top: auto; bottom: max(0.75rem, env(safe-area-inset-bottom)); }

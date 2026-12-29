@@ -1,26 +1,6 @@
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
 import { hoyISO, fechaCorta } from '../domain/fechas';
-import { trazarPalabra } from '../constants/wordmark';
-
-const TINTA = [35, 28, 26];
-const SUAVE = [107, 91, 85];
-const OXIDO = [149, 72, 42];
-const ROSA = [240, 184, 192];
-const ROSA_CLARO = [251, 230, 232];
-const PAPEL = [251, 247, 244];
-const LINEA = [235, 223, 217];
-
-function dibujarWordmark(doc, x, y, anchoMm) {
-  const { ancho, trazos } = trazarPalabra();
-  const k = anchoMm / ancho;
-  doc.setDrawColor(...TINTA);
-  doc.setLineWidth(7.5 * k);
-  for (const t of trazos) {
-    const saltos = t.slice(1).map(([px, py], i) => [(px - t[i][0]) * k, (py - t[i][1]) * k]);
-    doc.lines(saltos, x + t[0][0] * k, y + t[0][1] * k);
-  }
-}
 
 /**
  * Formatea un número como moneda argentina.
@@ -66,26 +46,30 @@ export function exportarReportePDFNativo(resumen) {
   const sumar = (clave) => meses.reduce((acc, [, d]) => acc + d[clave], 0);
 
   // ── ENCABEZADO ────────────────────────────────────────────────────
-  doc.setFillColor(...ROSA);
-  doc.rect(0, 0, PAGE_W, 3, 'F');
-  dibujarWordmark(doc, MARGIN + 0.5, 13, 58);
+  doc.setFillColor(20, 20, 20);
+  doc.rect(0, 0, PAGE_W, 2, 'F');
+
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(22);
+  doc.setTextColor(15, 15, 15);
+  doc.text('KAMURINA', MARGIN, 18);
 
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(9);
-  doc.setTextColor(...SUAVE);
-  doc.text('Atelier & Gestión de Confecciones', MARGIN, 25);
+  doc.setTextColor(120, 120, 120);
+  doc.text('Atelier & Gestion de Confecciones', MARGIN, 24);
 
-  doc.setFont('times', 'bold');
-  doc.setFontSize(15);
-  doc.setTextColor(...TINTA);
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(13);
+  doc.setTextColor(15, 15, 15);
   doc.text('REPORTE DE GANANCIAS', PAGE_W - MARGIN, 16, { align: 'right' });
 
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(8);
-  doc.setTextColor(...SUAVE);
+  doc.setTextColor(140, 140, 140);
   doc.text(`Generado el ${fechaGeneracion}`, PAGE_W - MARGIN, 21, { align: 'right' });
 
-  doc.setDrawColor(...LINEA);
+  doc.setDrawColor(200, 200, 200);
   doc.setLineWidth(0.3);
   doc.line(MARGIN, 28, PAGE_W - MARGIN, 28);
 
@@ -94,7 +78,7 @@ export function exportarReportePDFNativo(resumen) {
 
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(9);
-  doc.setTextColor(...OXIDO);
+  doc.setTextColor(100, 100, 100);
   doc.text('RESUMEN GENERAL', MARGIN, cursorY);
 
   cursorY += 5;
@@ -109,19 +93,19 @@ export function exportarReportePDFNativo(resumen) {
 
   kpis.forEach((kpi, i) => {
     const x = MARGIN + kpiW * i;
-    doc.setFillColor(...PAPEL);
-    doc.setDrawColor(...LINEA);
+    doc.setFillColor(245, 245, 245);
+    doc.setDrawColor(220, 220, 220);
     doc.setLineWidth(0.2);
     doc.roundedRect(x, cursorY, kpiW - 3, 18, 2, 2, 'FD');
 
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(7.5);
-    doc.setTextColor(...SUAVE);
+    doc.setTextColor(120, 120, 120);
     doc.text(kpi.label.toUpperCase(), x + (kpiW - 3) / 2, cursorY + 6, { align: 'center' });
 
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(12);
-    doc.setTextColor(...TINTA);
+    doc.setTextColor(15, 15, 15);
     doc.text(kpi.value, x + (kpiW - 3) / 2, cursorY + 14, { align: 'center' });
   });
 
@@ -136,12 +120,12 @@ export function exportarReportePDFNativo(resumen) {
     }
 
     // Header del mes
-    doc.setFillColor(...ROSA_CLARO);
+    doc.setFillColor(30, 30, 30);
     doc.rect(MARGIN, cursorY, CONTENT_W, 8, 'F');
 
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(9);
-    doc.setTextColor(...TINTA);
+    doc.setTextColor(255, 255, 255);
     doc.text(formatearMes(mesAnio).toUpperCase(), MARGIN + 4, cursorY + 5.5);
 
     doc.setFont('helvetica', 'normal');
@@ -176,40 +160,40 @@ export function exportarReportePDFNativo(resumen) {
       styles: {
         font: 'helvetica',
         fontSize: 7.5,
-        textColor: TINTA,
-        cellPadding: { top: 2.5, bottom: 2.5, left: 1.5, right: 1.5 },
-        lineColor: LINEA,
+        textColor: [30, 30, 30],
+        cellPadding: { top: 2.5, bottom: 2.5, left: 3, right: 3 },
+        lineColor: [210, 210, 210],
         lineWidth: 0.15,
       },
       headStyles: {
-        fillColor: PAPEL,
-        textColor: OXIDO,
+        fillColor: [240, 240, 240],
+        textColor: [80, 80, 80],
         fontStyle: 'bold',
         fontSize: 7,
       },
       alternateRowStyles: {
-        fillColor: [253, 251, 250],
+        fillColor: [250, 250, 250],
       },
       columnStyles: {
-        0: { cellWidth: 28, fontStyle: 'bold' },
-        1: { cellWidth: 26 },
+        0: { cellWidth: 24, fontStyle: 'bold' },
+        1: { cellWidth: 30 },
         2: { cellWidth: 'auto' },
-        3: { cellWidth: 17, halign: 'center' },
-        4: { cellWidth: 17, halign: 'center' },
-        5: { cellWidth: 18, halign: 'right' },
-        6: { cellWidth: 16, halign: 'right' },
-        7: { cellWidth: 18, halign: 'right', fontStyle: 'bold' },
+        3: { cellWidth: 20, halign: 'center' },
+        4: { cellWidth: 22, halign: 'center' },
+        5: { cellWidth: 22, halign: 'right' },
+        6: { cellWidth: 18, halign: 'right' },
+        7: { cellWidth: 22, halign: 'right', fontStyle: 'bold' },
       },
       didParseCell(data) {
         if (data.column.index === 0 && typeof data.cell.raw === 'string' && data.cell.raw === 'Arreglo') {
-          data.cell.styles.textColor = OXIDO;
+          data.cell.styles.textColor = [120, 80, 180];
         }
         if (data.column.index === 3 && data.cell.raw === 'Pagado') {
-          data.cell.styles.textColor = TINTA;
+          data.cell.styles.textColor = [40, 40, 40];
           data.cell.styles.fontStyle = 'bold';
         }
         if (data.column.index === 3 && data.cell.raw === 'Pendiente') {
-          data.cell.styles.textColor = SUAVE;
+          data.cell.styles.textColor = [130, 130, 130];
         }
       },
     });
@@ -223,17 +207,17 @@ export function exportarReportePDFNativo(resumen) {
     doc.setPage(i);
     const h = doc.internal.pageSize.getHeight();
 
-    doc.setDrawColor(...LINEA);
+    doc.setDrawColor(200, 200, 200);
     doc.setLineWidth(0.3);
     doc.line(MARGIN, h - 12, PAGE_W - MARGIN, h - 12);
 
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(7);
-    doc.setTextColor(...SUAVE);
+    doc.setTextColor(160, 160, 160);
     doc.text('Kamurina — Reporte de Ganancias (Uso interno)', MARGIN, h - 7);
     doc.text(`Pag. ${i} / ${totalPages}`, PAGE_W - MARGIN, h - 7, { align: 'right' });
 
-    doc.setFillColor(...ROSA);
+    doc.setFillColor(20, 20, 20);
     doc.rect(0, h - 2, PAGE_W, 2, 'F');
   }
 

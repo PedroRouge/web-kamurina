@@ -1,28 +1,22 @@
 {
-  "short_name": "Kamurina",
-  "name": "Atelier Kamurina",
+  "short_name": "Atelier",
+  "name": "Atelier - Gestión",
   "icons": [
     {
-      "src": "/icono-k4-192.png",
-      "type": "image/png",
+      "src": "/icon.svg",
+      "type": "image/svg+xml",
       "sizes": "192x192",
       "purpose": "any"
     },
     {
-      "src": "/icono-k4-512.png",
-      "type": "image/png",
+      "src": "/icon.svg",
+      "type": "image/svg+xml",
       "sizes": "512x512",
       "purpose": "any"
-    },
-    {
-      "src": "/icono-k4-maskable.png",
-      "type": "image/png",
-      "sizes": "512x512",
-      "purpose": "maskable"
     }
   ],
   "start_url": "/",
-  "background_color": "#1A1315",
-  "theme_color": "#1A1315",
+  "background_color": "#151210",
+  "theme_color": "#151210",
   "display": "standalone"
 }

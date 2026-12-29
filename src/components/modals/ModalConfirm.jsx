@@ -13,7 +13,7 @@ export default function ModalConfirm({ modalConfirm, setModalConfirm }) {
 
   return (
     <Dialogo titulo={modalConfirm.title || 'Confirmar'} alCerrar={cerrar}>
-      <p className="text-tinta text-sm mb-6 break-words">{modalConfirm.text}</p>
+      <p className="text-stone-300 text-sm mb-6 break-words">{modalConfirm.text}</p>
 
       {modalConfirm.buttons ? (
         <div className="flex flex-col gap-3">
@@ -22,16 +22,16 @@ export default function ModalConfirm({ modalConfirm, setModalConfirm }) {
               {btn.text}
             </button>
           ))}
-          <button data-foco onClick={cerrar} className="w-full text-tinta-suave hover:text-tinta text-sm py-2">Cancelar</button>
+          <button data-foco onClick={cerrar} className="w-full text-stone-400 hover:text-white text-sm py-2">Cancelar</button>
         </div>
       ) : (
         <div className="flex gap-3">
-          <button data-foco onClick={cerrar} className="flex-1 bg-rosa-claro text-tinta py-3 rounded-full font-bold hover:bg-rosa-medio">
+          <button data-foco onClick={cerrar} className="flex-1 bg-stone-800 text-white py-3 rounded-xl font-bold hover:bg-stone-700">
             Cancelar
           </button>
           <button
             onClick={() => elegir(modalConfirm.action)}
-            className="flex-1 bg-peligro-claro text-peligro py-3 rounded-full font-bold border border-peligro/50 hover:bg-peligro/15"
+            className="flex-1 bg-red-950/50 text-tiza py-3 rounded-xl font-bold border border-red-900/60 hover:bg-red-900/40"
           >
             {modalConfirm.confirmText || 'Eliminar'}
           </button>

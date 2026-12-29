@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { iniciarSesion, iniciarSesionGoogle } from '../services/auth';
 import { useAccionUnica } from '../hooks/useAccionUnica';
-import Wordmark from '../components/Wordmark';
 
 const MENSAJES = {
   'auth/invalid-credential': 'Correo o contraseña incorrectos',
@@ -25,18 +24,15 @@ export default function LoginView() {
   });
 
   return (
-    <div translate="no" className="notranslate min-h-dvh bg-papel text-tinta flex flex-col lg:flex-row">
-      <header className="bg-rosa-claro flex flex-col items-center justify-center text-center px-6 py-12 lg:flex-1 lg:py-8">
-        <h1 className="w-full max-w-[17rem] lg:max-w-md">
-          <span className="sr-only">Atelier </span>
-          <Wordmark className="w-full h-auto" />
+    <div translate="no" className="notranslate papel min-h-screen text-stone-100 flex items-center justify-center p-4 md:p-8">
+      <main className="w-full max-w-sm">
+        
+        <img src="/icon.svg" alt="" width="72" height="72" className="w-18 h-18 rounded-2xl border border-stone-800 mb-5" />
+        <h1 className="text-5xl leading-[1.05] text-stone-50 mb-3">
+          Atelier<br />Kamurina
         </h1>
-        <p className="font-script text-rosa text-3xl lg:text-5xl mt-5">creación de prendas y arreglos</p>
-      </header>
-
-      <main className="w-full max-w-sm mx-auto px-6 py-10 lg:mx-0 lg:max-w-md lg:px-12 lg:self-center">
-        <p className="titulo text-3xl mb-6">Ingresá para ver tu taller.</p>
-
+        <p className="pespunte pt-3 text-stone-400 mb-8">Ingresá para ver tu taller.</p>
+        
         <form onSubmit={(e) => { e.preventDefault(); ingresar(false); }} className="space-y-4">
           <input 
             type="email"
@@ -58,27 +54,27 @@ export default function LoginView() {
             className="campo" 
             required 
           />
-          {error && <p role="alert" className="text-peligro text-sm">{error}</p>}
+          {error && <p role="alert" className="text-tiza text-sm">{error}</p>}
           
           <button 
             type="submit"
             disabled={ingresando}
-            className="w-full py-3 rounded-full font-bold bg-rosa text-sobre-rosa disabled:opacity-60"
+            className="w-full py-3 rounded-xl font-bold bg-cinta text-stone-950 disabled:opacity-60"
           >
             {ingresando ? 'Ingresando…' : 'Iniciar sesión'}
           </button>
         </form>
 
         <div className="mt-6 flex items-center justify-center space-x-2">
-          <div className="h-px bg-rosa-claro w-full"></div>
-          <span className="text-sm text-tinta-suave">o</span>
-          <div className="h-px bg-rosa-claro w-full"></div>
+          <div className="h-px bg-stone-800 w-full"></div>
+          <span className="text-sm text-stone-400">o</span>
+          <div className="h-px bg-stone-800 w-full"></div>
         </div>
 
         <button 
           onClick={() => ingresar(true)} 
           type="button" 
-          className="w-full mt-6 bg-superficie text-tinta py-3 rounded-full font-bold border border-linea-fuerte hover:bg-rosa-claro transition-colors flex items-center justify-center gap-2"
+          className="w-full mt-6 bg-stone-950 text-white py-3 rounded-xl font-bold border border-stone-800 hover:bg-stone-900 transition-colors flex items-center justify-center gap-2"
         >
           <svg aria-hidden="true" className="w-5 h-5" viewBox="0 0 24 24">
             <path fill="currentColor" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />

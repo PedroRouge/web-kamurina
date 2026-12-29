@@ -43,10 +43,10 @@ export default function FormCliente({ titulo, cliente, formRef, marcarSucio, alC
     >
       <h2 className="text-3xl mb-6">{titulo}</h2>
       <div className="space-y-3 mb-6">
-        <label className="block text-xs text-tinta-suave">Nombre completo
+        <label className="block text-xs text-stone-400">Nombre completo
           <input name="nombre" aria-label="Nombre completo" defaultValue={inicial.nombre} className={`${campo} mt-1`} required />
         </label>
-        <label className="block text-xs text-tinta-suave">Teléfono con código de área (solo números)
+        <label className="block text-xs text-stone-400">Teléfono con código de área (solo números)
           <input name="telefono" aria-label="Teléfono" inputMode="tel" defaultValue={inicial.telefono} className={`${campo} mt-1`} required />
         </label>
       </div>
@@ -56,21 +56,21 @@ export default function FormCliente({ titulo, cliente, formRef, marcarSucio, alC
         <div className="flex flex-col gap-2">
           {MEDIDAS_LISTA.map((m) => (
             <label key={m} className="flex items-center justify-between gap-3 pespunte pt-2">
-              <span className="text-sm text-tinta">{m}</span>
-              <input name={m} inputMode="decimal" defaultValue={inicial.medidas[m]} placeholder="—" className="w-24 shrink-0 bg-superficie px-3 rounded-lg border border-linea-fuerte text-tinta text-right tabular-nums" />
+              <span className="text-sm text-stone-200">{m}</span>
+              <input name={m} inputMode="decimal" defaultValue={inicial.medidas[m]} placeholder="—" className="w-24 shrink-0 bg-stone-900 px-3 rounded-lg border border-stone-700 text-stone-50 text-right tabular-nums" />
             </label>
           ))}
         </div>
         {extras.length > 0 && (
-          <p className="text-xs text-tinta-suave mt-3">
+          <p className="text-[11px] text-stone-400 mt-3">
             Otras medidas guardadas (se conservan): {extras.map(([n, v]) => `${n}: ${v}`).join(' · ')}
           </p>
         )}
       </fieldset>
 
       <div className="flex gap-3">
-        <button type="button" onClick={alCancelar} className="flex-1 border border-linea-fuerte text-tinta py-3 rounded-full font-bold text-sm hover:bg-rosa-claro">Cancelar</button>
-        <button type="submit" disabled={ocupado} className="flex-1 bg-rosa text-sobre-rosa py-3 rounded-full font-bold text-sm disabled:opacity-50">
+        <button type="button" onClick={alCancelar} className="flex-1 border border-stone-700 text-stone-200 py-3 rounded-xl font-bold text-sm hover:bg-stone-800">Cancelar</button>
+        <button type="submit" disabled={ocupado} className="flex-1 bg-cinta text-stone-950 py-3 rounded-xl font-bold text-sm disabled:opacity-50">
           {ocupado ? 'Guardando...' : 'Guardar'}
         </button>
       </div>

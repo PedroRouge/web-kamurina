@@ -7,8 +7,8 @@ export default function LoadingOverlay({ isSaving, message = 'Guardando...' }) {
 
   return (
     <div role="status" className="fixed inset-x-0 top-3 z-[250] flex justify-center pointer-events-none">
-      <div className="bg-superficie border border-linea-fuerte px-5 py-3 rounded-2xl text-tinta text-xs font-semibold flex items-center gap-2.5 shadow-alta">
-        <span className="w-3.5 h-3.5 border-2 border-oxido border-t-transparent rounded-full animate-spin flex-shrink-0" />
+      <div className="bg-stone-900/95 border border-stone-700 px-5 py-3 rounded-2xl text-white text-xs font-semibold flex items-center gap-2.5 shadow-2xl">
+        <span className="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin flex-shrink-0" />
         {message}
       </div>
     </div>

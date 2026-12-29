@@ -24,7 +24,7 @@ export default function CampoDinero({ value, defaultValue = '', onChange, ...pro
         }}
         {...props}
       />
-      <span aria-live="polite" className="block text-xs text-tinta-suave pl-1 pt-1 min-h-4">{vistaPrevia(texto)}</span>
+      <span aria-live="polite" className="block text-[11px] text-stone-400 pl-1 pt-1 min-h-4">{vistaPrevia(texto)}</span>
     </div>
   );
 }

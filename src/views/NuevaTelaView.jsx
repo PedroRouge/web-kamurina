@@ -18,24 +18,24 @@ export default function NuevaTelaView({ acciones, ir, conEspera, mostrarToast })
   return (
     <form onSubmit={(e) => { e.preventDefault(); enviar(e.currentTarget); }} onKeyDown={handleKeyDownEnter} className="max-w-lg mx-auto">
       <h2 className="text-3xl mb-6">Nueva tela</h2>
-      <label className="block text-xs text-tinta-suave mb-4">Nombre
+      <label className="block text-xs text-stone-400 mb-4">Nombre
         <input name="nombre" aria-label="Nombre" className="campo mt-1" required />
       </label>
-      <label className="block text-xs text-tinta-suave mb-4">Descripción
+      <label className="block text-xs text-stone-400 mb-4">Descripción
         <input name="desc" aria-label="Descripción" className="campo mt-1" />
       </label>
-      <label className="block text-xs text-tinta-suave mb-4">Uso
+      <label className="block text-xs text-stone-400 mb-4">Uso
         <input name="uso" aria-label="Uso" className="campo mt-1" />
       </label>
-      <label className="block text-xs text-tinta-suave mb-4">Stock
+      <label className="block text-xs text-stone-400 mb-4">Stock
         <input name="stock" aria-label="Stock" className="campo mt-1" />
       </label>
-      <label className="block text-xs text-tinta-suave mb-4">Precio por metro ($)
+      <label className="block text-xs text-stone-400 mb-4">Precio por metro ($)
         <CampoDinero name="precio" aria-label="Precio por metro" placeholder="0" className="campo mt-1" />
       </label>
        
       <div className="mb-4">
-        <label className="block text-xs text-tinta-suave mb-1">Foto de la tela (opcional)</label>
+        <label className="block text-xs text-stone-400 mb-1">Foto de la tela (opcional)</label>
         <input
           aria-label="Foto"
           name="fotoArchivo"
@@ -50,13 +50,13 @@ export default function NuevaTelaView({ acciones, ir, conEspera, mostrarToast })
         />
         {preview && (
           <div className="mt-3 flex items-center gap-3">
-            <img src={preview} alt="Vista previa" className="w-20 h-20 object-contain rounded-xl border border-linea-fuerte bg-papel" />
-            <span className="text-xs text-tinta-suave">Vista previa</span>
+            <img src={preview} alt="Vista previa" className="w-20 h-20 object-contain rounded-xl border border-stone-700 bg-stone-950/60" />
+            <span className="text-xs text-stone-400">Vista previa</span>
           </div>
         )}
       </div>
 
-      <button type="submit" disabled={ocupado} className="w-full mt-6 bg-rosa text-sobre-rosa py-3 rounded-full font-bold disabled:opacity-50">
+      <button type="submit" disabled={ocupado} className="w-full mt-6 bg-cinta text-stone-950 py-3 rounded-xl font-bold disabled:opacity-50">
         {ocupado ? 'Guardando...' : 'Guardar tela'}
       </button>
     </form>

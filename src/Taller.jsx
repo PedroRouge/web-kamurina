@@ -123,7 +123,7 @@ export default function Taller() {
   };
 
   return (
-    <div translate="no" className="notranslate papel min-h-screen text-tinta p-4 md:p-8 overflow-x-clip selection:bg-rosa selection:text-sobre-rosa">
+    <div translate="no" className="notranslate papel min-h-screen text-stone-100 p-4 md:p-8 overflow-x-clip selection:bg-cinta selection:text-stone-950">
       <Toast message={mensaje} />
       <LoadingOverlay isSaving={enEspera > 0} />
 

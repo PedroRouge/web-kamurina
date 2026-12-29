@@ -46,7 +46,7 @@ export default function CalculadoraView({ calc, setCalc, telas, pedidos, accione
         <h2 className="text-3xl mb-5">Calculadora de presupuestos</h2>
 
         <div className="mb-4">
-          <label htmlFor="calc-tela" className="block text-xs text-tinta-suave mb-1">Cargar precio desde el catálogo de telas (opcional)</label>
+          <label htmlFor="calc-tela" className="block text-xs text-stone-400 mb-1">Cargar precio desde el catálogo de telas (opcional)</label>
           <select
             id="calc-tela"
             onChange={e => {
@@ -71,7 +71,7 @@ export default function CalculadoraView({ calc, setCalc, telas, pedidos, accione
             { campo: 'margen',            label: 'Margen extra (%)',               placeholder: 'Ej: 20',   step: undefined },
           ].map(({ campo, label, placeholder }) => (
             <div key={campo}>
-              <label className="text-xs text-tinta-suave block mb-1">{label}</label>
+              <label className="text-xs text-stone-400 block mb-1">{label}</label>
               <input
                 type="text"
                 inputMode="decimal"
@@ -82,11 +82,11 @@ export default function CalculadoraView({ calc, setCalc, telas, pedidos, accione
                 aria-invalid={Boolean(errores[campo])}
                 className="campo"
               />
-              {errores[campo] && <p role="alert" className="text-sm text-peligro mt-1">{errores[campo]}</p>}
+              {errores[campo] && <p role="alert" className="text-sm text-tiza mt-1">{errores[campo]}</p>}
             </div>
           ))}
           <div className="sm:col-span-2">
-            <label className="text-xs text-tinta-suave block mb-1">Precio Personalizado / Redondeado ($) — Opcional</label>
+            <label className="text-xs text-stone-400 block mb-1">Precio Personalizado / Redondeado ($) — Opcional</label>
             <input
               type="text"
               inputMode="decimal"
@@ -97,25 +97,25 @@ export default function CalculadoraView({ calc, setCalc, telas, pedidos, accione
               aria-invalid={Boolean(errores.precioPersonalizado)}
               className="campo"
             />
-            {errores.precioPersonalizado && <p role="alert" className="text-sm text-peligro mt-1">{errores.precioPersonalizado}</p>}
+            {errores.precioPersonalizado && <p role="alert" className="text-sm text-tiza mt-1">{errores.precioPersonalizado}</p>}
           </div>
         </div>
 
-        <div className="text-2xl font-bold mb-6 text-center text-tinta bg-papel p-4 rounded-2xl border border-linea">
-          Total a cobrar: <span className="text-exito">{conError ? 'revisá los datos' : formatearMoneda(precioFinal)}</span>
+        <div className="text-2xl font-bold mb-6 text-center text-white bg-stone-950/70 p-4 rounded-2xl border border-stone-800">
+          Total a cobrar: <span className="text-salvia">{conError ? 'revisá los datos' : formatearMoneda(precioFinal)}</span>
         </div>
 
-        <form onSubmit={asignar} onKeyDown={handleKeyDownEnter} className="border-t border-linea pt-6">
-          <label className="block text-sm text-tinta-suave mb-2">Asignar precio calculado a pedido existente:</label>
+        <form onSubmit={asignar} onKeyDown={handleKeyDownEnter} className="border-t border-stone-800 pt-6">
+          <label className="block text-sm text-stone-400 mb-2">Asignar precio calculado a pedido existente:</label>
           {pedidos.length === 0 ? (
-            <p className="text-tinta-suave text-xs italic mb-4">No hay pedidos disponibles para asignar precio.</p>
+            <p className="text-stone-400 text-xs italic mb-4">No hay pedidos disponibles para asignar precio.</p>
           ) : (
             <>
               <select aria-label="Pedido" value={pedidoId} onChange={(e) => setPedidoId(e.target.value)} className="campo mb-4">
                 <option value="">Elegí un pedido...</option>
                 {pedidos.map(p => <option key={p.id} value={p.id}>{p.cliente} — {p.prenda} ({numeroVisible(p)})</option>)}
               </select>
-              <button type="submit" className="w-full bg-rosa text-sobre-rosa py-3 rounded-full font-bold">
+              <button type="submit" className="w-full bg-cinta text-stone-950 py-3 rounded-xl font-bold">
                 Asignar precio al pedido
               </button>
             </>
@@ -124,32 +124,32 @@ export default function CalculadoraView({ calc, setCalc, telas, pedidos, accione
       </div>
 
       {/* ── DESGLOSE (debajo en mobile, derecha en desktop) ── */}
-      <div className="bg-superficie border border-linea shadow-suave p-5 rounded-2xl flex flex-col gap-4">
+      <div className="bg-stone-900 border border-stone-800 p-5 rounded-2xl flex flex-col gap-4">
         <div>
           <h3 className="titulo text-xl mb-4">Desglose de costos</h3>
           <div className="space-y-3 text-sm">
-            <div className="flex justify-between text-tinta-suave">
+            <div className="flex justify-between text-stone-400">
               <span>Materiales:</span>
-              <span className="text-tinta font-medium">{formatearMoneda(materiales)}</span>
+              <span className="text-white font-medium">{formatearMoneda(materiales)}</span>
             </div>
-            <div className="flex justify-between text-tinta-suave">
+            <div className="flex justify-between text-stone-400">
               <span>Mano de Obra:</span>
-              <span className="text-tinta font-medium">{formatearMoneda(manoObra)}</span>
+              <span className="text-white font-medium">{formatearMoneda(manoObra)}</span>
             </div>
-            <div className="flex justify-between text-tinta-suave border-t border-linea pt-2">
+            <div className="flex justify-between text-stone-400 border-t border-stone-800/50 pt-2">
               <span>Costo Total:</span>
-              <span className="text-tinta font-medium">{formatearMoneda(costoTotal)}</span>
+              <span className="text-white font-medium">{formatearMoneda(costoTotal)}</span>
             </div>
-            <div className="flex justify-between text-tinta-suave">
+            <div className="flex justify-between text-stone-400">
               <span>Precio de Venta:</span>
-              <span className="text-tinta font-bold">{formatearMoneda(precioFinal)}</span>
+              <span className="text-white font-bold">{formatearMoneda(precioFinal)}</span>
             </div>
           </div>
         </div>
 
-        <div className="bg-papel p-4 rounded-2xl border border-linea text-center mt-auto">
-          <span className="block text-xs text-tinta-suave mb-1">Ganancia neta estimada</span>
-          <span className="text-2xl font-bold text-exito">{formatearMoneda(gananciaNeta)}</span>
+        <div className="bg-stone-950/60 p-4 rounded-2xl border border-stone-800 text-center mt-auto">
+          <span className="block text-xs text-stone-400 mb-1">Ganancia neta estimada</span>
+          <span className="text-2xl font-bold text-salvia">{formatearMoneda(gananciaNeta)}</span>
         </div>
       </div>
 

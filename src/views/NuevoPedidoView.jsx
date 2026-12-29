@@ -44,43 +44,43 @@ export default function NuevoPedidoView({ clientes, telas, clienteId = '', volve
 
       <SelectorClienta clientes={clientes} inicial={clienteId} />
 
-      <label className="block text-xs text-tinta-suave">Prenda
+      <label className="block text-xs text-stone-400">Prenda
         <input name="prenda" placeholder="Ej: vestido de fiesta" className={`${CAMPO} mt-1`} required />
       </label>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div>
-          <label className="block text-xs text-tinta-suave">Precio ($, opcional)
+          <label className="block text-xs text-stone-400">Precio ($, opcional)
             <CampoDinero name="precio" onChange={anotar} aria-invalid={Boolean(errores.precio)} placeholder="0" className={`${CAMPO} mt-1`} />
           </label>
-          {errores.precio && <p role="alert" className="text-sm text-peligro">{errores.precio}</p>}
+          {errores.precio && <p role="alert" className="text-sm text-tiza">{errores.precio}</p>}
         </div>
         <div>
-          <label className="block text-xs text-tinta-suave">Seña ($, opcional)
+          <label className="block text-xs text-stone-400">Seña ($, opcional)
             <CampoDinero name="sena" onChange={anotar} aria-invalid={Boolean(errores.sena)} placeholder="0" className={`${CAMPO} mt-1`} />
           </label>
-          {errores.sena && <p role="alert" className="text-sm text-peligro">{errores.sena}</p>}
+          {errores.sena && <p role="alert" className="text-sm text-tiza">{errores.sena}</p>}
         </div>
-        <label className="block text-xs text-tinta-suave">Método de la seña
+        <label className="block text-xs text-stone-400">Método de la seña
           <select name="metodo" className={`${CAMPO} mt-1`}>
             {METODOS_PAGO.map((m) => <option key={m} value={m}>{m}</option>)}
           </select>
         </label>
-        <label className="block text-xs text-tinta-suave">Fecha de entrega
+        <label className="block text-xs text-stone-400">Fecha de entrega
           <input name="entrega" type="date" className={`${CAMPO} mt-1`} />
         </label>
       </div>
 
-      <label className="block text-xs text-tinta-suave">Notas adicionales (opcional)
+      <label className="block text-xs text-stone-400">Notas adicionales (opcional)
         <textarea name="descripcionDetalle" rows="3" placeholder="Notas internas, detalles de confección..." className={`${CAMPO} mt-1 resize-none`} />
       </label>
-      <label className="block text-xs text-tinta-suave">Tela (opcional)
+      <label className="block text-xs text-stone-400">Tela (opcional)
       <select name="tela" className={`${CAMPO} mt-1`}>
         <option value="">Sin definir</option>
         {telas.map((t) => <option key={t.id} value={t.nombre}>{t.nombre}</option>)}
       </select>
       </label>
-      <label className="block text-xs text-tinta-suave">Foto del pedido (opcional)
+      <label className="block text-xs text-stone-400">Foto del pedido (opcional)
         <input
           name="fotoArchivo"
           type="file"
@@ -92,11 +92,11 @@ export default function NuevoPedidoView({ clientes, telas, clienteId = '', volve
           className="campo mt-1"
         />
       </label>
-      {preview && <img src={preview} alt="Vista previa" className="w-20 h-20 object-contain rounded-xl border border-linea-fuerte bg-papel" />}
+      {preview && <img src={preview} alt="Vista previa" className="w-20 h-20 object-contain rounded-xl border border-stone-700 bg-stone-950/60" />}
 
       <div className="flex gap-3">
-        <button type="button" onClick={volver} className="w-full border border-linea-fuerte text-tinta rounded-xl font-bold hover:bg-rosa-claro">Cancelar</button>
-        <button type="submit" disabled={ocupado} className="w-full bg-rosa text-sobre-rosa py-3 rounded-full font-bold disabled:opacity-50">
+        <button type="button" onClick={volver} className="w-full border border-stone-700 text-stone-200 rounded-xl font-bold hover:bg-stone-800">Cancelar</button>
+        <button type="submit" disabled={ocupado} className="w-full bg-cinta text-stone-950 py-3 rounded-xl font-bold disabled:opacity-50">
           {ocupado ? 'Guardando...' : 'Crear pedido'}
         </button>
       </div>
