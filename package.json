@@ -16,10 +16,13 @@
     "test:rules": "npx -y firebase-tools@14 emulators:exec --only auth,firestore --project demo-kamurina \"vitest run tests/rules --no-file-parallelism\""
   },
   "dependencies": {
+    "@fontsource-variable/instrument-sans": "^6.0.0",
+    "@fontsource/young-serif": "^6.0.1",
     "@tailwindcss/vite": "^4.3.3",
     "firebase": "^12.16.0",
     "jspdf": "^4.2.1",
     "jspdf-autotable": "^5.0.8",
+    "lucide-react": "^1.96.0",
     "react": "^19.2.7",
     "react-dom": "^19.2.7"
   },
