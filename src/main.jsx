@@ -10,7 +10,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
 )
 
 // Registro del Service Worker para habilitar la instalación de la PWA
-if ('serviceWorker' in navigator) {
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('/sw.js')
       .then((reg) => console.log('Service Worker registrado con éxito', reg))

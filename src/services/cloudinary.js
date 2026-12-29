@@ -1,7 +1,36 @@
 import { comprimirImagen } from '../utils/imageCompressor';
+import { ES_PRODUCCION, USAR_EMULADOR } from './entorno';
 
-const CLOUDINARY_CLOUD_NAME = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME || "t3cunnct";
-const CLOUDINARY_UPLOAD_PRESET = import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET || "atelier_preset_2026_2026";
+// Los valores literales solo se usan en el build de producción (nunca en desarrollo/test).
+const CLOUDINARY_CLOUD_NAME = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME || (ES_PRODUCCION ? "t3cunnct" : "");
+const CLOUDINARY_UPLOAD_PRESET = import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET || (ES_PRODUCCION ? "atelier_preset_2026_2026" : "");
+const CARPETA = 'atelier-kamurina';
+const TAMANO_MAXIMO_ORIGINAL = 25 * 1024 * 1024;
+const TAMANO_MAXIMO_SUBIDA = 10 * 1024 * 1024;
+const TIPOS_PERMITIDOS = ['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/heic', 'image/heif', 'image/avif'];
+// Documento de Firestore: máximo 1 MiB. El emulador guarda la foto como data URL.
+const TAMANO_MAXIMO_SIMULADO = 200 * 1024;
+const PIXEL = 'data:image/gif;base64,R0lGODlhAQABAIAAAMzMzP///yH5BAAAAAAALAAAAAABAAEAAAICRAEAOw==';
+
+/** Lanza un Error con mensaje para la usuaria si el archivo no se puede subir. */
+export const validarImagen = (archivo) => {
+  if (archivo.type && !TIPOS_PERMITIDOS.includes(archivo.type)) {
+    throw new Error("El archivo seleccionado no es una imagen válida");
+  }
+  if (archivo.size > TAMANO_MAXIMO_ORIGINAL) {
+    throw new Error("La imagen supera los 25 MB");
+  }
+};
+
+const aDataUrl = async (blob) => {
+  if (blob.size > TAMANO_MAXIMO_SIMULADO || typeof FileReader === 'undefined') return PIXEL;
+  return new Promise((resolve, reject) => {
+    const lector = new FileReader();
+    lector.onload = () => resolve(lector.result);
+    lector.onerror = () => reject(lector.error);
+    lector.readAsDataURL(blob);
+  });
+};
 
 /**
  * Sube una imagen a Cloudinary con compresión previa, validación de tipo y timeout.
@@ -12,17 +41,25 @@ const CLOUDINARY_UPLOAD_PRESET = import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET |
 export const subirACloudinary = async (archivo, timeoutMs = 25000) => {
   if (!archivo) return "";
 
-  // Validar que sea un archivo de tipo imagen válido
-  if (archivo.type && !archivo.type.startsWith('image/')) {
-    throw new Error("El archivo seleccionado no es una imagen válida");
-  }
+  validarImagen(archivo);
 
   // Comprimir imagen antes de la subida para acelerar la transferencia y ahorrar datos
   const archivoOptimizado = await comprimirImagen(archivo);
 
+  // Modo emulador: subida simulada, sin red.
+  if (USAR_EMULADOR) return aDataUrl(archivoOptimizado);
+
+  if (!CLOUDINARY_CLOUD_NAME || !CLOUDINARY_UPLOAD_PRESET) {
+    throw new Error("Falta configurar Cloudinary (VITE_CLOUDINARY_CLOUD_NAME y VITE_CLOUDINARY_UPLOAD_PRESET)");
+  }
+  if (archivoOptimizado.size > TAMANO_MAXIMO_SUBIDA) {
+    throw new Error("La imagen supera los 10 MB");
+  }
+
   const formData = new FormData();
   formData.append("file", archivoOptimizado);
   formData.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
+  formData.append("folder", CARPETA);
 
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), timeoutMs);

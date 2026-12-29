@@ -4,10 +4,14 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite --host 0.0.0.0 --port 3000",
+    "dev": "vite --port 3000",
     "build": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview --host 0.0.0.0 --port 3000"
+    "preview": "vite preview --port 3000",
+    "dev:emu": "vite --mode emulador --port 3000",
+    "build:emu": "vite build --mode emulador",
+    "emu": "npx -y firebase-tools@14 emulators:start --only auth,firestore --project demo-kamurina",
+    "seed": "node scripts/seed-emulador.mjs"
   },
   "dependencies": {
     "@freesewing/aaron": "^4.10.1",
