@@ -11,7 +11,9 @@
     "dev:emu": "vite --mode emulador --port 3000",
     "build:emu": "vite build --mode emulador",
     "emu": "npx -y firebase-tools@14 emulators:start --only auth,firestore --project demo-kamurina",
-    "seed": "node scripts/seed-emulador.mjs"
+    "seed": "node scripts/seed-emulador.mjs",
+    "test": "vitest run tests/unit --passWithNoTests",
+    "test:rules": "npx -y firebase-tools@14 emulators:exec --only auth,firestore --project demo-kamurina \"vitest run tests/rules --no-file-parallelism\""
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.3",

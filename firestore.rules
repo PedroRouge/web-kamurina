@@ -1,70 +1,40 @@
 rules_version = '2';
 
+// La app la usa solo la dueña. Sin atajos por correo: el rol se asigna a mano desde la consola
+// (ver PASOS-MANUALES.md) y el cliente nunca puede escribirlo.
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    function autenticado() {
-      return request.auth != null;
+    function esAdmin() {
+      return request.auth != null
+        && get(/databases/$(database)/documents/usuarios_roles/$(request.auth.uid)).data.rol == 'admin';
     }
 
-    function admin() {
-      return autenticado()
-        && (
-          request.auth.token.email == 'pedrorouge2022@gmail.com'
-          || (exists(/databases/$(database)/documents/usuarios_roles/$(request.auth.uid))
-              && get(/databases/$(database)/documents/usuarios_roles/$(request.auth.uid)).data.rol == 'admin')
-        );
+    match /usuarios_roles/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+      allow write: if false;
     }
 
-    match /usuarios_roles/{userId} {
-      allow read: if autenticado() && (request.auth.uid == userId || admin());
-      allow write: if admin() || (autenticado() && request.auth.uid == userId && request.auth.token.email == 'pedrorouge2022@gmail.com');
+    match /clientes/{id} {
+      allow read, write: if esAdmin();
     }
 
-    match /telas/{telaId} {
-      allow read: if autenticado();
-      allow write: if admin();
+    match /pedidos/{id} {
+      allow read, write: if esAdmin();
     }
 
-    match /avios/{avioId} {
-      allow read: if autenticado();
-      allow write: if admin();
+    match /telas/{id} {
+      allow read, write: if esAdmin();
     }
 
-    match /clientes/{clienteId} {
-      allow read: if autenticado();
-
-      allow create: if autenticado();
-
-      allow update: if admin()
-        || (
-          autenticado() && (
-            resource.data.id == request.auth.uid 
-            || clienteId == request.auth.uid
-            || resource.data.authUid == request.auth.uid
-            || resource.data.email == request.auth.token.email
-          )
-        );
-
-      allow delete: if admin();
+    match /avios/{id} {
+      allow read, write: if esAdmin();
     }
 
-    match /pedidos/{pedidoId} {
-      allow read: if autenticado();
-
-      allow create: if autenticado();
-
-      allow update: if autenticado();
-
-      allow delete: if autenticado();
+    match /arreglos/{id} {
+      allow read, write: if esAdmin();
     }
 
-    match /arreglos/{arregloId} {
-      allow read: if autenticado();
-      allow create: if autenticado();
-      allow update: if admin();
-      allow delete: if admin();
-    }
+    // Todo lo demás queda denegado por defecto.
   }
 }
-
