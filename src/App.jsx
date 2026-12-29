@@ -44,8 +44,6 @@ import CalculadoraView from './views/CalculadoraView';
 import GananciasView from './views/GananciasView';
 import ArreglosView from './views/ArreglosView';
 
-const MolderiaView = React.lazy(() => import('./views/MolderiaView'));
-
 const ViewLoadingFallback = () => (
   <div className="py-20 flex justify-center items-center text-stone-500 text-sm italic">
     Cargando sección...
@@ -886,7 +884,7 @@ export default function App() {
 
 const borrarPedidoDefinitivo = async (idOrObj) => {
     // 1. Limpiamos y extraemos el ID sea como sea que llegue
-    let idDef = '';
+    let idDef;
     if (typeof idOrObj === 'object' && idOrObj !== null) {
       idDef = idOrObj.id || idOrObj._id || idOrObj.pedidoId;
     } else {
@@ -1639,7 +1637,6 @@ const borrarPedidoDefinitivo = async (idOrObj) => {
             />
           )}
 
-          {/* MolderiaView deshabilitada temporalmente */}
         </Suspense>
       </ErrorBoundary>
       </main>
