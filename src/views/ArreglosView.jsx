@@ -1,17 +1,35 @@
-import React, { useState } from 'react';
-import { collection, addDoc, deleteDoc, doc, updateDoc } from 'firebase/firestore';
-import { db } from '../services/firebase';
+import { useState } from 'react';
+import CampoDinero from '../components/CampoDinero';
+import { formatearMoneda, parseNumero, valorDineroInicial } from '../domain/numeros';
+import { estaPagado, saldo, totalPagado } from '../domain/pagos';
+import { camposCambiados, masRecientes } from '../domain/pedidos';
+import { useAccionUnica } from '../hooks/useAccionUnica';
 
 const FORM_VACIO = { cliente: '', descripcion: '', precio: '' };
 
-function FormArreglo({ inicial, onGuardar, onCancelar, guardando, errorLocal, titulo, labelBoton }) {
+const validar = (form) => {
+  if (!form.cliente.trim()) return 'El nombre del cliente es obligatorio.';
+  if (!form.descripcion.trim()) return 'La descripción es obligatoria.';
+  if (!String(form.precio).trim()) return 'El precio es obligatorio (podés ingresar 0).';
+  return Number.isNaN(parseNumero(form.precio, NaN)) ? 'El precio no es un número válido.' : '';
+};
+
+function FormArreglo({ inicial, onGuardar, onCancelar, titulo, labelBoton }) {
+  const [abierto] = useState(inicial);
   const [form, setForm] = useState(inicial);
+  const [errorLocal, setErrorLocal] = useState('');
 
   const handleChange = (e) => setForm(prev => ({ ...prev, [e.target.name]: e.target.value }));
 
+  const [enviar, guardando] = useAccionUnica(async () => {
+    const error = validar(form);
+    setErrorLocal(error);
+    if (!error) await onGuardar(form, camposCambiados(abierto, form));
+  });
+
   const handleSubmit = (e) => {
     e.preventDefault();
-    onGuardar(form);
+    enviar();
   };
 
   return (
@@ -52,10 +70,9 @@ function FormArreglo({ inicial, onGuardar, onCancelar, guardando, errorLocal, ti
 
       <div className="space-y-1">
         <label className="text-xs text-stone-400">Precio *</label>
-        <input
+        <CampoDinero
           name="precio"
-          type="number"
-          min="0"
+          aria-label="Precio"
           value={form.precio}
           onChange={handleChange}
           placeholder="0"
@@ -83,123 +100,45 @@ function FormArreglo({ inicial, onGuardar, onCancelar, guardando, errorLocal, ti
   );
 }
 
-export default function ArreglosView({ esAdmin, arreglos, mostrarToast, formAbierto, setFormAbierto }) {
+export default function ArreglosView({ arreglos, formAbierto, setFormAbierto, acciones, abrirPago, eliminarPago, pedirConfirmacion }) {
   const [tab, setTab] = useState('activos');
-  const [guardando, setGuardando] = useState(false);
-  const [errorLocal, setErrorLocal] = useState('');
   const [editandoId, setEditandoId] = useState(null);
-  const [errorEdicion, setErrorEdicion] = useState('');
-  const [confirmandoEliminar, setConfirmandoEliminar] = useState(null);
+  // Id fijo por cada formulario abierto: reintentar no crea dos arreglos.
+  const [nuevoId, setNuevoId] = useState(() => crypto.randomUUID());
 
-  const validar = (form) => {
-    if (!form.cliente.trim()) return 'El nombre del cliente es obligatorio.';
-    if (!form.descripcion.trim()) return 'La descripción es obligatoria.';
-    if (form.precio === '' || form.precio === null || form.precio === undefined)
-      return 'El precio es obligatorio (podés ingresar 0).';
-    return null;
-  };
-
-  const handleCrear = async (form) => {
-    const err = validar(form);
-    if (err) { setErrorLocal(err); return; }
-    if (guardando) return;
-    setGuardando(true);
-    setErrorLocal('');
-    try {
-      await addDoc(collection(db, 'arreglos'), {
-        cliente: form.cliente.trim(),
-        descripcion: form.descripcion.trim(),
-        precio: parseFloat(form.precio) || 0,
-        estado: 'activo',
-        creadoEn: Date.now(),
-      });
-      mostrarToast('Arreglo registrado con éxito');
+  const crear = async (form) => {
+    if (await acciones.crear({ id: nuevoId, ...form })) {
+      setNuevoId(crypto.randomUUID());
       setFormAbierto(false);
-    } catch (err) {
-      console.error('Error al guardar arreglo:', err);
-      setErrorLocal(
-        err.code === 'permission-denied' ? 'Sin permisos para guardar. Verificá tu sesión.' :
-        err.code === 'resource-exhausted' ? 'Límite de Firebase alcanzado. Intentá más tarde.' :
-        'Error al guardar. Verificá tu conexión e intentá de nuevo.'
-      );
-    } finally {
-      setGuardando(false);
     }
   };
 
-  const handleEditar = async (form) => {
-    const err = validar(form);
-    if (err) { setErrorEdicion(err); return; }
-    setGuardando(true);
-    setErrorEdicion('');
-    try {
-      await updateDoc(doc(db, 'arreglos', editandoId), {
-        cliente: form.cliente.trim(),
-        descripcion: form.descripcion.trim(),
-        precio: parseFloat(form.precio) || 0,
-      });
-      mostrarToast('Arreglo actualizado');
-      setEditandoId(null);
-    } catch (err) {
-      console.error('Error al editar arreglo:', err);
-      setErrorEdicion(
-        err.code === 'permission-denied' ? 'Sin permisos para modificar.' :
-        err.code === 'resource-exhausted' ? 'Límite de Firebase alcanzado. Intentá más tarde.' :
-        'Error al guardar. Verificá tu conexión e intentá de nuevo.'
-      );
-    } finally {
-      setGuardando(false);
-    }
+  const editar = async (arreglo, cambios) => {
+    if (!Object.keys(cambios).length || await acciones.editar(arreglo, cambios)) setEditandoId(null);
   };
 
-  const cambiarEstado = async (arreglo) => {
-    const nuevoEstado = arreglo.estado === 'activo' ? 'entregado' : 'activo';
-    try {
-      await updateDoc(doc(db, 'arreglos', arreglo.id), { estado: nuevoEstado });
-      mostrarToast(nuevoEstado === 'entregado' ? 'Marcado como entregado' : 'Marcado como activo');
-    } catch (err) {
-      console.error('Error al cambiar estado:', err);
-      mostrarToast(err.code === 'permission-denied' ? 'Sin permisos para modificar.' : 'Error al cambiar estado.');
-    }
-  };
-
-  const eliminar = async (id) => {
-    try {
-      await deleteDoc(doc(db, 'arreglos', id));
-      mostrarToast('Arreglo eliminado');
-    } catch (err) {
-      console.error('Error al eliminar arreglo:', err);
-      mostrarToast(err.code === 'permission-denied' ? 'Sin permisos para eliminar.' : 'Error al eliminar.');
-    } finally {
-      setConfirmandoEliminar(null);
-    }
-  };
-
-  const activos = arreglos.filter(a => a.estado === 'activo');
-  const entregados = arreglos.filter(a => a.estado === 'entregado');
+  const ordenados = [...arreglos].sort((a, b) => masRecientes({ createdAt: a.creadoEn }, { createdAt: b.creadoEn }));
+  const activos = ordenados.filter(a => a.estado === 'activo');
+  const entregados = ordenados.filter(a => a.estado === 'entregado');
   const lista = tab === 'activos' ? activos : entregados;
 
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between gap-3">
         <h2 className="text-xl md:text-2xl font-bold tracking-tight">Arreglos</h2>
-        {esAdmin && (
-          <button
-            onClick={() => { setFormAbierto(v => !v); setErrorLocal(''); }}
-            className="bg-white text-stone-950 font-semibold px-4 py-2 rounded-xl text-sm hover:bg-stone-200 transition-colors"
-          >
-            {formAbierto ? 'Cancelar' : '+ Nuevo arreglo'}
-          </button>
-        )}
+        <button
+          onClick={() => setFormAbierto(v => !v)}
+          className="bg-white text-stone-950 font-semibold px-4 py-2 rounded-xl text-sm hover:bg-stone-200 transition-colors"
+        >
+          {formAbierto ? 'Cancelar' : '+ Nuevo arreglo'}
+        </button>
       </div>
 
-      {formAbierto && esAdmin && (
+      {formAbierto && (
         <FormArreglo
           inicial={FORM_VACIO}
-          onGuardar={handleCrear}
-          onCancelar={() => { setFormAbierto(false); setErrorLocal(''); }}
-          guardando={guardando}
-          errorLocal={errorLocal}
+          onGuardar={crear}
+          onCancelar={() => setFormAbierto(false)}
           titulo="Registrar arreglo"
           labelBoton="Guardar arreglo"
         />
@@ -238,11 +177,9 @@ export default function ArreglosView({ esAdmin, arreglos, mostrarToast, formAbie
               {editandoId === a.id ? (
                 <div className="p-4">
                   <FormArreglo
-                    inicial={{ cliente: a.cliente, descripcion: a.descripcion, precio: String(a.precio) }}
-                    onGuardar={handleEditar}
-                    onCancelar={() => { setEditandoId(null); setErrorEdicion(''); }}
-                    guardando={guardando}
-                    errorLocal={errorEdicion}
+                    inicial={{ cliente: a.cliente || '', descripcion: a.descripcion || '', precio: valorDineroInicial(a.precio) || '0' }}
+                    onGuardar={(_form, cambios) => editar(a, cambios)}
+                    onCancelar={() => setEditandoId(null)}
                     titulo="Editar arreglo"
                     labelBoton="Guardar cambios"
                   />
@@ -253,20 +190,39 @@ export default function ArreglosView({ esAdmin, arreglos, mostrarToast, formAbie
                     <p className="font-semibold text-white">{a.cliente}</p>
                     <p className="text-sm text-stone-400 line-clamp-2">{a.descripcion}</p>
                     <p className={`font-semibold text-sm ${a.precio > 0 ? 'text-emerald-400' : 'text-stone-500'}`}>
-                      ${Number(a.precio).toLocaleString('es-AR')}
+                      {formatearMoneda(a.precio)}
                     </p>
+                    {a.precio > 0 && (
+                      <p className="text-xs text-stone-400">
+                        {estaPagado(a) ? 'Pagado' : `Abonado ${formatearMoneda(totalPagado(a))} · Saldo ${formatearMoneda(saldo(a))}`}
+                      </p>
+                    )}
+                    {(a.pagos || []).map((pago) => (
+                      <p key={pago.id} className="text-[11px] text-stone-500 flex items-center gap-2">
+                        {formatearMoneda(pago.monto)} · {pago.metodo} · {pago.fecha}
+                        <button
+                          onClick={() => pedirConfirmacion({ text: `¿Eliminar este pago de ${formatearMoneda(pago.monto)}?`, action: () => eliminarPago('arreglos', a, pago) })}
+                          className="tap-target text-stone-500 hover:text-red-400"
+                          aria-label={`Eliminar pago de ${formatearMoneda(pago.monto)}`}
+                        >✕</button>
+                      </p>
+                    ))}
                   </div>
 
-                  {esAdmin && (
-                    <div className="flex items-center gap-2 flex-shrink-0">
+                    <div className="flex flex-wrap items-center gap-2 flex-shrink-0">
+                      {parseNumero(a.precio) > 0 && !estaPagado(a) && (
+                        <button onClick={() => abrirPago('arreglos', a.id)} className="tap-target text-xs font-bold px-3 py-1.5 rounded-xl bg-white text-stone-950">
+                          Registrar pago
+                        </button>
+                      )}
                       <button
-                        onClick={() => { setEditandoId(a.id); setErrorEdicion(''); setFormAbierto(false); }}
+                        onClick={() => { setEditandoId(a.id); setFormAbierto(false); }}
                         className="tap-target text-xs font-medium px-3 py-1.5 rounded-xl border border-stone-700 text-stone-300 hover:border-stone-500 hover:text-white transition-colors"
                       >
                         Editar
                       </button>
                       <button
-                        onClick={() => cambiarEstado(a)}
+                        onClick={() => acciones.cambiarEstado(a)}
                         className={`tap-target text-xs font-medium px-3 py-1.5 rounded-xl border transition-colors ${
                           a.estado === 'activo'
                             ? 'bg-amber-950/50 text-amber-300 border-amber-900/50 hover:bg-amber-900/50'
@@ -276,44 +232,19 @@ export default function ArreglosView({ esAdmin, arreglos, mostrarToast, formAbie
                         {a.estado === 'activo' ? 'Marcar entregado' : 'Reactivar'}
                       </button>
                       <button
-                        onClick={() => setConfirmandoEliminar(a)}
+                        onClick={() => pedirConfirmacion({ text: `¿Eliminar el arreglo de ${a.cliente}? No se puede deshacer.`, action: () => acciones.borrar(a.id) })}
                         className="tap-target text-xs text-stone-500 hover:text-red-400 transition-colors px-2 py-1.5"
                         title="Eliminar arreglo"
                       >
                         ✕
                       </button>
                     </div>
-                  )}
                 </div>
               )}
             </div>
           ))}
         </div>
       )}
-    {confirmandoEliminar && (
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-        <div className="bg-stone-900 border border-stone-700 rounded-2xl p-6 max-w-sm w-full space-y-4 shadow-2xl">
-          <h3 className="font-semibold text-white">¿Eliminar arreglo?</h3>
-          <p className="text-sm text-stone-400">
-            Se eliminará el arreglo de <span className="text-white font-medium">{confirmandoEliminar.cliente}</span>. Esta acción no se puede deshacer.
-          </p>
-          <div className="flex gap-2">
-            <button
-              onClick={() => eliminar(confirmandoEliminar.id)}
-              className="flex-1 bg-red-600 hover:bg-red-500 text-white font-semibold py-2.5 rounded-xl text-sm transition-colors"
-            >
-              Sí, eliminar
-            </button>
-            <button
-              onClick={() => setConfirmandoEliminar(null)}
-              className="flex-1 border border-stone-700 text-stone-300 hover:text-white hover:border-stone-500 font-medium py-2.5 rounded-xl text-sm transition-colors"
-            >
-              Cancelar
-            </button>
-          </div>
-        </div>
-      </div>
-    )}
     </div>
   );
 }

@@ -1,15 +1,28 @@
-import React from 'react';
+import { useState } from 'react';
+import { iniciarSesion, iniciarSesionGoogle } from '../services/auth';
+import { useAccionUnica } from '../hooks/useAccionUnica';
 
-export default function LoginView({
-  loginUser,
-  setLoginUser,
-  loginPass,
-  setLoginPass,
-  error,
-  handleEmailAuth,
-  handleGoogleLogin,
-  handleKeyDownEnter
-}) {
+const MENSAJES = {
+  'auth/invalid-credential': 'Correo o contraseña incorrectos',
+  'auth/too-many-requests': 'Demasiados intentos. Esperá unos minutos.',
+  'auth/network-request-failed': 'Sin conexión. Probá de nuevo.'
+};
+
+export default function LoginView() {
+  const [loginUser, setLoginUser] = useState('');
+  const [loginPass, setLoginPass] = useState('');
+  const [error, setError] = useState('');
+
+  const [ingresar, ingresando] = useAccionUnica(async (conGoogle) => {
+    setError('');
+    try {
+      await (conGoogle ? iniciarSesionGoogle() : iniciarSesion(loginUser, loginPass));
+    } catch (err) {
+      console.error('Error al ingresar:', err.code);
+      setError(MENSAJES[err.code] || (conGoogle ? 'No se pudo ingresar con Google' : 'No se pudo iniciar sesión'));
+    }
+  });
+
   return (
     <div translate="no" className="notranslate min-h-screen bg-stone-950 text-white flex items-center justify-center p-4 md:p-8 font-sans">
       <div className="p-6 md:p-8 rounded-3xl w-full max-w-sm backdrop-blur-xl border bg-stone-900/40 border-stone-800">
@@ -21,10 +34,12 @@ export default function LoginView({
           Ingresa para continuar
         </p>
         
-        <form onSubmit={handleEmailAuth} onKeyDown={handleKeyDownEnter} className="space-y-4">
+        <form onSubmit={(e) => { e.preventDefault(); ingresar(false); }} className="space-y-4">
           <input 
             type="email"
-            placeholder="Correo electrónico" 
+            placeholder="Correo electrónico"
+            aria-label="Correo electrónico"
+            autoComplete="username"
             value={loginUser}
             onChange={(e) => setLoginUser(e.target.value)}
             className="w-full bg-stone-950 p-3 rounded-xl border border-stone-800 outline-none focus:border-stone-500 transition-colors" 
@@ -32,16 +47,19 @@ export default function LoginView({
           />
           <input 
             type="password" 
-            placeholder="Contraseña" 
+            placeholder="Contraseña"
+            aria-label="Contraseña"
+            autoComplete="current-password"
             value={loginPass}
             onChange={(e) => setLoginPass(e.target.value)}
             className="w-full bg-stone-950 p-3 rounded-xl border border-stone-800 outline-none focus:border-stone-500 transition-colors" 
             required 
           />
-          {error && <p className="text-red-400 text-xs text-center">{error}</p>}
+          {error && <p role="alert" className="text-red-400 text-xs text-center">{error}</p>}
           
           <button 
-            type="submit" 
+            type="submit"
+            disabled={ingresando}
             className="w-full py-3 rounded-xl font-bold transition-all duration-300 bg-white text-stone-950 hover:bg-stone-200"
           >
             Iniciar Sesión
@@ -55,7 +73,7 @@ export default function LoginView({
         </div>
 
         <button 
-          onClick={handleGoogleLogin} 
+          onClick={() => ingresar(true)} 
           type="button" 
           className="w-full mt-6 bg-stone-950 text-white py-3 rounded-xl font-bold border border-stone-800 hover:bg-stone-900 transition-colors flex items-center justify-center gap-2"
         >

@@ -5,7 +5,6 @@ export default function Navbar({
   vista,
   cambiarVista,
   totalPedidosActivos,
-  ingresosDelMes,
   solicitudesPendientesAdmin,
   handleLogout,
   exportarDatos

@@ -1,14 +1,22 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
+import CampoDinero from '../components/CampoDinero';
+import { parseNumero } from '../domain/numeros';
+import { useAccionUnica } from '../hooks/useAccionUnica';
+import { handleKeyDownEnter } from '../utils/helpers';
 
-export default function NuevoAvioView({
-  guardarAvio,
-  handleKeyDownEnter,
-  isSaving
-}) {
+export default function NuevoAvioView({ acciones, ir, conEspera, mostrarToast }) {
   const [preview, setPreview] = useState(null);
+  const [id] = useState(() => crypto.randomUUID());
+
+  const [enviar, ocupado] = useAccionUnica(async (form) => {
+    const fd = Object.fromEntries(new FormData(form));
+    if (fd.precio.trim() && Number.isNaN(parseNumero(fd.precio, NaN))) return mostrarToast('El precio no es un número válido.');
+    const ok = await conEspera(() => acciones.crear({ id, nombre: fd.nombre, tipo: fd.tipo, centimetros: fd.centimetros, cantidad: fd.cantidad, precio: fd.precio }, fd.fotoArchivo));
+    if (ok) ir('catalogo-avios');
+  });
 
   return (
-    <form onSubmit={guardarAvio} onKeyDown={handleKeyDownEnter} className="bg-stone-900/40 p-6 md:p-8 rounded-3xl border border-stone-800 max-w-lg mx-auto">
+    <form onSubmit={(e) => { e.preventDefault(); enviar(e.currentTarget); }} onKeyDown={handleKeyDownEnter} className="bg-stone-900/40 p-6 md:p-8 rounded-3xl border border-stone-800 max-w-lg mx-auto">
       <h2 className="text-2xl font-bold mb-6">Nuevo Avío</h2>
       <input name="nombre" placeholder="Nombre" className="w-full bg-stone-950 p-3 rounded-xl mb-4 border border-stone-800 outline-none" required />
        
@@ -29,7 +37,7 @@ export default function NuevoAvioView({
 
       <input name="centimetros" placeholder="Centímetros (cm, opcional)" type="number" min="0" className="w-full bg-stone-950 p-3 rounded-xl mb-4 border border-stone-800 outline-none" />
       <input name="cantidad" placeholder="Cantidad (opcional)" type="number" min="0" className="w-full bg-stone-950 p-3 rounded-xl mb-4 border border-stone-800 outline-none" />
-      <input name="precio" type="number" min="0" placeholder="Precio ($)" className="w-full bg-stone-950 p-3 rounded-xl mb-4 border border-stone-800 outline-none" />
+      <CampoDinero name="precio" aria-label="Precio" placeholder="Precio ($)" className="w-full bg-stone-950 p-3 rounded-xl mb-4 border border-stone-800 outline-none" />
        
       <div className="mb-4">
         <label className="block text-xs text-stone-400 mb-1">Foto del Avío (Opcional)</label>
@@ -52,8 +60,8 @@ export default function NuevoAvioView({
         )}
       </div>
 
-      <button type="submit" disabled={isSaving} className="w-full mt-6 bg-white text-stone-950 py-3 rounded-xl font-bold">
-        {isSaving ? 'Guardando...' : 'Guardar Avío'}
+      <button type="submit" disabled={ocupado} className="w-full mt-6 bg-white text-stone-950 py-3 rounded-xl font-bold">
+        {ocupado ? 'Guardando...' : 'Guardar Avío'}
       </button>
     </form>
   );

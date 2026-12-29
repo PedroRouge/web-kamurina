@@ -1,5 +1,6 @@
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
+import { hoyISO, fechaCorta } from '../domain/fechas';
 
 /**
  * Formatea un número como moneda argentina.
@@ -28,9 +29,9 @@ function formatearMes(mesAnio) {
 
 /**
  * Genera y descarga el PDF de Ganancias de Kamurina.
- * @param {Object} gananciasPorMes - El objeto calculado en App.jsx
+ * @param {Object} resumen - resultado de resumenMensual()
  */
-export function exportarReportePDFNativo(gananciasPorMes) {
+export function exportarReportePDFNativo(resumen) {
   const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
 
   const PAGE_W = doc.internal.pageSize.getWidth();
@@ -41,10 +42,8 @@ export function exportarReportePDFNativo(gananciasPorMes) {
   });
 
   // ── TOTALES GENERALES ──────────────────────────────────────────────
-  const meses = Object.entries(gananciasPorMes).sort(([a], [b]) => b.localeCompare(a));
-  const totalIngresos = meses.reduce((acc, [, d]) => acc + d.ingresos, 0);
-  const totalGanancia = meses.reduce((acc, [, d]) => acc + d.ganancia, 0);
-  const totalPedidos  = meses.reduce((acc, [, d]) => acc + d.cantidad, 0);
+  const meses = Object.entries(resumen).sort(([a], [b]) => b.localeCompare(a));
+  const sumar = (clave) => meses.reduce((acc, [, d]) => acc + d[clave], 0);
 
   // ── ENCABEZADO ────────────────────────────────────────────────────
   doc.setFillColor(20, 20, 20);
@@ -84,11 +83,12 @@ export function exportarReportePDFNativo(gananciasPorMes) {
 
   cursorY += 5;
 
-  const kpiW = CONTENT_W / 3;
+  const kpiW = CONTENT_W / 4;
   const kpis = [
-    { label: 'Total de Pedidos', value: String(totalPedidos) },
-    { label: 'Ingresos Totales', value: fmt(totalIngresos) },
-    { label: 'Ganancia Neta Total', value: fmt(totalGanancia) },
+    { label: 'Cobrado', value: fmt(sumar('cobrado')) },
+    { label: 'Contratado', value: fmt(sumar('contratado')) },
+    { label: 'Saldo por cobrar', value: fmt(sumar('saldo')) },
+    { label: 'Ganancia', value: fmt(sumar('ganancia')) },
   ];
 
   kpis.forEach((kpi, i) => {
@@ -131,7 +131,7 @@ export function exportarReportePDFNativo(gananciasPorMes) {
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(7.5);
     doc.text(
-      `${datos.cantidad} item(s)  |  Ingresos: ${fmt(datos.ingresos)}  |  Ganancia: ${fmt(datos.ganancia)}`,
+      `Cobrado: ${fmt(datos.cobrado)}  |  Contratado: ${fmt(datos.contratado)}  |  Ganancia: ${fmt(datos.ganancia)}`,
       PAGE_W - MARGIN - 4,
       cursorY + 5.5,
       { align: 'right' }
@@ -140,23 +140,21 @@ export function exportarReportePDFNativo(gananciasPorMes) {
     cursorY += 8;
 
     // Tabla de pedidos del mes
-    const filas = datos.pedidos.map((p) => [
-      p._tipo === 'arreglo' ? '✂ Arreglo' : p.id,
-      p.cliente || '-',
-      p.prenda || '-',
-      p._tipo === 'arreglo'
-        ? (p.pagado ? 'Entregado' : 'Activo')
-        : (p.pagado ? 'Pagado' : 'Pendiente'),
-      p.createdAt ? new Date(p.createdAt).toLocaleDateString('es-AR') : '-',
-      fmt(p.precio),
-      fmt(p.gastos),
-      fmt(p.gananciaPedido),
+    const filas = datos.items.map((i) => [
+      i.tipo === 'arreglo' ? 'Arreglo' : i.numero,
+      i.cliente || '-',
+      i.prenda || '-',
+      i.sinPagoRegistrado ? 'Sin pago' : (i.pagado ? 'Pagado' : 'Pendiente'),
+      i.createdAt ? fechaCorta(hoyISO(new Date(i.createdAt))) : '-',
+      fmt(i.precio),
+      fmt(i.gastos),
+      fmt(i.cobrado),
     ]);
 
     autoTable(doc, {
       startY: cursorY,
       margin: { left: MARGIN, right: MARGIN },
-      head: [['ID / Tipo', 'Cliente', 'Detalle', 'Estado', 'Fecha', 'Precio', 'Gastos', 'Ganancia']],
+      head: [['Número', 'Cliente', 'Detalle', 'Estado', 'Alta', 'Precio', 'Gastos', 'Cobrado']],
       body: filas,
       theme: 'plain',
       styles: {
@@ -187,7 +185,7 @@ export function exportarReportePDFNativo(gananciasPorMes) {
         7: { cellWidth: 22, halign: 'right', fontStyle: 'bold' },
       },
       didParseCell(data) {
-        if (data.column.index === 0 && typeof data.cell.raw === 'string' && data.cell.raw.startsWith('✂')) {
+        if (data.column.index === 0 && typeof data.cell.raw === 'string' && data.cell.raw === 'Arreglo') {
           data.cell.styles.textColor = [120, 80, 180];
         }
         if (data.column.index === 3 && data.cell.raw === 'Pagado') {
@@ -224,6 +222,6 @@ export function exportarReportePDFNativo(gananciasPorMes) {
   }
 
   // ── DESCARGA ──────────────────────────────────────────────────────
-  const nombreArchivo = `Kamurina_Ganancias_${new Date().toISOString().slice(0, 10)}.pdf`;
+  const nombreArchivo = `Kamurina_Ganancias_${hoyISO()}.pdf`;
   doc.save(nombreArchivo);
 }

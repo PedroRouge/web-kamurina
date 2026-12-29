@@ -1,52 +1,48 @@
-import React, { useState } from 'react';
-import { doc, setDoc } from 'firebase/firestore';
-import { db } from '../services/firebase';
-import { parseNumero } from '../utils/helpers';
+import { useState } from 'react';
+import CampoDinero from '../components/CampoDinero';
+import { formatearMoneda, valorDineroInicial } from '../domain/numeros';
+import { camposCambiados } from '../domain/pedidos';
+import { coincideBusqueda } from '../domain/clientes';
 
 const TIPOS_AVIO = ['Fijo', 'Desmontable', 'Por metro', 'Ballena', 'Botón', 'Bies', 'Elastico', 'Cintas', 'Hilos', 'Agujas', 'Abrojo'];
 
-function AvioCard({ a, onBorrar, onActualizado, subirOEncolarFoto }) {
+function AvioCard({ a, onBorrar, acciones }) {
   const [editando, setEditando] = useState(false);
   const [guardando, setGuardando] = useState(false);
-  const [form, setForm] = useState({
+  const valores = () => ({
     nombre: a.nombre || '',
     tipo: a.tipo || '',
     centimetros: a.centimetros || '',
     cantidad: a.cantidad || '',
-    precio: a.precio || '',
+    precio: valorDineroInicial(a.precio),
   });
+  const [inicial, setInicial] = useState(valores);
+  const [form, setForm] = useState(inicial);
   const [preview, setPreview] = useState(null);
   const [archivoFoto, setArchivoFoto] = useState(null);
 
   const handleChange = (e) => setForm(prev => ({ ...prev, [e.target.name]: e.target.value }));
 
+  const abrirEdicion = () => {
+    const actuales = valores();
+    setInicial(actuales);
+    setForm(actuales);
+    setEditando(true);
+  };
+  const cerrarEdicion = () => {
+    setEditando(false);
+    setPreview(null);
+    setArchivoFoto(null);
+  };
+
   const handleGuardar = async (e) => {
     e.preventDefault();
     setGuardando(true);
-    try {
-      let urlFoto = a.foto || '';
-      if (archivoFoto) {
-        urlFoto = await subirOEncolarFoto(archivoFoto, { coleccion: 'avios', documentoId: a.id }) || urlFoto;
-      }
-      const actualizado = {
-        ...a,
-        nombre: form.nombre.trim(),
-        tipo: form.tipo,
-        centimetros: form.centimetros,
-        cantidad: form.cantidad,
-        precio: parseNumero(form.precio, 0),
-        foto: urlFoto,
-      };
-      await setDoc(doc(db, 'avios', String(a.id)), actualizado);
-      onActualizado(actualizado);
-      setEditando(false);
-      setPreview(null);
-      setArchivoFoto(null);
-    } catch (err) {
-      console.error('Error al guardar avío:', err);
-    } finally {
-      setGuardando(false);
-    }
+    const limpio = { ...form, nombre: form.nombre.trim() };
+    const cambios = camposCambiados(inicial, limpio);
+    const sinCambios = !Object.keys(cambios).length && !archivoFoto;
+    if (sinCambios || await acciones.editar(a.id, cambios, archivoFoto)) cerrarEdicion();
+    setGuardando(false);
   };
 
   return (
@@ -74,12 +70,12 @@ function AvioCard({ a, onBorrar, onActualizado, subirOEncolarFoto }) {
               <p className="text-xs text-stone-500">Cant: <span className="text-stone-300 font-medium">{a.cantidad || '—'}</span></p>
               <p className="text-xs text-stone-500">
                 Precio: <span className={`font-semibold ${a.precio > 0 ? 'text-emerald-400' : 'text-stone-500'}`}>
-                  {a.precio > 0 ? `$${Number(a.precio).toLocaleString('es-AR')}` : '—'}
+                  {a.precio > 0 ? formatearMoneda(a.precio) : '—'}
                 </span>
               </p>
             </div>
             <button
-              onClick={() => setEditando(true)}
+              onClick={abrirEdicion}
               className="text-xs font-medium px-3 py-1.5 rounded-xl border border-stone-700 text-stone-300 hover:border-stone-500 hover:text-white transition-colors"
             >
               Editar
@@ -139,10 +135,9 @@ function AvioCard({ a, onBorrar, onActualizado, subirOEncolarFoto }) {
 
           <div>
             <label className="text-[10px] text-stone-500 block mb-1">Precio ($)</label>
-            <input
+            <CampoDinero
               name="precio"
-              type="number"
-              min="0"
+              aria-label="Precio"
               value={form.precio}
               onChange={handleChange}
               placeholder="0"
@@ -181,7 +176,7 @@ function AvioCard({ a, onBorrar, onActualizado, subirOEncolarFoto }) {
             </button>
             <button
               type="button"
-              onClick={() => { setEditando(false); setPreview(null); setArchivoFoto(null); }}
+              onClick={cerrarEdicion}
               className="px-4 py-3 rounded-xl text-sm text-stone-400 border border-stone-700 hover:text-white hover:border-stone-500 transition-colors"
             >
               Cancelar
@@ -193,49 +188,25 @@ function AvioCard({ a, onBorrar, onActualizado, subirOEncolarFoto }) {
   );
 }
 
-export default function CatalogoAviosView({
-  aviosFiltrados,
-  busquedaAvios,
-  setBusquedaAvios,
-  setAvioSeleccionado,
-  cambiarVista,
-  setModalConfirm,
-  borrarAvio,
-  actualizarCantidadAvio,
-  actualizarPrecioAvio,
-  subirOEncolarFoto,
-  setAvios,
-  avios,
-}) {
-  const handleActualizado = (actualizado) => {
-    if (setAvios && avios) {
-      setAvios(prev => prev.map(a => a.id === actualizado.id ? actualizado : a));
-    }
-    setAvioSeleccionado(actualizado);
-  };
+export default function CatalogoAviosView({ avios, filtros, setFiltro, acciones, onBorrar }) {
+  const busqueda = filtros.busquedaAvios || '';
+  const lista = avios.filter((a) => coincideBusqueda(busqueda, a.nombre, a.tipo, a.precio));
 
   return (
     <div>
       <input
-        type="text"
+        type="search"
         placeholder="Buscar avío por nombre, tipo o precio..."
+        aria-label="Buscar avío"
         className="w-full bg-stone-900/50 border border-stone-800 p-4 rounded-2xl mb-6 outline-none text-sm text-white backdrop-blur-md"
-        value={busquedaAvios}
-        onChange={(e) => setBusquedaAvios(e.target.value)}
+        value={busqueda}
+        onChange={(e) => setFiltro('busquedaAvios', e.target.value)}
       />
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-        {aviosFiltrados.length === 0 ? (
-          <p className="col-span-full text-stone-500 text-center py-10 italic">No se encontraron avíos con esa búsqueda.</p>
+        {lista.length === 0 ? (
+          <p className="col-span-full text-stone-500 text-center py-10 italic">{busqueda ? 'No se encontraron avíos con esa búsqueda.' : 'Todavía no hay avíos.'}</p>
         ) : (
-          aviosFiltrados.map(a => (
-            <AvioCard
-              key={a.id}
-              a={a}
-              onBorrar={() => setModalConfirm({ isOpen: true, text: `¿Eliminar el avío "${a.nombre}" del catálogo?`, action: () => borrarAvio(a.id) })}
-              onActualizado={handleActualizado}
-              subirOEncolarFoto={subirOEncolarFoto}
-            />
-          ))
+          lista.map((a) => <AvioCard key={a.id} a={a} onBorrar={() => onBorrar(a)} acciones={acciones} />)
         )}
       </div>
     </div>

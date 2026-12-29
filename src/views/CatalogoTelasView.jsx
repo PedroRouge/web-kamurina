@@ -1,50 +1,46 @@
-import React, { useState } from 'react';
-import { doc, setDoc } from 'firebase/firestore';
-import { db } from '../services/firebase';
-import { parseNumero } from '../utils/helpers';
+import { useState } from 'react';
+import CampoDinero from '../components/CampoDinero';
+import { formatearMoneda, valorDineroInicial } from '../domain/numeros';
+import { camposCambiados } from '../domain/pedidos';
+import { coincideBusqueda } from '../domain/clientes';
 
-function TelaCard({ t, onBorrar, onActualizado, setTelaSeleccionada, cambiarVista, subirOEncolarFoto }) {
+function TelaCard({ t, onBorrar, acciones }) {
   const [editando, setEditando] = useState(false);
   const [guardando, setGuardando] = useState(false);
-  const [form, setForm] = useState({
+  const valores = () => ({
     nombre: t.nombre || '',
     descripcion: t.descripcion || '',
     uso: t.uso || '',
     stock: t.stock || '',
-    precio: t.precio || '',
+    precio: valorDineroInicial(t.precio),
   });
+  const [inicial, setInicial] = useState(valores);
+  const [form, setForm] = useState(inicial);
   const [preview, setPreview] = useState(null);
   const [archivoFoto, setArchivoFoto] = useState(null);
 
   const handleChange = (e) => setForm(prev => ({ ...prev, [e.target.name]: e.target.value }));
 
+  const abrirEdicion = () => {
+    const actuales = valores();
+    setInicial(actuales);
+    setForm(actuales);
+    setEditando(true);
+  };
+  const cerrarEdicion = () => {
+    setEditando(false);
+    setPreview(null);
+    setArchivoFoto(null);
+  };
+
   const handleGuardar = async (e) => {
     e.preventDefault();
     setGuardando(true);
-    try {
-      let urlFoto = t.foto || '';
-      if (archivoFoto) {
-        urlFoto = await subirOEncolarFoto(archivoFoto, { coleccion: 'telas', documentoId: t.id }) || urlFoto;
-      }
-      const actualizada = {
-        ...t,
-        nombre: form.nombre.trim(),
-        descripcion: form.descripcion.trim(),
-        uso: form.uso.trim(),
-        stock: form.stock,
-        precio: parseNumero(form.precio, 0),
-        foto: urlFoto,
-      };
-      await setDoc(doc(db, 'telas', String(t.id)), actualizada);
-      onActualizado(actualizada);
-      setEditando(false);
-      setPreview(null);
-      setArchivoFoto(null);
-    } catch (err) {
-      console.error('Error al guardar tela:', err);
-    } finally {
-      setGuardando(false);
-    }
+    const limpio = { ...form, nombre: form.nombre.trim(), descripcion: form.descripcion.trim(), uso: form.uso.trim() };
+    const cambios = camposCambiados(inicial, limpio);
+    const sinCambios = !Object.keys(cambios).length && !archivoFoto;
+    if (sinCambios || await acciones.editar(t.id, cambios, archivoFoto)) cerrarEdicion();
+    setGuardando(false);
   };
 
   return (
@@ -74,12 +70,12 @@ function TelaCard({ t, onBorrar, onActualizado, setTelaSeleccionada, cambiarVist
               <p className="text-xs text-stone-500">Stock: <span className="text-stone-300 font-medium">{t.stock || '—'}</span></p>
               <p className="text-xs text-stone-500">
                 Precio: <span className={`font-semibold ${t.precio > 0 ? 'text-emerald-400' : 'text-stone-500'}`}>
-                  {t.precio > 0 ? `$${Number(t.precio).toLocaleString('es-AR')}/m` : '—'}
+                  {t.precio > 0 ? `${formatearMoneda(t.precio)}/m` : '—'}
                 </span>
               </p>
             </div>
             <button
-              onClick={() => setEditando(true)}
+              onClick={abrirEdicion}
               className="text-xs font-medium px-3 py-1.5 rounded-xl border border-stone-700 text-stone-300 hover:border-stone-500 hover:text-white transition-colors"
             >
               Editar
@@ -120,10 +116,9 @@ function TelaCard({ t, onBorrar, onActualizado, setTelaSeleccionada, cambiarVist
             </div>
             <div>
               <label className="text-[10px] text-stone-500 block mb-1">Precio / metro ($)</label>
-              <input
+              <CampoDinero
                 name="precio"
-                type="number"
-                min="0"
+                aria-label="Precio"
                 value={form.precio}
                 onChange={handleChange}
                 placeholder="0"
@@ -163,7 +158,7 @@ function TelaCard({ t, onBorrar, onActualizado, setTelaSeleccionada, cambiarVist
             </button>
             <button
               type="button"
-              onClick={() => { setEditando(false); setPreview(null); setArchivoFoto(null); }}
+              onClick={cerrarEdicion}
               className="px-4 py-3 rounded-xl text-sm text-stone-400 border border-stone-700 hover:text-white hover:border-stone-500 transition-colors"
             >
               Cancelar
@@ -175,50 +170,25 @@ function TelaCard({ t, onBorrar, onActualizado, setTelaSeleccionada, cambiarVist
   );
 }
 
-export default function CatalogoTelasView({
-  telasFiltradas,
-  busquedaTelas,
-  setBusquedaTelas,
-  setTelaSeleccionada,
-  cambiarVista,
-  setModalConfirm,
-  borrarTela,
-  actualizarStock,
-  subirOEncolarFoto,
-  setTelas,
-  telas,
-}) {
-  const handleActualizado = (actualizada) => {
-    if (setTelas && telas) {
-      setTelas(prev => prev.map(t => t.id === actualizada.id ? actualizada : t));
-    }
-    setTelaSeleccionada(actualizada);
-  };
+export default function CatalogoTelasView({ telas, filtros, setFiltro, acciones, onBorrar }) {
+  const busqueda = filtros.busquedaTelas || '';
+  const lista = telas.filter((t) => coincideBusqueda(busqueda, t.nombre, t.descripcion, t.uso, t.precio));
 
   return (
     <div>
       <input
-        type="text"
+        type="search"
         placeholder="Buscar tela por nombre, descripción, uso o precio..."
+        aria-label="Buscar tela"
         className="w-full bg-stone-900/50 border border-stone-800 p-4 rounded-2xl mb-6 outline-none text-sm text-white backdrop-blur-md"
-        value={busquedaTelas}
-        onChange={(e) => setBusquedaTelas(e.target.value)}
+        value={busqueda}
+        onChange={(e) => setFiltro('busquedaTelas', e.target.value)}
       />
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-        {telasFiltradas.length === 0 ? (
-          <p className="col-span-full text-stone-500 text-center py-10 italic">No se encontraron telas con esa búsqueda.</p>
+        {lista.length === 0 ? (
+          <p className="col-span-full text-stone-500 text-center py-10 italic">{busqueda ? 'No se encontraron telas con esa búsqueda.' : 'Todavía no hay telas.'}</p>
         ) : (
-          telasFiltradas.map(t => (
-            <TelaCard
-              key={t.id}
-              t={t}
-              onBorrar={() => setModalConfirm({ isOpen: true, text: `¿Eliminar la tela "${t.nombre}" del catálogo?`, action: () => borrarTela(t) })}
-              onActualizado={handleActualizado}
-              setTelaSeleccionada={setTelaSeleccionada}
-              cambiarVista={cambiarVista}
-              subirOEncolarFoto={subirOEncolarFoto}
-            />
-          ))
+          lista.map((t) => <TelaCard key={t.id} t={t} onBorrar={() => onBorrar(t)} acciones={acciones} />)
         )}
       </div>
     </div>
