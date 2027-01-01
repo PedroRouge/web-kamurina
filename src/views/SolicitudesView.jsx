@@ -22,7 +22,7 @@ export default function SolicitudesView({ solicitudes, alRechazar, acciones }) {
                 <p className="text-stone-300 text-sm mb-2">Prenda: <strong>{p.prenda}</strong></p>
                 
                 {p.descripcionDetalle && (
-                  <div className="bg-stone-950/60 border border-stone-800 p-3 rounded-xl mb-3 text-xs text-stone-300">
+                  <div className="texto-libre bg-stone-950/60 border border-stone-800 p-3 rounded-xl mb-3 text-xs text-stone-300">
                     <strong className="text-stone-400 block mb-1">Detalles (Color, forma, tela):</strong>
                     {p.descripcionDetalle}
                   </div>

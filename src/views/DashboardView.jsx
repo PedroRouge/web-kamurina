@@ -115,10 +115,10 @@ function TarjetaPedido({ pedido: p, telefono, ir, acciones, abrirPago, alRechaza
 
 function TarjetaArreglo({ arreglo: a, abrirPago }) {
   return (
-    <article className="rounded-2xl bg-stone-900 border border-stone-800 p-4 sm:p-5 space-y-4">
+    <article className="min-w-0 rounded-2xl bg-stone-900 border border-stone-800 p-4 sm:p-5 space-y-4">
       <div>
         <h3 className="titulo text-2xl break-words">{a.cliente}</h3>
-        <p className="text-stone-300 break-words">{a.descripcion}</p>
+        <p className="texto-libre text-stone-300">{a.descripcion}</p>
       </div>
       <Cinta item={a} />
       {!estaPagado(a) && parseNumero(a.precio) > 0 && (
