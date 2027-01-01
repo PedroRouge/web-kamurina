@@ -1,3 +1,9 @@
+/** Achica al lado máximo conservando la proporción. */
+export const dimensionesAjustadas = (ancho, alto, maxAncho, maxAlto) => {
+  const escala = Math.min(1, maxAncho / ancho, maxAlto / alto);
+  return { width: Math.round(ancho * escala), height: Math.round(alto * escala) };
+};
+
 /**
  * Comprime y redimensiona una imagen en el navegador antes de subirla a la nube.
  * @param {File|Blob} archivo - Archivo de imagen original
@@ -23,17 +29,7 @@ export const comprimirImagen = async (archivo, maxWidth = 1600, maxHeight = 1600
       img.src = event.target.result;
       
       img.onload = () => {
-        let width = img.width;
-        let height = img.height;
-
-        if (width > maxWidth || height > maxHeight) {
-          if (width > height) {
-            height = Math.round((height * maxWidth) / width);
-            width = maxWidth;
-          } else {
-            width = Math.round((width * maxHeight) / height);
-          }
-        }
+        const { width, height } = dimensionesAjustadas(img.width, img.height, maxWidth, maxHeight);
 
         const canvas = document.createElement('canvas');
         canvas.width = width;
