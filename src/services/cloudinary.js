@@ -76,7 +76,8 @@ export const subirACloudinary = async (archivo, timeoutMs = 25000) => {
     if (!response.ok) {
       const errorData = await response.json().catch(() => ({}));
       const mensaje = errorData?.error?.message || `Error del servidor de imágenes (código ${response.status})`;
-      throw new Error(mensaje);
+      // Falla del servidor: la foto se puede encolar y reintentar.
+      throw Object.assign(new Error(mensaje), { reintentable: response.status >= 500 || response.status === 429 });
     }
 
     const data = await response.json();
@@ -88,7 +89,7 @@ export const subirACloudinary = async (archivo, timeoutMs = 25000) => {
   } catch (error) {
     clearTimeout(timeoutId);
     if (error.name === 'AbortError') {
-      throw new Error("Tiempo de espera agotado al subir la imagen", { cause: error });
+      throw Object.assign(new Error("Tiempo de espera agotado al subir la imagen", { cause: error }), { reintentable: true });
     }
     console.error("Error en subida a Cloudinary:", error);
     throw error;

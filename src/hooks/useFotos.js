@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useState } from 'react';
 import { subirACloudinary } from '../services/cloudinary';
 import {
-  encolarFoto, iniciarProcesadorDeFotos, sincronizarFotosManualmente, suscribirEstadoCola
+  descartarHuerfanas, encolarFoto, iniciarProcesadorDeFotos, sincronizarFotosManualmente, suscribirEstadoCola
 } from '../services/offlinePhotos';
 
 /** Cola de fotos pendientes y subida (con encolado si no hay red). */
 export function useFotos(mostrarToast) {
-  const [cola, setCola] = useState({ pendientes: 0, conError: 0 });
+  const [cola, setCola] = useState({ pendientes: 0, conError: 0, huerfanas: 0 });
 
   useEffect(() => suscribirEstadoCola(setCola), []);
   useEffect(() => iniciarProcesadorDeFotos((cantidad) => mostrarToast(`${cantidad} foto(s) sincronizada(s)`)), [mostrarToast]);
@@ -21,7 +21,7 @@ export function useFotos(mostrarToast) {
     try {
       return await subirACloudinary(archivo);
     } catch (error) {
-      if (error instanceof TypeError || !navigator.onLine) {
+      if (error instanceof TypeError || error.reintentable || !navigator.onLine) {
         await encolarFoto({ archivo, ...destino });
         return '';
       }
@@ -35,5 +35,14 @@ export function useFotos(mostrarToast) {
     mostrarToast(total > 0 ? `${total} foto(s) sincronizada(s)` : 'Todavía no se pudieron subir. Se reintentan solas.');
   }, [mostrarToast]);
 
-  return { cola, subirOEncolarFoto, sincronizar };
+  const descartar = useCallback(async () => {
+    try {
+      mostrarToast(`${await descartarHuerfanas()} foto(s) descartada(s)`);
+    } catch (error) {
+      console.error('Error al descartar fotos:', error);
+      mostrarToast('No se pudieron descartar las fotos. Probá de nuevo.', 'error');
+    }
+  }, [mostrarToast]);
+
+  return { cola, subirOEncolarFoto, sincronizar, descartar };
 }

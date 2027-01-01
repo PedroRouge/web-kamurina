@@ -84,7 +84,7 @@ export default function Taller() {
       exportarReportePDFNativo(cifras.resumen);
     } catch (error) {
       console.error('Error al generar el PDF:', error);
-      mostrarToast('No se pudo generar el PDF. Revisá la conexión.', 'error');
+      mostrarToast('No se pudo generar el PDF. Recargá la app y probá de nuevo.', 'error');
     } finally {
       setExportandoPDF(false);
     }
@@ -138,7 +138,7 @@ export default function Taller() {
         exportarDatos={exportar}
       />
 
-      <Avisos hayPendientes={datos.hayPendientes} cola={fotos.cola} sincronizar={fotos.sincronizar} />
+      <Avisos hayPendientes={datos.hayPendientes} cola={fotos.cola} sincronizar={fotos.sincronizar} descartar={fotos.descartar} pedirConfirmacion={pedirConfirmacion} />
 
       <main className="relative z-10 max-w-6xl mx-auto pb-28 lg:pb-10">
         <ErrorBoundary key={vista}>

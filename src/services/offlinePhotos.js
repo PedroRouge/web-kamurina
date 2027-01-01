@@ -12,22 +12,29 @@ const ESPERA_BASE_MS = 30000;
 const ESPERA_MAXIMA_MS = 60 * 60 * 1000;
 const PERIODO_REVISION_MS = 60 * 1000;
 const ESPERA_ESCRITURA_MS = 15000;
+const MOTIVO_HUERFANA = 'El registro de destino no existe';
 
 const listenersCola = new Set();
 let procesando = false;
 
 const tieneError = (foto) => (foto.reintentos || 0) >= INTENTOS_PARA_ERROR;
+const esHuerfana = (foto) => foto.ultimoError === MOTIVO_HUERFANA;
+const destinoDe = (foto) => `${foto.coleccion}/${foto.documentoId}/${foto.campo}`;
 
 export const obtenerEstadoCola = async () => {
   try {
     const fotos = await readPendingPhotos();
-    return { pendientes: fotos.length, conError: fotos.filter(tieneError).length };
+    return {
+      pendientes: fotos.length,
+      conError: fotos.filter(tieneError).length,
+      huerfanas: fotos.filter(esHuerfana).length
+    };
   } catch {
-    return { pendientes: 0, conError: 0 };
+    return { pendientes: 0, conError: 0, huerfanas: 0 };
   }
 };
 
-/** @param {(estado:{pendientes:number, conError:number}) => void} callback */
+/** @param {(estado:{pendientes:number, conError:number, huerfanas:number}) => void} callback */
 export const suscribirEstadoCola = (callback) => {
   listenersCola.add(callback);
   obtenerEstadoCola().then(callback).catch(() => {});
@@ -133,9 +140,15 @@ const marcarFallo = (foto, motivo) => {
 
 const recorrerCola = async (forzar) => {
   let procesadas = 0;
-  const pendientes = await readPendingPhotos();
+  // En orden de llegada (la clave es un UUID): la última foto elegida es la que queda.
+  const pendientes = (await readPendingPhotos()).sort((a, b) => a.timestamp - b.timestamp);
+  // Destinos con un reemplazo anterior sin confirmar: el siguiente espera su turno.
+  const frenados = new Set();
   for (const original of pendientes) {
     if (!auth.currentUser || !navigator.onLine) break;
+    const destino = destinoDe(original);
+    if (frenados.has(destino)) continue;
+    if (!original.agregar && !esHuerfana(original)) frenados.add(destino);
     if (!forzar && original.proximoIntento > Date.now()) continue;
 
     let foto = original;
@@ -149,9 +162,11 @@ const recorrerCola = async (forzar) => {
       const { estado } = await asociarFoto(foto, foto.urlSubida);
       if (estado === 'confirmado') {
         await removePendingPhoto(foto.id);
+        frenados.delete(destino);
         procesadas++;
       } else if (estado === 'huerfana') {
-        await marcarFallo(foto, 'El registro de destino no existe');
+        await marcarFallo(foto, MOTIVO_HUERFANA);
+        frenados.delete(destino);
       }
       // 'pendiente': queda en cola; repetir arrayUnion/update es inofensivo.
     } catch (error) {
@@ -183,6 +198,21 @@ export const procesarColaFotos = async ({ forzar = false } = {}) => {
 };
 
 export const sincronizarFotosManualmente = () => procesarColaFotos({ forzar: true });
+
+/**
+ * Quita de la cola las fotos cuyo registro ya no existe. Llamar solo tras confirmar con la usuaria.
+ * @returns {Promise<number>} cuántas se descartaron
+ */
+export const descartarHuerfanas = async () => {
+  let descartadas = 0;
+  for (const foto of (await readPendingPhotos()).filter(esHuerfana)) {
+    const snapshot = await getDoc(doc(db, foto.coleccion, String(foto.documentoId)));
+    if (snapshot.exists()) continue;
+    await removePendingPhoto(foto.id);
+    descartadas++;
+  }
+  return descartadas;
+};
 
 /** Iniciar solo con sesión 'admin'. */
 export const iniciarProcesadorDeFotos = (onFotosSincronizadas) => {

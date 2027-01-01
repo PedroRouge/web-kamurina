@@ -1,5 +1,5 @@
 /** Avisos de sincronización: escrituras pendientes y fotos en cola. */
-export default function Avisos({ hayPendientes, cola, sincronizar }) {
+export default function Avisos({ hayPendientes, cola, sincronizar, descartar, pedirConfirmacion }) {
   return (
     <>
       {hayPendientes && (
@@ -16,6 +16,18 @@ export default function Avisos({ hayPendientes, cola, sincronizar }) {
           {navigator.onLine && (
             <button onClick={sincronizar} className="bg-cinta text-stone-950 font-bold px-4 rounded-xl whitespace-nowrap">
               Subir ahora
+            </button>
+          )}
+          {cola.huerfanas > 0 && (
+            <button
+              onClick={() => pedirConfirmacion({
+                text: `${cola.huerfanas} foto(s) son de un registro que ya no existe. ¿Borrarlas de este equipo? No se puede deshacer.`,
+                confirmText: 'Descartar',
+                action: descartar
+              })}
+              className="border border-stone-700 text-tiza font-bold px-4 rounded-xl whitespace-nowrap"
+            >
+              Descartar sin destino
             </button>
           )}
         </div>
