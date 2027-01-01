@@ -1,6 +1,7 @@
 import { onAuthStateChanged, signInWithEmailAndPassword, signInWithPopup, signOut } from 'firebase/auth';
 import { clearIndexedDbPersistence, doc, getDoc, terminate, waitForPendingWrites } from 'firebase/firestore';
 import { auth, db, googleProvider } from './firebase';
+import { conReintentos } from './reintentos';
 
 // No hay registro: las cuentas y el rol se crean desde la consola de Firebase.
 
@@ -37,7 +38,8 @@ const resolverRol = async (user) => {
   const miTurno = ++turno;
   emitir('cargando', user);
   try {
-    const rol = await getDoc(doc(db, 'usuarios_roles', user.uid));
+    // El primer ingreso puede fallar mientras la conexión se establece.
+    const rol = await conReintentos(() => getDoc(doc(db, 'usuarios_roles', user.uid)));
     if (miTurno !== turno) return;
     emitir(rol.exists() && rol.data().rol === 'admin' ? 'admin' : 'sin-permiso', user);
   } catch (error) {
@@ -89,6 +91,12 @@ export const observarSesion = (cb) => {
 export const reintentarRol = async () => {
   if (auth.currentUser) await resolverRol(auth.currentUser);
 };
+
+if (typeof window !== 'undefined') {
+  window.addEventListener('online', () => {
+    if (ultimoEstado.estado === 'error') reintentarRol();
+  });
+}
 
 const sinPendientes = () => Promise.race([
   waitForPendingWrites(db).then(() => true),
