@@ -1,9 +1,10 @@
 import { useState } from 'react';
-import { formatearMoneda, parseNumero } from '../domain/numeros';
+import { errorDeImporte, formatearMoneda } from '../domain/numeros';
 
 const vistaPrevia = (texto) => {
   if (!String(texto).trim()) return '';
-  return Number.isNaN(parseNumero(texto, NaN)) ? 'No es un número válido' : formatearMoneda(texto);
+  const error = errorDeImporte(texto, 'El importe');
+  return error || formatearMoneda(texto);
 };
 
 /** Importe en formato es-AR ("15.000" son quince mil) con vista previa de lo que se va a guardar. */

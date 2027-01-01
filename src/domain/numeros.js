@@ -32,6 +32,15 @@ export const parseDecimal = (valor, fallback = 0) => {
   return aNumero(limpiar(valor).replace(',', '.'), fallback);
 };
 
+/** Mensaje para un importe escrito a mano, o '' si sirve (vacío incluido). `parseNumero` recorta negativos a 0. */
+export const errorDeImporte = (texto, campo = 'El precio') => {
+  const t = String(texto ?? '').trim();
+  const plural = campo.startsWith('Los ');
+  if (t.includes('-')) return `${campo} no ${plural ? 'pueden ser negativos' : 'puede ser negativo'}.`;
+  if (t && Number.isNaN(parseNumero(t, NaN))) return `${campo} no ${plural ? 'son un número válido' : 'es un número válido'}.`;
+  return '';
+};
+
 export const formatearMoneda = (valor) => `$${parseNumero(valor).toLocaleString('es-AR')}`;
 
 /** Texto inicial de un campo de dinero: sin separador de miles para que se relea igual. */

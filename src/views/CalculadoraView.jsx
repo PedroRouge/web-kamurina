@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { formatearMoneda, valorDineroInicial } from '../domain/numeros';
 import { calcularPresupuesto } from '../domain/presupuesto';
 import { numeroVisible } from '../domain/pedidos';
+import { errorDePrecio } from '../domain/pagos';
 import { parseDecimal, parseNumero } from '../domain/numeros';
 import { handleKeyDownEnter } from '../utils/helpers';
 
@@ -28,6 +29,8 @@ export default function CalculadoraView({ calc, setCalc, telas, pedidos, accione
     const pedido = pedidos.find((p) => p.id === pedidoId);
     if (!pedido) return mostrarToast('Elegí el pedido al que querés asignar el precio.');
     if (precioFinal <= 0) return mostrarToast('Completá el cálculo: el precio tiene que ser mayor a 0.');
+    const invalido = errorDePrecio(pedido, precioFinal);
+    if (invalido) return mostrarToast(invalido, 'error');
     const anterior = pedido.precio > 0 ? ` (hoy tiene ${formatearMoneda(pedido.precio)})` : '';
     pedirConfirmacion({
       text: `¿Asignar ${formatearMoneda(precioFinal)} a "${pedido.prenda}" de ${pedido.cliente}${anterior}?`,

@@ -6,8 +6,8 @@ import WhatsAppBoton from '../components/WhatsAppBoton';
 import IconoWhatsApp from '../components/IconoWhatsApp';
 import FotosPedido from '../components/FotosPedido';
 import { ESTADOS, RECHAZADO } from '../constants/estados';
-import { formatearMoneda, parseNumero, valorDineroInicial } from '../domain/numeros';
-import { estaPagado, saldo, totalPagado } from '../domain/pagos';
+import { errorDeImporte, formatearMoneda, parseNumero, valorDineroInicial } from '../domain/numeros';
+import { errorDePrecio, estaPagado, saldo, totalPagado } from '../domain/pagos';
 import { camposCambiados, numeroVisible } from '../domain/pedidos';
 import { useAccionUnica } from '../hooks/useAccionUnica';
 import { handleKeyDownEnter } from '../utils/helpers';
@@ -34,9 +34,11 @@ function FormPedido({ pedido, telas, alGuardar, alRechazar }) {
     actual.descripcionDetalle = actual.descripcionDetalle.trim();
     // El estado se compara con el actual: el diálogo de rechazo lo cambia sin pasar por este formulario.
     const cambios = camposCambiados({ ...inicial, estado: pedido.estado || '' }, actual);
-    const malo = ['precio', 'gastos'].find((c) => cambios[c] && Number.isNaN(parseNumero(cambios[c], NaN)));
-    if (malo) return setError(`El campo ${malo} no es un número válido.`);
-    setError('');
+    const invalido = (cambios.precio !== undefined && errorDePrecio(pedido, cambios.precio))
+      || (cambios.gastos !== undefined && errorDeImporte(cambios.gastos, 'Los gastos'))
+      || '';
+    setError(invalido);
+    if (invalido) return;
     await alGuardar(cambios);
   });
 

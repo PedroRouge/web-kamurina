@@ -4,10 +4,12 @@ import CampoDinero from '../components/CampoDinero';
 import { formatearMoneda, valorDineroInicial } from '../domain/numeros';
 import { camposCambiados } from '../domain/pedidos';
 import { coincideBusqueda } from '../domain/clientes';
+import { errorDeCatalogo } from '../domain/catalogo';
 
 function TelaCard({ t, onBorrar, acciones }) {
   const [editando, setEditando] = useState(false);
   const [guardando, setGuardando] = useState(false);
+  const [error, setError] = useState('');
   const valores = () => ({
     nombre: t.nombre || '',
     descripcion: t.descripcion || '',
@@ -26,6 +28,7 @@ function TelaCard({ t, onBorrar, acciones }) {
     const actuales = valores();
     setInicial(actuales);
     setForm(actuales);
+    setError('');
     setEditando(true);
   };
   const cerrarEdicion = () => {
@@ -36,6 +39,9 @@ function TelaCard({ t, onBorrar, acciones }) {
 
   const handleGuardar = async (e) => {
     e.preventDefault();
+    const invalido = errorDeCatalogo(form);
+    setError(invalido);
+    if (invalido) return;
     setGuardando(true);
     const limpio = { ...form, nombre: form.nombre.trim(), descripcion: form.descripcion.trim(), uso: form.uso.trim() };
     const cambios = camposCambiados(inicial, limpio);
@@ -63,8 +69,8 @@ function TelaCard({ t, onBorrar, acciones }) {
             ><Trash2 aria-hidden="true" size={16} /></button>
           </div>
 
-          {t.descripcion && <p className="text-xs text-stone-400 mb-1 line-clamp-2">{t.descripcion}</p>}
-          {t.uso && <p className="text-xs text-stone-400 mb-3">Uso: {t.uso}</p>}
+          {t.descripcion && <p className="texto-libre text-xs text-stone-400 mb-1 line-clamp-2">{t.descripcion}</p>}
+          {t.uso && <p className="texto-libre text-xs text-stone-400 mb-3">Uso: {t.uso}</p>}
 
           <div className="mt-auto flex items-center justify-between pt-3 border-t border-stone-800/60">
             <div className="space-y-0.5">
@@ -144,6 +150,8 @@ function TelaCard({ t, onBorrar, acciones }) {
               />
             )}
           </div>
+
+          {error && <p role="alert" className="text-tiza text-sm">{error}</p>}
 
           <div className="flex gap-2 pt-1">
             <button

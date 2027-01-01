@@ -1,21 +1,22 @@
 import { useId, useState } from 'react';
 import { Banknote, Trash2, TriangleAlert, X } from 'lucide-react';
 import CampoDinero from '../components/CampoDinero';
-import { formatearMoneda, parseNumero, valorDineroInicial } from '../domain/numeros';
-import { estaPagado, saldo, totalPagado } from '../domain/pagos';
+import { errorDeImporte, formatearMoneda, parseNumero, valorDineroInicial } from '../domain/numeros';
+import { errorDePrecio, estaPagado, saldo, totalPagado } from '../domain/pagos';
 import { camposCambiados, masRecientes } from '../domain/pedidos';
 import { useAccionUnica } from '../hooks/useAccionUnica';
 
 const FORM_VACIO = { cliente: '', descripcion: '', precio: '' };
 
-const validar = (form) => {
+const validar = (form, abierto, arreglo) => {
   if (!form.cliente.trim()) return 'El nombre del cliente es obligatorio.';
   if (!form.descripcion.trim()) return 'La descripción es obligatoria.';
   if (!String(form.precio).trim()) return 'El precio es obligatorio (podés ingresar 0).';
-  return Number.isNaN(parseNumero(form.precio, NaN)) ? 'El precio no es un número válido.' : '';
+  // Lo cobrado solo se controla si el precio cambió: editar otro dato no queda trabado.
+  return arreglo && form.precio !== abierto.precio ? errorDePrecio(arreglo, form.precio) : errorDeImporte(form.precio);
 };
 
-function FormArreglo({ inicial, onGuardar, onCancelar, titulo, labelBoton }) {
+function FormArreglo({ inicial, arreglo, onGuardar, onCancelar, titulo, labelBoton }) {
   const id = useId();
   const [abierto] = useState(inicial);
   const [form, setForm] = useState(inicial);
@@ -24,7 +25,7 @@ function FormArreglo({ inicial, onGuardar, onCancelar, titulo, labelBoton }) {
   const handleChange = (e) => setForm(prev => ({ ...prev, [e.target.name]: e.target.value }));
 
   const [enviar, guardando] = useAccionUnica(async () => {
-    const error = validar(form);
+    const error = validar(form, abierto, arreglo);
     setErrorLocal(error);
     if (!error) await onGuardar(form, camposCambiados(abierto, form));
   });
@@ -181,6 +182,7 @@ export default function ArreglosView({ arreglos, formAbierto, setFormAbierto, ac
               {editandoId === a.id ? (
                 <div className="p-4">
                   <FormArreglo
+                    arreglo={a}
                     inicial={{ cliente: a.cliente || '', descripcion: a.descripcion || '', precio: valorDineroInicial(a.precio) || '0' }}
                     onGuardar={(_form, cambios) => editar(a, cambios)}
                     onCancelar={() => setEditandoId(null)}
@@ -191,11 +193,14 @@ export default function ArreglosView({ arreglos, formAbierto, setFormAbierto, ac
               ) : (
                 <div className="p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                   <div className="space-y-0.5 min-w-0">
-                    <p className="font-semibold text-white">{a.cliente}</p>
-                    <p className="text-sm text-stone-400 line-clamp-2">{a.descripcion}</p>
+                    <p className="texto-libre font-semibold text-white">{a.cliente}</p>
+                    <p className="texto-libre text-sm text-stone-400 line-clamp-2">{a.descripcion}</p>
                     <p className={`font-semibold text-sm ${a.precio > 0 ? 'text-salvia' : 'text-stone-400'}`}>
-                      {formatearMoneda(a.precio)}
+                      {a.precio === undefined ? 'Sin precio cargado' : formatearMoneda(a.precio)}
                     </p>
+                    {a.precio === undefined && a.costo !== undefined && (
+                      <p className="text-xs text-stone-400">Costo anotado antes: {formatearMoneda(a.costo)}</p>
+                    )}
                     {a.precio > 0 && (
                       <p className="text-xs text-stone-400">
                         {estaPagado(a) ? 'Pagado' : `Abonado ${formatearMoneda(totalPagado(a))} · Saldo ${formatearMoneda(saldo(a))}`}

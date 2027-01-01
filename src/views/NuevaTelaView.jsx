@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import CampoDinero from '../components/CampoDinero';
-import { parseNumero } from '../domain/numeros';
+import { errorDeCatalogo } from '../domain/catalogo';
 import { useAccionUnica } from '../hooks/useAccionUnica';
 import { handleKeyDownEnter } from '../utils/helpers';
 
@@ -10,8 +10,9 @@ export default function NuevaTelaView({ acciones, ir, conEspera, mostrarToast })
 
   const [enviar, ocupado] = useAccionUnica(async (form) => {
     const fd = Object.fromEntries(new FormData(form));
-    if (fd.precio.trim() && Number.isNaN(parseNumero(fd.precio, NaN))) return mostrarToast('El precio no es un número válido.');
-    const ok = await conEspera(() => acciones.crear({ id, nombre: fd.nombre, descripcion: fd.desc, uso: fd.uso, stock: fd.stock, precio: fd.precio }, fd.fotoArchivo));
+    const invalido = errorDeCatalogo(fd);
+    if (invalido) return mostrarToast(invalido, 'error');
+    const ok = await conEspera(() => acciones.crear({ id, nombre: fd.nombre.trim(), descripcion: fd.desc, uso: fd.uso, stock: fd.stock, precio: fd.precio }, fd.fotoArchivo));
     if (ok) ir('catalogo');
   });
 

@@ -4,12 +4,14 @@ import CampoDinero from '../components/CampoDinero';
 import { formatearMoneda, valorDineroInicial } from '../domain/numeros';
 import { camposCambiados } from '../domain/pedidos';
 import { coincideBusqueda } from '../domain/clientes';
+import { errorDeCatalogo } from '../domain/catalogo';
 
 const TIPOS_AVIO = ['Fijo', 'Desmontable', 'Por metro', 'Ballena', 'Botón', 'Bies', 'Elastico', 'Cintas', 'Hilos', 'Agujas', 'Abrojo'];
 
 function AvioCard({ a, onBorrar, acciones }) {
   const [editando, setEditando] = useState(false);
   const [guardando, setGuardando] = useState(false);
+  const [error, setError] = useState('');
   const valores = () => ({
     nombre: a.nombre || '',
     tipo: a.tipo || '',
@@ -28,6 +30,7 @@ function AvioCard({ a, onBorrar, acciones }) {
     const actuales = valores();
     setInicial(actuales);
     setForm(actuales);
+    setError('');
     setEditando(true);
   };
   const cerrarEdicion = () => {
@@ -38,6 +41,9 @@ function AvioCard({ a, onBorrar, acciones }) {
 
   const handleGuardar = async (e) => {
     e.preventDefault();
+    const invalido = errorDeCatalogo(form);
+    setError(invalido);
+    if (invalido) return;
     setGuardando(true);
     const limpio = { ...form, nombre: form.nombre.trim() };
     const cambios = camposCambiados(inicial, limpio);
@@ -161,6 +167,8 @@ function AvioCard({ a, onBorrar, acciones }) {
               />
             )}
           </div>
+
+          {error && <p role="alert" className="text-tiza text-sm">{error}</p>}
 
           <div className="flex gap-2 pt-1">
             <button

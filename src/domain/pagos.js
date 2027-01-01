@@ -1,4 +1,4 @@
-import { parseNumero, redondear } from './numeros';
+import { errorDeImporte, formatearMoneda, parseNumero, redondear } from './numeros';
 import { hoyISO, fechaCorta } from './fechas';
 
 export const totalPagado = (item) =>
@@ -8,6 +8,14 @@ export const saldo = (item) => Math.max(0, redondear(parseNumero(item?.precio) -
 
 /** Se deriva de los pagos y el precio actual; no se confía en el campo guardado. */
 export const estaPagado = (item) => parseNumero(item?.precio) > 0 && saldo(item) === 0;
+
+/** Un precio nuevo no puede ser inválido ni quedar por debajo de lo ya cobrado. */
+export const errorDePrecio = (item, texto) => {
+  const error = errorDeImporte(texto);
+  if (error) return error;
+  const cobrado = totalPagado(item);
+  return parseNumero(texto) < cobrado ? `El precio no puede ser menor a lo ya cobrado (${formatearMoneda(cobrado)}).` : '';
+};
 
 export const validarPago = (item, monto) => {
   if (!Number.isFinite(monto) || monto <= 0) return { ok: false, motivo: 'monto' };
